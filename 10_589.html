@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>生物體的運輸作用（4-1～4-3）｜總結性評量（素養導向選擇題）</title>
+  <style>
+    :root{
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --card2:#f8fafc;
+      --text:#0f172a;
+      --muted:#475569;
+      --line:#e2e8f0;
+
+      --ok:#16a34a;
+      --bad:#dc2626;
+      --accent:#2563eb;
+      --warn:#b45309;
+
+      --shadow: 0 10px 26px rgba(15,23,42,.10);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(37,99,235,.10), transparent 60%),
+        radial-gradient(1000px 600px at 90% 20%, rgba(22,163,74,.08), transparent 55%),
+        radial-gradient(900px 600px at 40% 95%, rgba(245,158,11,.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a{color:inherit}
+    .wrap{
+      max-width: 1020px;
+      margin: 28px auto 60px;
+      padding: 0 16px;
+    }
+    header{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom: 14px;
+    }
+    .titleBox{
+      background: linear-gradient(180deg, rgba(255,255,255,1), rgba(248,250,252,1));
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: var(--radius);
+      padding: 18px 18px 14px;
+      box-shadow: var(--shadow);
+      flex: 1;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size: 1.35rem;
+      letter-spacing:.5px;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+    .badge{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      color: var(--muted);
+      font-size:.9rem;
+    }
+    .pill{
+      border:1px solid rgba(15,23,42,.10);
+      background: rgba(248,250,252,1);
+      padding:6px 10px;
+      border-radius: 999px;
+    }
+
+    .card{
+      background: rgba(255,255,255,.95);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-top: 14px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    label{
+      display:block;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="number"]{
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(248,250,252,1);
+      color: var(--text);
+      outline: none;
+    }
+    input[type="text"]:focus, input[type="number"]:focus{
+      border-color: rgba(37,99,235,.55);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.14);
+    }
+    .hint{
+      margin-top:10px;
+      color: var(--muted);
+      font-size:.9rem;
+    }
+
+    .q{
+      background: rgba(248,250,252,1);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .qHead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .qNum{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 800;
+    }
+    .numTag{
+      width:34px; height:34px;
+      border-radius: 10px;
+      display:grid; place-items:center;
+      background: rgba(37,99,235,.10);
+      border: 1px solid rgba(37,99,235,.18);
+      color: rgba(30,64,175,1);
+      font-weight: 900;
+    }
+    .qText{
+      flex:1;
+      font-size: 1rem;
+    }
+    .options{
+      display:grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .opt{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,1);
+      cursor:pointer;
+      transition: transform .06s ease, border-color .12s ease, background .12s ease;
+    }
+    .opt:hover{
+      transform: translateY(-1px);
+      border-color: rgba(37,99,235,.28);
+      background: rgba(37,99,235,.04);
+    }
+    .opt input{ margin-top:3px; }
+    .opt span{ display:block; }
+    .opt .letter{
+      width: 26px; height: 26px;
+      border-radius: 9px;
+      display:grid; place-items:center;
+      background: rgba(15,23,42,.04);
+      border:1px solid rgba(15,23,42,.08);
+      color: var(--text);
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button{
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: .5px;
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(37,99,235,1), rgba(29,78,216,1));
+      box-shadow: 0 12px 26px rgba(37,99,235,.22);
+    }
+    button.secondary{
+      background: rgba(248,250,252,1);
+      color: var(--text);
+      border: 1px solid rgba(15,23,42,.12);
+      box-shadow: none;
+      font-weight: 800;
+    }
+    button:active{ transform: translateY(1px); }
+    button:disabled{
+      opacity: .55;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .msg{
+      margin-top: 12px;
+      color: #7c2d12;
+      background: rgba(245,158,11,.18);
+      border: 1px solid rgba(245,158,11,.28);
+      padding: 10px 12px;
+      border-radius: 14px;
+      display:none;
+    }
+
+    .result{
+      margin-top: 16px;
+      display:none;
+    }
+    .scoreBox{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(22,163,74,.10);
+      border: 1px solid rgba(22,163,74,.22);
+    }
+    .scoreLeft h2{
+      margin:0 0 6px;
+      font-size: 1.2rem;
+    }
+    .scoreMeta{
+      margin:0;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+    .scoreRight{
+      text-align:right;
+      min-width: 180px;
+    }
+    .scoreBig{
+      font-size: 2.1rem;
+      font-weight: 900;
+      margin:0;
+      letter-spacing: .5px;
+    }
+    .scoreSmall{
+      margin:0;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+
+    .detail{ margin-top: 14px; }
+    .detailItem{
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      border: 1px solid rgba(15,23,42,.08);
+      background: rgba(248,250,252,1);
+    }
+    .tagRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+    .statusTag{
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: .9rem;
+      border: 1px solid rgba(15,23,42,.10);
+    }
+    .ok{ background: rgba(22,163,74,.12); border-color: rgba(22,163,74,.25); color:#065f46; }
+    .bad{ background: rgba(220,38,38,.12); border-color: rgba(220,38,38,.25); color:#7f1d1d; }
+
+    .ansLine{ margin: 8px 0 0; }
+    .ansLine b{ color:#1e40af; }
+
+    .explain{
+      margin: 10px 0 0;
+      color: #0f172a;
+      border-left: 3px solid rgba(37,99,235,.45);
+      padding-left: 10px;
+      background: rgba(37,99,235,.03);
+      border-radius: 10px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      padding-right: 10px;
+    }
+    .footerNote{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 720px){
+      header{ flex-direction:column; }
+      .row{ grid-template-columns: 1fr; }
+      .scoreRight{ text-align:left; }
+    }
+  
+    /* Footer navigation */
+    .footerNav{
+      margin-top: 18px;
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      align-items:center;
+    }
+    .navBtn{
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(248,250,252,1);
+      color: var(--text);
+      box-shadow: none;
+      min-width: 140px;
+    }
+    .navBtn.primary{
+      border: 0;
+      color:#fff;
+      background: linear-gradient(180deg, rgba(37,99,235,1), rgba(29,78,216,1));
+      box-shadow: 0 12px 26px rgba(37,99,235,.22);
+    }
+    .navBtn.disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      pointer-events:none; /* disabled cannot be clicked */
+      box-shadow:none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="titleBox">
+        <h1>生物體的運輸作用（4-1～4-3）｜總結性評量（素養導向選擇題 20 題）</h1>
+        <p class="subtitle">請先輸入班級、座號、姓名，再完成作答。提交後會顯示分數與各題詳解。</p>
+        <div class="badge">
+          <span class="pill">題型：四選一</span>
+          <span class="pill">配分：每題 5 分（共 100 分）</span>
+          <span class="pill">提交後可檢視詳解</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card" aria-label="基本資料">
+      <div class="row">
+        <div>
+          <label for="className">班級</label>
+          <input id="className" type="text" placeholder="例：701、八年三班" autocomplete="off" />
+        </div>
+        <div>
+          <label for="seatNo">座號</label>
+          <input id="seatNo" type="number" inputmode="numeric" min="1" step="1" placeholder="例：12" />
+        </div>
+        <div>
+          <label for="studentName">姓名</label>
+          <input id="studentName" type="text" placeholder="請輸入姓名" autocomplete="off" />
+        </div>
+      </div>
+      <div class="hint">作答提醒：請仔細閱讀情境，找出關鍵資訊再判斷。</div>
+      <div id="msg" class="msg" role="alert"></div>
+    </section>
+
+    <section id="quiz" class="card" aria-label="題目區">
+      <!-- questions render here -->
+      <div class="actions">
+        <button id="submitBtn" type="button">提交答案</button>
+        <button id="resetBtn" type="button" class="secondary">清除重作</button>
+      </div>
+    </section>
+
+    <section id="result" class="card result" aria-label="作答結果">
+      <div class="scoreBox">
+        <div class="scoreLeft">
+          <h2>作答結果</h2>
+          <p id="studentMeta" class="scoreMeta"></p>
+        </div>
+        <div class="scoreRight">
+          <p id="scoreBig" class="scoreBig"></p>
+          <p id="scoreSmall" class="scoreSmall"></p>
+        </div>
+      </div>
+
+      <div id="detail" class="detail"></div>
+
+      <div class="actions">
+        <button id="backToTopBtn" type="button" class="secondary">回到最上方</button>
+      </div>
+
+      <div class="footerNote">※ 按下「提交答案」後，會將班級、座號、姓名、總評量分數與學習分數傳送給老師。</div>
+    </section>
+  </div>
+
+    <!-- Footer Navigation -->
+    <footer class="footerNav" aria-label="頁尾導覽">
+      <a class="navBtn" id="prevLink" href="9b_342.html">← 上一頁</a>
+      <a class="navBtn primary disabled" id="nextLink" href="./index.html" aria-disabled="true" tabindex="-1">下一頁 →</a>
+    </footer>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "stem": "吃橘子時，橘瓣上白色的「橘絡」、四季豆的「絲」，其實都是植物的哪一種構造？",
+    "options": [
+      "維管束",
+      "氣孔",
+      "根毛",
+      "形成層"
+    ],
+    "answer": 0,
+    "explanation": "這些細長的構造是維管束，負責運輸物質，也能支持植物體。"
+  },
+  {
+    "stem": "關於植物的維管束，下列敘述何者正確？",
+    "options": [
+      "木質部負責運輸光合作用製造的養分",
+      "韌皮部負責運輸水分與礦物質",
+      "維管束由根、莖貫穿至葉，也會延伸至花與果實",
+      "維管束只有運輸功能，沒有支持功能"
+    ],
+    "answer": 2,
+    "explanation": "木質部運水與礦物質、韌皮部運養分；維管束貫穿根莖葉並延伸至花與果實，也有支持功能。"
+  },
+  {
+    "stem": "小明在顯微鏡下觀察某植物葉脈的橫切面，發現運輸水分的構造靠近哪一側？",
+    "options": [
+      "下表皮",
+      "上表皮",
+      "正中央",
+      "葉緣"
+    ],
+    "answer": 1,
+    "explanation": "葉脈中木質部位於上側、靠近上表皮；韌皮部位於下側、靠近下表皮。"
+  },
+  {
+    "stem": "觀察甲、乙兩種植物莖的橫切面：甲的維管束散布其中，乙的維管束排成一圈。下列推論何者最合理？",
+    "options": [
+      "甲可能是向日葵",
+      "乙可能是玉米",
+      "甲的莖會逐年明顯加粗",
+      "乙的維管束中通常具有形成層"
+    ],
+    "answer": 3,
+    "explanation": "散生排列如玉米、水稻；環狀排列如向日葵、南瓜，通常具有形成層，可使莖逐漸加粗。"
+  },
+  {
+    "stem": "果農有時會在果樹枝條上環狀刻傷樹皮，讓上方的果實長得更大。這個做法主要是阻斷了哪一種物質的運送？",
+    "options": [
+      "水分向上運送",
+      "養分向下運送到根部",
+      "礦物質向上運送",
+      "氧氣進入氣孔"
+    ],
+    "answer": 1,
+    "explanation": "樹皮含韌皮部，環狀刻傷後葉片製造的養分無法往下送，而留在上方供果實利用。"
+  },
+  {
+    "stem": "某棵老樹的樹幹中心已經腐朽成空洞，但仍然枝葉茂盛。最合理的解釋是什麼？",
+    "options": [
+      "樹幹中心是韌皮部，本來就不運輸物質",
+      "樹木改由葉片直接吸收雨水",
+      "樹皮也能運輸水分",
+      "靠近樹幹中心的老木質部多已失去運輸功能，運水靠的是靠近形成層的新生木質部"
+    ],
+    "answer": 3,
+    "explanation": "負責運送水分的是靠近形成層的新生木質部；樹幹中心的老木質部多已失去運輸功能。"
+  },
+  {
+    "stem": "觀察木材橫切面的年輪，顏色淺、細胞體積大的部分，最可能形成於什麼時候？",
+    "options": [
+      "氣候溫暖、雨量多的春夏",
+      "氣候寒冷、雨量少的秋冬",
+      "任何季節都一樣",
+      "只在夜晚形成"
+    ],
+    "answer": 0,
+    "explanation": "春夏溫暖多雨，新生木質部細胞長得快，體積大而顏色淺。"
+  },
+  {
+    "stem": "關於植物體內物質運輸的方向，下列何者正確？",
+    "options": [
+      "水分經韌皮部雙向運輸",
+      "養分經木質部由下往上單向運輸",
+      "水分經木質部由下往上單向運輸，養分經韌皮部由供應處送往需求處",
+      "水分與養分都只能向下運輸"
+    ],
+    "answer": 2,
+    "explanation": "水分：木質部單向由下往上；養分：韌皮部，可向上也可向下。"
+  },
+  {
+    "stem": "夏天中午，小華發現校園的樹木葉片會散失大量水分。植物體內水分能向上運輸至高處葉片，最主要的動力是什麼？",
+    "options": [
+      "光合作用",
+      "根毛的吸力",
+      "形成層分裂",
+      "蒸散作用"
+    ],
+    "answer": 3,
+    "explanation": "水從氣孔蒸散產生拉力，把木質部的水柱往上拉，是水分向上運輸最主要的動力。"
+  },
+  {
+    "stem": "下列哪一個情況，植物的氣孔「最可能」是關閉的？",
+    "options": [
+      "晴朗的白天、但連續多日乾旱缺水",
+      "晴朗的白天、土壤水分充足",
+      "陰天的白天、土壤水分充足",
+      "清晨日出後、水分充足"
+    ],
+    "answer": 0,
+    "explanation": "氣孔一般白天開放、夜晚關閉，但植物體內缺水時，即使是白天也會關閉，以減少水分散失。"
+  },
+  {
+    "stem": "在實驗4-1中，甲量筒的芹菜保留葉片，乙量筒的芹菜葉片全部切除。30分鐘後，下列結果與解釋何者正確？",
+    "options": [
+      "乙液面下降較多，因為切口吸水較快",
+      "甲液面下降較多，因為葉片能進行蒸散作用",
+      "兩者相同，因為芹菜粗細相近",
+      "甲液面上升，因為葉片製造了水"
+    ],
+    "answer": 1,
+    "explanation": "有葉片的甲芹菜能經由氣孔蒸散散失水分，液面下降較多。"
+  },
+  {
+    "stem": "承上題，將甲芹菜的葉柄橫切，發現有色溶液呈環狀排列的點狀分布。這些有色的部位是什麼構造？",
+    "options": [
+      "韌皮部",
+      "表皮",
+      "木質部",
+      "形成層"
+    ],
+    "answer": 2,
+    "explanation": "有色溶液隨水分由木質部向上運送。"
+  },
+  {
+    "stem": "在菜園施用含氮、磷、鉀的肥料後，這些礦物質在植物體內的運輸路徑為何？",
+    "options": [
+      "根毛→木質部→莖、葉",
+      "葉片氣孔→韌皮部→根",
+      "根毛→韌皮部→莖、葉",
+      "莖的形成層→葉"
+    ],
+    "answer": 0,
+    "explanation": "礦物質溶於水中，由根毛吸收後經木質部往上運送。"
+  },
+  {
+    "stem": "關於人類心臟的構造，下列敘述何者正確？",
+    "options": [
+      "心臟位於胸腔中央偏右",
+      "心臟上方為心室，下方為心房",
+      "心臟由骨骼構成",
+      "心房與心室之間、心室與動脈之間具有瓣膜，可防止血液逆流"
+    ],
+    "answer": 3,
+    "explanation": "心臟位於胸腔中央偏左，上方為心房、下方為心室，瓣膜可防止血液逆流。"
+  },
+  {
+    "stem": "心臟收縮時，血液的流動方向為何？",
+    "options": [
+      "血液由靜脈流回心房",
+      "血液由心室流回心房",
+      "血液由心室擠壓進入動脈",
+      "血液由動脈流入心室"
+    ],
+    "answer": 2,
+    "explanation": "心臟收縮時，血液由心室擠壓進入動脈；舒張時血液由靜脈流回心房，再進入心室。"
+  },
+  {
+    "stem": "用顯微鏡觀察小魚尾鰭，發現某種血管最細，紅血球排成一列通過，且血液流得最慢。這種血管的主要功能是什麼？",
+    "options": [
+      "將血液帶離心臟",
+      "血液與組織細胞進行物質交換",
+      "使血液不會逆流",
+      "承受最大的血壓"
+    ],
+    "answer": 1,
+    "explanation": "微血管只由一層細胞構成，流速最慢，是物質交換的主要場所。"
+  },
+  {
+    "stem": "植物體與人體運輸構造的比較，下列配對何者最合適？",
+    "options": [
+      "韌皮部—紅血球：都負責運輸氧氣",
+      "韌皮部—瓣膜：都能防止逆流",
+      "根毛—心臟：都是運輸的動力來源",
+      "維管束—心血管系統：都負責物質的運輸"
+    ],
+    "answer": 3,
+    "explanation": "植物體內的物質運輸由維管束完成；人體負責物質運輸的主要系統是心血管系統。"
+  },
+  {
+    "stem": "阿翰測量運動前的心搏約72次／分。在原地跳躍一分鐘後立刻測量，下列哪一組數據最合理？（次／分）",
+    "options": [
+      "心搏110、脈搏110",
+      "心搏110、脈搏72",
+      "心搏72、脈搏110",
+      "心搏60、脈搏60"
+    ],
+    "answer": 0,
+    "explanation": "運動後心搏增加；脈搏跟著心搏振動，兩者次數相同。"
+  },
+  {
+    "stem": "某人抽血檢查發現白血球數量明顯增加。下列推測何者最合理？",
+    "options": [
+      "他的血液攜氧能力變強",
+      "他受傷後血液會更容易凝固",
+      "他可能正受到病原體感染",
+      "他的血漿中水分增加"
+    ],
+    "answer": 2,
+    "explanation": "白血球可變形穿過微血管壁吞噬病原體；感染時白血球數量常會增加。"
+  },
+  {
+    "stem": "關於紅血球的敘述，下列何者正確？",
+    "options": [
+      "具有細胞核，體積最大",
+      "呈雙凹圓盤狀，含血紅素能攜帶氧氣",
+      "呈不規則狀，能幫助凝血",
+      "數量是三種血球中最少的"
+    ],
+    "answer": 1,
+    "explanation": "紅血球呈雙凹圓盤狀、成熟時缺乏細胞核、數量最多，血紅素能與氧氣結合。"
+  }
+];
+
+
+    // ===== 學習分數（由各學習頁記錄在本機瀏覽器）=====
+    const STORE_KEY = 'ch4_41_43_v1';
+    const LEARN_PAGES = {"1_412": 6, "2_857": 6, "2b_163": 5, "3_236": 6, "4_691": 6, "4b_928": 4, "6_518": 6, "6b_207": 5, "7_943": 6, "7b_816": 7, "8_265": 6, "9b_342": 3};
+    function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{}; }catch(e){ return {}; } }
+    function computeLearning(){
+      const st = loadStore(), pages = st.pages || {};
+      let raw = 0, max = 0;
+      Object.entries(LEARN_PAGES).forEach(([p,n]) => {
+        max += n*3;
+        const q = (pages[p] && pages[p].q) || {};
+        Object.values(q).forEach(r => { if(r && r.pts) raw += r.pts; });
+      });
+      return { raw, max, score: Math.round(raw / max * 100) };
+    }
+
+    // ★ 你的 Google Apps Script Web App（已部署）網址（換成新的成績試算表網址時，只要改這一行）
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyBSlKbD1Eu-eF6RGhU81wQN2f8pg4c2wuaPvtgw-fCkHEUnskNWZ9yb81ldKq_TNXd/exec";
+
+    // 將分數上傳到試算表（使用 text/plain + no-cors，避免多數瀏覽器 CORS/preflight 問題）
+    function uploadScoreToSheet(payload){
+      return fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    const quizEl = document.getElementById("quiz");
+    const msgEl = document.getElementById("msg");
+    const resultEl = document.getElementById("result");
+    const detailEl = document.getElementById("detail");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const backToTopBtn = document.getElementById("backToTopBtn");
+
+    
+
+      // ★ 只有全部題目皆正確時，才解鎖「下一頁 →」
+      const nextLink = document.getElementById("nextLink");
+      function unlockNextIfPerfect(correctCount){
+        if(!nextLink) return;
+        const total = QUESTIONS.length;
+        if(correctCount === total){
+          nextLink.classList.remove("disabled");
+          nextLink.setAttribute("aria-disabled", "false");
+          nextLink.removeAttribute("tabindex");
+        }else{
+          nextLink.classList.add("disabled");
+          nextLink.setAttribute("aria-disabled", "true");
+          nextLink.setAttribute("tabindex", "-1");
+        }
+      }
+
+function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[m]));
+    }
+
+    function renderQuiz(){
+      const actions = quizEl.querySelector(".actions");
+      quizEl.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const qBox = document.createElement("div");
+        qBox.className = "q";
+        qBox.setAttribute("data-q", idx);
+
+        const head = document.createElement("div");
+        head.className = "qHead";
+
+        const left = document.createElement("div");
+        left.className = "qNum";
+        left.innerHTML = `<div class="numTag" aria-label="題號">${idx+1}</div>`;
+
+        const text = document.createElement("div");
+        text.className = "qText";
+        text.textContent = q.stem;
+
+        head.appendChild(left);
+        head.appendChild(text);
+
+        const opts = document.createElement("div");
+        opts.className = "options";
+
+        const letters = ["A","B","C","D"];
+        q.options.forEach((opt, oIdx) => {
+          const id = `q${idx}_o${oIdx}`;
+          const label = document.createElement("label");
+          label.className = "opt";
+          label.setAttribute("for", id);
+
+          label.innerHTML = `
+            <span class="letter">${letters[oIdx]}</span>
+            <input id="${id}" type="radio" name="q${idx}" value="${oIdx}" />
+            <span>${escapeHtml(opt)}</span>
+          `;
+          opts.appendChild(label);
+        });
+
+        qBox.appendChild(head);
+        qBox.appendChild(opts);
+        quizEl.appendChild(qBox);
+      });
+
+      quizEl.appendChild(actions);
+    }
+
+    function showMsg(text){
+      msgEl.textContent = text;
+      msgEl.style.display = "block";
+      msgEl.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    function clearMsg(){
+      msgEl.textContent = "";
+      msgEl.style.display = "none";
+    }
+
+    function getStudentInfo(){
+      const className = document.getElementById("className").value.trim();
+      const seatNo = document.getElementById("seatNo").value.trim();
+      const studentName = document.getElementById("studentName").value.trim();
+      return { className, seatNo, studentName };
+    }
+
+    function validateAllAnswered(){
+      const unanswered = [];
+      QUESTIONS.forEach((_, idx) => {
+        const picked = document.querySelector(`input[name="q${idx}"]:checked`);
+        if(!picked) unanswered.push(idx+1);
+      });
+      return unanswered;
+    }
+
+    function grade(){
+      const picks = [];
+      let correctCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const pickedEl = document.querySelector(`input[name="q${idx}"]:checked`);
+        const picked = pickedEl ? Number(pickedEl.value) : null;
+        picks.push(picked);
+        if(picked === q.answer) correctCount++;
+      });
+
+      return { picks, correctCount };
+    }
+
+    function renderResult({picks, correctCount}){
+      const { className, seatNo, studentName } = getStudentInfo();
+      const total = QUESTIONS.length;
+      const score = correctCount * 5;
+
+      document.getElementById("studentMeta").textContent =
+        `班級：${className}　座號：${seatNo}　姓名：${studentName}`;
+      document.getElementById("scoreBig").textContent = `${score} 分`;
+      const L = computeLearning();
+      document.getElementById("scoreSmall").innerHTML =
+        `答對 ${correctCount} / ${total} 題（每題 5 分）<br><b style="color:#7c3aed">學習分數：${L.score} 分</b>（學習頁得分 ${L.raw} / ${L.max}）`;
+
+      detailEl.innerHTML = "";
+      const letters = ["A","B","C","D"];
+
+      QUESTIONS.forEach((q, idx) => {
+        const picked = picks[idx];
+        const isOK = picked === q.answer;
+
+        const studentAns = (picked === null) ? "（未作答）" : `${letters[picked]}：${q.options[picked]}`;
+        const correctAns = `${letters[q.answer]}：${q.options[q.answer]}`;
+
+        const item = document.createElement("div");
+        item.className = "detailItem";
+        item.innerHTML = `
+          <div class="tagRow">
+            <div class="numTag" aria-label="題號">${idx+1}</div>
+            <div class="statusTag ${isOK ? "ok" : "bad"}">${isOK ? "答對" : "答錯"}</div>
+          </div>
+          <div style="margin:6px 0 0;">${escapeHtml(q.stem)}</div>
+          <p class="ansLine"><b>你的答案：</b>${escapeHtml(studentAns)}</p>
+          <p class="ansLine"><b>正確答案：</b>${escapeHtml(correctAns)}</p>
+          <div class="explain"><b>詳解：</b>${escapeHtml(q.explanation)}</div>
+        `;
+        detailEl.appendChild(item);
+      });
+
+      resultEl.style.display = "block";
+      resultEl.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function resetAll(){
+      clearMsg();
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      resultEl.style.display = "none";
+      detailEl.innerHTML = "";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "提交答案";
+      
+      unlockNextIfPerfect(0);
+window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    submitBtn.addEventListener("click", () => {
+      clearMsg();
+
+      const { className, seatNo, studentName } = getStudentInfo();
+      if(!className || !seatNo || !studentName){
+        showMsg("請先完整填寫：班級、座號、姓名。");
+        return;
+      }
+
+      const unanswered = validateAllAnswered();
+      if(unanswered.length){
+        const preview = unanswered.slice(0, 8).join("、");
+        const more = unanswered.length > 8 ? `…（共 ${unanswered.length} 題未作答）` : "";
+        showMsg(`尚有題目未作答：第 ${preview} 題${more}`);
+        const first = unanswered[0]-1;
+        const target = document.querySelector(`[data-q="${first}"]`);
+        if(target) target.scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+
+      const { picks, correctCount } = grade();
+      const total = QUESTIONS.length;
+      const score = correctCount * 5;
+
+      const letters = ["A","B","C","D"];
+      const answers = picks.map(p => letters[p]).join(",");
+
+      // 上傳到雲端試算表（總結評量工作表）
+      const learning = computeLearning();
+      uploadScoreToSheet({
+        className,
+        seatNo,
+        studentName,
+        score,
+        learningScore: learning.score,
+        learningRaw: learning.raw,
+        learningMax: learning.max,
+        correctCount,
+        total,
+        answers,
+        quizTitle: document.title,
+        userAgent: navigator.userAgent,
+        submittedAt: new Date().toISOString()
+      }).catch(()=>{ /* 送出失敗也不影響顯示分數 */ });
+
+      renderResult({ picks, correctCount });
+
+      
+
+      unlockNextIfPerfect(correctCount);
+// 避免重複送出：提交後先鎖定（按「清除重作」會解鎖）
+      submitBtn.disabled = true;
+      submitBtn.textContent = "已提交";
+    });
+
+    resetBtn.addEventListener("click", resetAll);
+    backToTopBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+
+    renderQuiz();
+    (function prefill(){
+      const st = loadStore().student || {};
+      [['className',st.className],['seatNo',st.seatNo],['studentName',st.studentName]].forEach(([id,v])=>{
+        const el=document.getElementById(id); if(el && v && !el.value) el.value=v; });
+    })();
+  </script>
+</body>
+</html>
