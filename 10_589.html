@@ -420,7 +420,7 @@
     <!-- Footer Navigation -->
     <footer class="footerNav" aria-label="頁尾導覽">
       <a class="navBtn" id="prevLink" href="9b_342.html">← 上一頁</a>
-      <a class="navBtn primary disabled" id="nextLink" href="./index.html" aria-disabled="true" tabindex="-1">下一頁 →</a>
+      <a class="navBtn primary disabled" id="nextLink" href="./11_327.html" aria-disabled="true" tabindex="-1">下一頁 →</a>
     </footer>
 
   <script>
@@ -898,7 +898,14 @@ window.scrollTo({top:0, behavior:"smooth"});
 
       
 
-      unlockNextIfPerfect(correctCount);
+      // 存下這次的成績，供「成績頁」顯示；提交後即可前往成績頁
+      try{
+        const st = loadStore(); const L2 = computeLearning();
+        st.final = { score, correctCount, total, learningScore: L2.score, learningRaw: L2.raw, learningMax: L2.max,
+                     className, seatNo, studentName, at: new Date().toISOString() };
+        localStorage.setItem(STORE_KEY, JSON.stringify(st));
+      }catch(e){}
+      unlockNextIfPerfect(total);
 // 避免重複送出：提交後先鎖定（按「清除重作」會解鎖）
       submitBtn.disabled = true;
       submitBtn.textContent = "已提交";
