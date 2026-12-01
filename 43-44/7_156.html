@@ -118,13 +118,24 @@ body{padding-bottom:70px}
 .wgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
 @media (max-width:720px){.wgrid2{grid-template-columns:1fr}}
 
+.rbar{padding:12px 16px;position:sticky;top:6px;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(4px)}
+.rbarRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rbarS{margin-left:auto;font-weight:800;color:#475569}.rbarS+.rbarS{margin-left:8px}
+.qc{border:2px dashed #c4b5fd;background:#faf5ff;padding:14px 18px}
+.qcH{font-weight:800;font-size:17px;margin-bottom:8px}.qcK{display:inline-block;background:#7c3aed;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:8px}
+.qcO{display:flex;flex-wrap:wrap;gap:8px}.qcB{border:2px solid #ddd6fe;background:#fff;border-radius:12px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer}
+.qcB:hover{border-color:#7c3aed}.qcB.ok{background:#dcfce7;border-color:#16a34a}.qcB.no{background:#fee2e2;border-color:#ef4444;opacity:.7}
+.qcE{margin-top:10px;padding:10px 12px;border-radius:10px;background:#ecfdf5;font-weight:600}
+body.cloze .card:not(#quizCard) .kw:not(.rev){color:transparent!important;background:#e2e8f0!important;border-bottom:2px dashed #94a3b8;cursor:pointer;border-radius:6px}
+body.cloze .card:not(#quizCard) .kw:not(.rev)::after{content:'';}
+body.cloze .kw.rev{animation:kwpop .35s}@keyframes kwpop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+
 </style>
 </head>
 <body>
 <header class="hero"><div class="hero-inner"><div><span class="sec">人體的循環系統</span><h1>淋巴系統<span class="srcnote" style="display:inline-block;font-size:.42em;font-weight:700;margin-left:.8em;padding:3px 12px;border-radius:999px;border:1px solid currentColor;opacity:.85;vertical-align:middle;white-space:nowrap">圖片出自翰林課本</span></h1><p>除了心血管系統，人體還有淋巴系統。看看組織液如何變成淋巴，又如何回到血液中。</p></div>
 <div class="chip">⭐ 答對題目可以累積學習分數</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="num">1</span>淋巴系統的組成</h2><div class="cols"><div><p>人體的<span class="kw kw3">淋巴系統</span>，包括<span class="kw kw3">淋巴</span>、<span class="kw kw4">淋巴管</span>與<span class="kw kw5">淋巴結</span>等。</p><div class="flips"><div class="flip"><div class="inner"><div class="f"><div>淋巴<small>點擊卡片翻面</small></div></div><div class="b"><div>組織液滲入淋巴管後，便稱為<span class="kw kw3">淋巴</span></div></div></div></div><div class="flip"><div class="inner"><div class="f"><div>淋巴管<small>點擊卡片翻面</small></div></div><div class="b"><div>淋巴流動的管道，最後連接到<span class="kw kw1">靜脈</span></div></div></div></div><div class="flip"><div class="inner"><div class="f"><div>淋巴結<small>點擊卡片翻面</small></div></div><div class="b"><div>顆粒狀構造，可<span class="kw kw5">過濾</span>淋巴中的病原體或異物</div></div></div></div></div></div><figure class="photo "><img src="44_23.jpg" alt="人體的淋巴系統（淋巴本身透明無色，圖中以黃色表示）" loading="lazy"><figcaption>人體的淋巴系統（淋巴本身透明無色，圖中以黃色表示）</figcaption></figure></div></section><section class="card"><h2><span class="num">2</span>組織液與淋巴</h2><p>在人體中，部分<span class="kw kw2">血漿</span>會由<span class="kw kw2">微血管滲出</span>至組織細胞間，稱為<span class="kw kw4">組織液</span>。</p><p>當組織液<span class="kw kw3">滲入淋巴管</span>中，便稱為<span class="kw kw3">淋巴</span>。</p><p>淋巴在淋巴管中流動，最後<span class="kw kw1">進入靜脈</span>，重新回到心血管系統中。</p><figure class="photo narrow"><img src="44_lf.jpg" alt="血漿 → 組織液 → 淋巴 → 回到靜脈" loading="lazy"><figcaption>血漿 → 組織液 → 淋巴 → 回到靜脈</figcaption></figure><figure class="photo "><img src="44_24.jpg" alt="淋巴管收集組織液示意圖" loading="lazy"><figcaption>淋巴管收集組織液示意圖</figcaption></figure></section><section class="card"><h2><span class="num">💧</span>動畫：組織液與淋巴的旅程<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">💧 動畫</span>按「下一步」，看看血漿如何變成組織液、淋巴，最後回到血液中。
+<section class="card rbar"><div class="rbarRow"><b>📖 閱讀模式</b><button type="button" class="wbtn on" id="rmN">一般閱讀</button><button type="button" class="wbtn" id="rmC">🙈 挖空挑戰（重點詞先遮住，猜猜看再點開）</button><span class="rbarS">🤔 邊讀邊想：<b id="qcDone">0</b> / 3</span><span class="rbarS" id="clzS" hidden>已揭開 <b id="clzN">0</b> / <b id="clzT">0</b></span></div></section><section class="card"><h2><span class="num">1</span>淋巴系統的組成</h2><div class="cols"><div><p>人體的<span class="kw kw3">淋巴系統</span>，包括<span class="kw kw3">淋巴</span>、<span class="kw kw4">淋巴管</span>與<span class="kw kw5">淋巴結</span>等。</p><div class="flips"><div class="flip"><div class="inner"><div class="f"><div>淋巴<small>點擊卡片翻面</small></div></div><div class="b"><div>組織液滲入淋巴管後，便稱為<span class="kw kw3">淋巴</span></div></div></div></div><div class="flip"><div class="inner"><div class="f"><div>淋巴管<small>點擊卡片翻面</small></div></div><div class="b"><div>淋巴流動的管道，最後連接到<span class="kw kw1">靜脈</span></div></div></div></div><div class="flip"><div class="inner"><div class="f"><div>淋巴結<small>點擊卡片翻面</small></div></div><div class="b"><div>顆粒狀構造，可<span class="kw kw5">過濾</span>淋巴中的病原體或異物</div></div></div></div></div></div><figure class="photo "><img src="44_23.jpg" alt="人體的淋巴系統（淋巴本身透明無色，圖中以黃色表示）" loading="lazy"><figcaption>人體的淋巴系統（淋巴本身透明無色，圖中以黃色表示）</figcaption></figure></div></section><section class="card qc" data-a="0"><div class="qcH"><span class="qcK">🤔 讀完想一想</span>淋巴結是什麼樣子的構造？</div><div class="qcO"><button type="button" class="qcB" data-i="0">顆粒狀</button><button type="button" class="qcB" data-i="1">長管狀</button><button type="button" class="qcB" data-i="2">薄片狀</button></div><div class="qcE" hidden>淋巴結是顆粒狀的構造，可以過濾淋巴中的病原體或異物。</div></section><section class="card"><h2><span class="num">2</span>組織液與淋巴</h2><p>在人體中，部分<span class="kw kw2">血漿</span>會由<span class="kw kw2">微血管滲出</span>至組織細胞間，稱為<span class="kw kw4">組織液</span>。</p><p>當組織液<span class="kw kw3">滲入淋巴管</span>中，便稱為<span class="kw kw3">淋巴</span>。</p><p>淋巴在淋巴管中流動，最後<span class="kw kw1">進入靜脈</span>，重新回到心血管系統中。</p><figure class="photo narrow"><img src="44_lf.jpg" alt="血漿 → 組織液 → 淋巴 → 回到靜脈" loading="lazy"><figcaption>血漿 → 組織液 → 淋巴 → 回到靜脈</figcaption></figure><figure class="photo "><img src="44_24.jpg" alt="淋巴管收集組織液示意圖" loading="lazy"><figcaption>淋巴管收集組織液示意圖</figcaption></figure></section><section class="card qc" data-a="1"><div class="qcH"><span class="qcK">🤔 讀完想一想</span>組織液滲入淋巴管後，改稱為什麼？</div><div class="qcO"><button type="button" class="qcB" data-i="0">血漿</button><button type="button" class="qcB" data-i="1">淋巴</button><button type="button" class="qcB" data-i="2">組織液</button></div><div class="qcE" hidden>血漿 → 組織液 → 淋巴：同樣的液體，在不同位置有不同名稱。</div></section><section class="card"><h2><span class="num">💧</span>動畫：組織液與淋巴的旅程<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">💧 動畫</span>按「下一步」，看看血漿如何變成組織液、淋巴，最後回到血液中。
 <button type="button" class="wbtn" id="lyPrev">◀ 上一步</button><button type="button" class="btn" id="lyNext">下一步 ▶</button><span id="lyStep" style="font-weight:800"></span></div>
 <svg viewBox="0 0 600 300" style="width:100%;background:#fff;border-radius:12px;border:1px solid #e2e8f0">
 <rect x="20" y="30" width="460" height="40" rx="20" fill="#fecaca"/><text x="30" y="22" font-size="13" fill="#b91c1c">微血管</text>
@@ -133,7 +144,7 @@ body{padding-bottom:70px}
 <ellipse cx="480" cy="215" rx="40" ry="28" fill="#86efac" stroke="#16a34a" stroke-width="2"/><text x="480" y="220" font-size="12" text-anchor="middle" font-weight="800">淋巴結</text>
 <path d="M515 200 Q560 160 560 80 L560 40" stroke="#bfdbfe" stroke-width="30" fill="none" stroke-linecap="round"/><text x="580" y="70" font-size="13" fill="#1d4ed8" writing-mode="tb">靜脈</text>
 <g id="lyDots"></g><g id="lyBugs"></g></svg>
-<div class="winfo" id="lyInfo"></div></div></section><section class="card"><h2><span class="num">3</span>淋巴系統的功能</h2><div class="cols"><div><p>當淋巴流經顆粒狀的<span class="kw kw5">淋巴結</span>時，其中所含的<span class="kw kw2">病原體或異物</span>，會被淋巴結<span class="kw kw5">過濾</span>，並由在淋巴結中聚集的<span class="kw kw5">白血球</span>清除。</p><p>因此淋巴系統的功能除了可以<span class="kw kw1">把組織液送回心血管系統</span>之外，還可以<span class="kw kw2">防止病原體的擴散</span>，是人體防禦作用中重要的一環。</p></div><figure class="photo "><img src="44_25.jpg" alt="感冒時，有時可以發現頸部的淋巴結腫脹" loading="lazy"><figcaption>感冒時，有時可以發現頸部的淋巴結腫脹</figcaption></figure></div><details class="think"><summary>💡 探究提問：感冒時，為什麼脖子兩側的淋巴結常會腫起來？（想一想，再點開看答案）</summary><div>因為淋巴結中聚集的<span class="kw kw5">白血球</span>正在清除淋巴中的病原體，所以淋巴結會腫脹。</div></details></section><section class="card"><h2><span class="num">🧪</span>動手實驗：淋巴管堵住會怎樣？<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">💧 組織液水位實驗</span>血漿不斷由微血管滲出成為組織液。如果<b>淋巴管被堵住</b>，會發生什麼事？</div>
+<div class="winfo" id="lyInfo"></div></div></section><section class="card"><h2><span class="num">3</span>淋巴系統的功能</h2><div class="cols"><div><p>當淋巴流經顆粒狀的<span class="kw kw5">淋巴結</span>時，其中所含的<span class="kw kw2">病原體或異物</span>，會被淋巴結<span class="kw kw5">過濾</span>，並由在淋巴結中聚集的<span class="kw kw5">白血球</span>清除。</p><p>因此淋巴系統的功能除了可以<span class="kw kw1">把組織液送回心血管系統</span>之外，還可以<span class="kw kw2">防止病原體的擴散</span>，是人體防禦作用中重要的一環。</p></div><figure class="photo "><img src="44_25.jpg" alt="感冒時，有時可以發現頸部的淋巴結腫脹" loading="lazy"><figcaption>感冒時，有時可以發現頸部的淋巴結腫脹</figcaption></figure></div><details class="think"><summary>💡 探究提問：感冒時，為什麼脖子兩側的淋巴結常會腫起來？（想一想，再點開看答案）</summary><div>因為淋巴結中聚集的<span class="kw kw5">白血球</span>正在清除淋巴中的病原體，所以淋巴結會腫脹。</div></details></section><section class="card qc" data-a="0"><div class="qcH"><span class="qcK">🤔 讀完想一想</span>感冒時，脖子兩側常會摸到腫起來的顆粒，那最可能是？</div><div class="qcO"><button type="button" class="qcB" data-i="0">淋巴結</button><button type="button" class="qcB" data-i="1">微血管</button><button type="button" class="qcB" data-i="2">瓣膜</button></div><div class="qcE" hidden>淋巴結中聚集的白血球正在清除病原體，所以會腫脹。</div></section><section class="card"><h2><span class="num">🧪</span>動手實驗：淋巴管堵住會怎樣？<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">💧 組織液水位實驗</span>血漿不斷由微血管滲出成為組織液。如果<b>淋巴管被堵住</b>，會發生什麼事？</div>
 <div class="wbar"><span>淋巴管：</span><button type="button" class="wbtn on" id="edO">暢通</button><button type="button" class="wbtn" id="edB">阻塞</button>
 <button type="button" class="btn" id="edGo">▶ 開始觀察 10 秒</button></div>
 <div class="wgrid2"><svg viewBox="0 0 400 240" style="width:100%;background:#fff;border-radius:12px;border:1px solid #e2e8f0">
@@ -155,18 +166,6 @@ body{padding-bottom:70px}
 <div class="lbadge" id="lbadge" aria-live="polite"><span class="pop"></span><div class="t">⭐ 學習分數</div><div class="v"></div></div>
 <script>
 
-(function(){const $=id=>document.getElementById(id);let blocked=false,run=null,done=[0,0];
-function setB(b){if(run)return;blocked=b;$('edO').classList.toggle('on',!b);$('edB').classList.toggle('on',b);$('edX').setAttribute('opacity',b?1:0);$('edLy').setAttribute('fill',b?'#e5e7eb':'#fde047');}
-$('edO').onclick=()=>setB(false);$('edB').onclick=()=>setB(true);
-function draw(v){const h=Math.min(136,v*1.2);$('edLv').setAttribute('y',178-h);$('edLv').setAttribute('height',h);$('edV').textContent=Math.round(v);$('edTis').style.transform='scale('+(1+Math.max(0,v-25)/180)+')';}
-$('edGo').onclick=()=>{if(run)return;let v=20,t=0;draw(v);$('edInfo').innerHTML=blocked?'⏳ 淋巴管阻塞中……組織液只進不出！':'⏳ 觀察中……血漿滲出成為組織液，組織液再滲入淋巴管。';
- run=setInterval(()=>{t+=0.5;v+=4;if(!blocked)v-=4;draw(v);$('edT').textContent=t.toFixed(0);
-  if(t>=10){clearInterval(run);run=null;const i=blocked?1:0;
-   $('edInfo').innerHTML=blocked?'⚠️ 淋巴管阻塞時，組織液<b>無法</b>經淋巴回到心血管系統，越積越多，組織就<b>腫起來</b>了（水腫）。':'✅ 淋巴管暢通時，組織液滲入淋巴管成為<b>淋巴</b>，最後進入<b>靜脈</b>，所以組織液的量維持穩定。';
-   if(!done[i]){done[i]=1;$('edD'+i).textContent='✅ '+['暢通','阻塞'][i];}
-   if(done[0]&&done[1])$('edInfo').innerHTML+='<br>📌 結論：淋巴系統能<b>把組織液送回心血管系統</b>。<span class="wdone">完成</span>';else $('edInfo').innerHTML+='<br>👉 換另一種情況再試一次。';}},250);};
-draw(20);})();
-
 (function(){const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
 const S=[['① 微血管中的血漿','血液在微血管中流動，<b>血漿</b>中帶有水和各種物質。'],
 ['② 血漿滲出 → 組織液','部分<b>血漿</b>由<b>微血管滲出</b>到組織細胞之間，稱為<b>組織液</b>。'],
@@ -181,7 +180,32 @@ let s=0;function go(n){s=Math.max(0,Math.min(4,n));
  dots.forEach((d,k)=>{d.style.transform='translate('+P[s][k][0]+'px,'+P[s][k][1]+'px)';d.setAttribute('fill',s===0?'#fca5a5':(s>=4?'#93c5fd':'#facc15'));});
  bugs.forEach((b,k)=>{b.style.opacity=(s===2||s===3)?1:0;b.style.transform='translate('+B[s][k][0]+'px,'+B[s][k][1]+'px)'+(s===3?' scale(.4)':'');});
  $('lyStep').textContent=S[s][0];$('lyInfo').innerHTML=S[s][1]+(s===3?'<br>🛡 這就是感冒時淋巴結常會<b>腫脹</b>的原因。':'');}
-$('lyNext').onclick=()=>go(s+1);$('lyPrev').onclick=()=>go(s-1);go(0);})();</script>
+$('lyNext').onclick=()=>go(s+1);$('lyPrev').onclick=()=>go(s-1);go(0);})();
+
+(function(){const $=id=>document.getElementById(id);let blocked=false,run=null,done=[0,0];
+function setB(b){if(run)return;blocked=b;$('edO').classList.toggle('on',!b);$('edB').classList.toggle('on',b);$('edX').setAttribute('opacity',b?1:0);$('edLy').setAttribute('fill',b?'#e5e7eb':'#fde047');}
+$('edO').onclick=()=>setB(false);$('edB').onclick=()=>setB(true);
+function draw(v){const h=Math.min(136,v*1.2);$('edLv').setAttribute('y',178-h);$('edLv').setAttribute('height',h);$('edV').textContent=Math.round(v);$('edTis').style.transform='scale('+(1+Math.max(0,v-25)/180)+')';}
+$('edGo').onclick=()=>{if(run)return;let v=20,t=0;draw(v);$('edInfo').innerHTML=blocked?'⏳ 淋巴管阻塞中……組織液只進不出！':'⏳ 觀察中……血漿滲出成為組織液，組織液再滲入淋巴管。';
+ run=setInterval(()=>{t+=0.5;v+=4;if(!blocked)v-=4;draw(v);$('edT').textContent=t.toFixed(0);
+  if(t>=10){clearInterval(run);run=null;const i=blocked?1:0;
+   $('edInfo').innerHTML=blocked?'⚠️ 淋巴管阻塞時，組織液<b>無法</b>經淋巴回到心血管系統，越積越多，組織就<b>腫起來</b>了（水腫）。':'✅ 淋巴管暢通時，組織液滲入淋巴管成為<b>淋巴</b>，最後進入<b>靜脈</b>，所以組織液的量維持穩定。';
+   if(!done[i]){done[i]=1;$('edD'+i).textContent='✅ '+['暢通','阻塞'][i];}
+   if(done[0]&&done[1])$('edInfo').innerHTML+='<br>📌 結論：淋巴系統能<b>把組織液送回心血管系統</b>。<span class="wdone">完成</span>';else $('edInfo').innerHTML+='<br>👉 換另一種情況再試一次。';}},250);};
+draw(20);})();
+
+(function(){const $=id=>document.getElementById(id);let done=0;
+document.querySelectorAll('.qc').forEach(c=>{const a=+c.dataset.a;let solved=false;
+ c.querySelectorAll('.qcB').forEach(b=>b.onclick=()=>{if(solved)return;const i=+b.dataset.i;
+  if(i===a){solved=true;b.classList.add('ok');c.querySelector('.qcE').hidden=false;c.querySelector('.qcE').textContent='✅ '+c.querySelector('.qcE').textContent;done++;$('qcDone').textContent=done;}
+  else{b.classList.add('no');b.disabled=true;}});});
+const kws=[...document.querySelectorAll('.card:not(#quizCard) .kw')];
+if(!kws.length){$('rmC').style.display='none';$('rmN').style.display='none';document.querySelector('.rbarRow b').style.display='none';}
+function cnt(){$('clzN').textContent=kws.filter(k=>k.classList.contains('rev')).length;$('clzT').textContent=kws.length;}
+kws.forEach(k=>k.addEventListener('click',()=>{if(document.body.classList.contains('cloze')){k.classList.add('rev');cnt();}}));
+$('rmC').onclick=()=>{document.body.classList.add('cloze');kws.forEach(k=>k.classList.remove('rev'));$('rmC').classList.add('on');$('rmN').classList.remove('on');$('clzS').hidden=false;cnt();};
+$('rmN').onclick=()=>{document.body.classList.remove('cloze');$('rmN').classList.add('on');$('rmC').classList.remove('on');$('clzS').hidden=true;};
+})();</script>
 <script>
 (function(){
 const QS = [{"type": "order", "title": "依序排出「淋巴」形成並回到血液的過程", "items": ["血漿由微血管滲出", "成為組織液", "組織液滲入淋巴管成為淋巴", "淋巴在淋巴管中流動", "進入靜脈，回到心血管系統"], "explain": "血漿→組織液→淋巴→淋巴管→靜脈。"}, {"type": "single", "title": "淋巴匯集回血液循環的入口為何？", "options": ["動脈", "靜脈", "微血管", "心臟"], "answer": 1, "explain": "淋巴在淋巴管中流動，最後進入靜脈。"}, {"type": "single", "title": "淋巴結內的白血球主要功能為何？", "options": ["運送氧氣", "運輸養分", "清除病原體", "癒合傷口"], "answer": 2, "explain": "淋巴結會過濾病原體或異物，並由聚集的白血球清除。"}, {"type": "multi", "title": "淋巴系統有哪些功能？（可複選）", "options": ["把組織液送回心血管系統", "防止病原體的擴散", "推動血液流動", "攜帶氧氣到全身"], "answer": [0, 1], "explain": "推動血液靠心臟（心搏），攜帶氧氣靠紅血球。"}, {"type": "select", "title": "名詞配對", "rows": [{"label": "血漿由微血管滲出至組織細胞間，稱為", "options": ["組織液", "淋巴", "血清"], "answer": "組織液"}, {"label": "組織液滲入淋巴管中，便稱為", "options": ["組織液", "淋巴", "血清"], "answer": "淋巴"}, {"label": "可過濾淋巴中病原體的顆粒狀構造是", "options": ["淋巴結", "淋巴管", "瓣膜"], "answer": "淋巴結"}], "explain": "同樣的液體在不同位置有不同名稱：血漿→組織液→淋巴。"}, {"type": "tf", "title": "淋巴系統和心血管系統完全分開，淋巴不會回到血液中。", "answer": false, "explain": "淋巴最後會進入靜脈，重新回到心血管系統中。"}];

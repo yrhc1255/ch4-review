@@ -118,13 +118,24 @@ body{padding-bottom:70px}
 .wgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
 @media (max-width:720px){.wgrid2{grid-template-columns:1fr}}
 
+.rbar{padding:12px 16px;position:sticky;top:6px;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(4px)}
+.rbarRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rbarS{margin-left:auto;font-weight:800;color:#475569}.rbarS+.rbarS{margin-left:8px}
+.qc{border:2px dashed #c4b5fd;background:#faf5ff;padding:14px 18px}
+.qcH{font-weight:800;font-size:17px;margin-bottom:8px}.qcK{display:inline-block;background:#7c3aed;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:8px}
+.qcO{display:flex;flex-wrap:wrap;gap:8px}.qcB{border:2px solid #ddd6fe;background:#fff;border-radius:12px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer}
+.qcB:hover{border-color:#7c3aed}.qcB.ok{background:#dcfce7;border-color:#16a34a}.qcB.no{background:#fee2e2;border-color:#ef4444;opacity:.7}
+.qcE{margin-top:10px;padding:10px 12px;border-radius:10px;background:#ecfdf5;font-weight:600}
+body.cloze .card:not(#quizCard) .kw:not(.rev){color:transparent!important;background:#e2e8f0!important;border-bottom:2px dashed #94a3b8;cursor:pointer;border-radius:6px}
+body.cloze .card:not(#quizCard) .kw:not(.rev)::after{content:'';}
+body.cloze .kw.rev{animation:kwpop .35s}@keyframes kwpop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+
 </style>
 </head>
 <body>
 <header class="hero"><div class="hero-inner"><div><span class="sec">人體的循環系統</span><h1>心血管系統的循環途徑<span class="srcnote" style="display:inline-block;font-size:.42em;font-weight:700;margin-left:.8em;padding:3px 12px;border-radius:999px;border:1px solid currentColor;opacity:.85;vertical-align:middle;white-space:nowrap">圖片出自翰林課本</span></h1><p>人體的循環系統包含心血管系統與淋巴系統。先認識血液在體內的兩條循環路線：體循環與肺循環。</p></div>
 <div class="chip">⭐ 答對題目可以累積學習分數</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="num">0</span>兩種循環<span class="tag">總覽</span></h2><p>人體的心血管系統的循環包括<span class="kw kw2">體循環</span>和<span class="kw kw1">肺循環</span>。</p><p><span class="kw kw2">體循環</span>是<span class="kw kw2">心臟與全身間</span>的循環，<span class="kw kw1">肺循環</span>是<span class="kw kw1">心臟與肺臟間</span>的循環，兩種循環會<span class="kw kw4">同時進行</span>。</p><div class="flips"><div class="flip"><div class="inner"><div class="f"><div>體循環<small>點擊卡片翻面</small></div></div><div class="b"><div>心臟 ⇄ <span class="kw kw2">全身</span><br>起點：<span class="kw kw2">左心室</span><br>終點：<span class="kw kw1">右心房</span></div></div></div></div><div class="flip"><div class="inner"><div class="f"><div>肺循環<small>點擊卡片翻面</small></div></div><div class="b"><div>心臟 ⇄ <span class="kw kw1">肺臟</span><br>起點：<span class="kw kw1">右心室</span><br>終點：<span class="kw kw2">左心房</span></div></div></div></div></div></section><section class="card"><h2><span class="num">1</span>體循環</h2><div class="cols"><div><p>人體進行<span class="kw kw2">體循環</span>時，鮮紅色的<span class="kw kw2">充氧血</span>由<span class="kw kw2">左心室</span>出發，經由<span class="kw kw2">主動脈</span>、小動脈與微血管運送到全身。</p><p>血液中的<span class="kw kw2">氧氣</span>由微血管擴散到周圍的組織細胞，而組織細胞產生的<span class="kw kw1">二氧化碳</span>等廢物，則擴散進入微血管。</p><p>隨著二氧化碳增加，氧氣減少，血液逐漸呈現暗紅色的<span class="kw kw1">缺氧血</span>。</p><p>隨後，微血管中的血液流入小靜脈，慢慢匯集至<span class="kw kw1">大靜脈</span>後回到<span class="kw kw1">右心房</span>。在右心房中的缺氧血會向下進入右心室，準備進行肺循環。</p><figure class="photo "><img src="44_19.jpg" alt="組織細胞與微血管氣體交換" loading="lazy"><figcaption>組織細胞與微血管氣體交換</figcaption></figure></div><figure class="photo "><img src="44_20.jpg" alt="心臟與全身間的循環（體循環）" loading="lazy"><figcaption>心臟與全身間的循環（體循環）</figcaption></figure></div></section><section class="card"><h2><span class="num">2</span>肺循環</h2><div class="cols"><div><p>人體進行<span class="kw kw1">肺循環</span>時，暗紅色的<span class="kw kw1">缺氧血</span>由<span class="kw kw1">右心室</span>出發，經<span class="kw kw1">肺動脈</span>送往肺臟。</p><p>血液中的<span class="kw kw1">二氧化碳</span>會在肺部微血管擴散進入<span class="kw kw3">肺泡</span>，而肺泡中的<span class="kw kw2">氧氣</span>則擴散進入微血管。</p><p>隨著氧氣增加，二氧化碳減少，血液逐漸呈現鮮紅色的<span class="kw kw2">充氧血</span>。</p><p>隨後，肺部微血管的血液經由<span class="kw kw2">肺靜脈</span>送回<span class="kw kw2">左心房</span>。在左心房的充氧血會向下進入左心室，準備進行下一次的體循環，將氧氣送至全身。</p><figure class="photo "><img src="44_21.jpg" alt="肺部微血管與肺泡氣體交換" loading="lazy"><figcaption>肺部微血管與肺泡氣體交換</figcaption></figure></div><figure class="photo "><img src="44_22.jpg" alt="心臟與肺臟間的循環（肺循環）" loading="lazy"><figcaption>心臟與肺臟間的循環（肺循環）</figcaption></figure></div><div class="callout">⚠️ 注意：<b>肺動脈</b>內流的是<b>缺氧血</b>，<b>肺靜脈</b>內流的是<b>充氧血</b>！動脈、靜脈是依「離開或回到心臟」來命名，不是依血液含氧多少。</div></section><section class="card"><h2><span class="num">🫧</span>動手實驗：氣體交換<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">🫧 氣體交換實驗室</span>選一個地點，先<b>預測</b>氧氣往哪裡跑，再<b>播放</b>看看！</div>
+<section class="card rbar"><div class="rbarRow"><b>📖 閱讀模式</b><button type="button" class="wbtn on" id="rmN">一般閱讀</button><button type="button" class="wbtn" id="rmC">🙈 挖空挑戰（重點詞先遮住，猜猜看再點開）</button><span class="rbarS">🤔 邊讀邊想：<b id="qcDone">0</b> / 3</span><span class="rbarS" id="clzS" hidden>已揭開 <b id="clzN">0</b> / <b id="clzT">0</b></span></div></section><section class="card qc" data-a="2"><div class="qcH"><span class="qcK">🤔 猜猜看</span>血液從心臟出發後，是先去全身、還是先去肺臟？</div><div class="qcO"><button type="button" class="qcB" data-i="0">先去全身，再去肺臟</button><button type="button" class="qcB" data-i="1">先去肺臟，再去全身</button><button type="button" class="qcB" data-i="2">兩條路線同時進行</button></div><div class="qcE" hidden>心臟左側把血液送往全身、右側把血液送往肺臟，體循環與肺循環同時進行！</div></section><section class="card"><h2><span class="num">0</span>兩種循環<span class="tag">總覽</span></h2><p>人體的心血管系統的循環包括<span class="kw kw2">體循環</span>和<span class="kw kw1">肺循環</span>。</p><p><span class="kw kw2">體循環</span>是<span class="kw kw2">心臟與全身間</span>的循環，<span class="kw kw1">肺循環</span>是<span class="kw kw1">心臟與肺臟間</span>的循環，兩種循環會<span class="kw kw4">同時進行</span>。</p><div class="flips"><div class="flip"><div class="inner"><div class="f"><div>體循環<small>點擊卡片翻面</small></div></div><div class="b"><div>心臟 ⇄ <span class="kw kw2">全身</span><br>起點：<span class="kw kw2">左心室</span><br>終點：<span class="kw kw1">右心房</span></div></div></div></div><div class="flip"><div class="inner"><div class="f"><div>肺循環<small>點擊卡片翻面</small></div></div><div class="b"><div>心臟 ⇄ <span class="kw kw1">肺臟</span><br>起點：<span class="kw kw1">右心室</span><br>終點：<span class="kw kw2">左心房</span></div></div></div></div></div></section><section class="card"><h2><span class="num">1</span>體循環</h2><div class="cols"><div><p>人體進行<span class="kw kw2">體循環</span>時，鮮紅色的<span class="kw kw2">充氧血</span>由<span class="kw kw2">左心室</span>出發，經由<span class="kw kw2">主動脈</span>、小動脈與微血管運送到全身。</p><p>血液中的<span class="kw kw2">氧氣</span>由微血管擴散到周圍的組織細胞，而組織細胞產生的<span class="kw kw1">二氧化碳</span>等廢物，則擴散進入微血管。</p><p>隨著二氧化碳增加，氧氣減少，血液逐漸呈現暗紅色的<span class="kw kw1">缺氧血</span>。</p><p>隨後，微血管中的血液流入小靜脈，慢慢匯集至<span class="kw kw1">大靜脈</span>後回到<span class="kw kw1">右心房</span>。在右心房中的缺氧血會向下進入右心室，準備進行肺循環。</p><figure class="photo "><img src="44_19.jpg" alt="組織細胞與微血管氣體交換" loading="lazy"><figcaption>組織細胞與微血管氣體交換</figcaption></figure></div><figure class="photo "><img src="44_20.jpg" alt="心臟與全身間的循環（體循環）" loading="lazy"><figcaption>心臟與全身間的循環（體循環）</figcaption></figure></div></section><section class="card qc" data-a="0"><div class="qcH"><span class="qcK">🤔 讀完想一想</span>體循環中，氧氣會從哪裡擴散到哪裡？</div><div class="qcO"><button type="button" class="qcB" data-i="0">微血管 → 組織細胞</button><button type="button" class="qcB" data-i="1">組織細胞 → 微血管</button></div><div class="qcE" hidden>氧氣由微血管擴散到組織細胞，二氧化碳則由組織細胞擴散進入微血管。</div></section><section class="card"><h2><span class="num">2</span>肺循環</h2><div class="cols"><div><p>人體進行<span class="kw kw1">肺循環</span>時，暗紅色的<span class="kw kw1">缺氧血</span>由<span class="kw kw1">右心室</span>出發，經<span class="kw kw1">肺動脈</span>送往肺臟。</p><p>血液中的<span class="kw kw1">二氧化碳</span>會在肺部微血管擴散進入<span class="kw kw3">肺泡</span>，而肺泡中的<span class="kw kw2">氧氣</span>則擴散進入微血管。</p><p>隨著氧氣增加，二氧化碳減少，血液逐漸呈現鮮紅色的<span class="kw kw2">充氧血</span>。</p><p>隨後，肺部微血管的血液經由<span class="kw kw2">肺靜脈</span>送回<span class="kw kw2">左心房</span>。在左心房的充氧血會向下進入左心室，準備進行下一次的體循環，將氧氣送至全身。</p><figure class="photo "><img src="44_21.jpg" alt="肺部微血管與肺泡氣體交換" loading="lazy"><figcaption>肺部微血管與肺泡氣體交換</figcaption></figure></div><figure class="photo "><img src="44_22.jpg" alt="心臟與肺臟間的循環（肺循環）" loading="lazy"><figcaption>心臟與肺臟間的循環（肺循環）</figcaption></figure></div><div class="callout">⚠️ 注意：<b>肺動脈</b>內流的是<b>缺氧血</b>，<b>肺靜脈</b>內流的是<b>充氧血</b>！動脈、靜脈是依「離開或回到心臟」來命名，不是依血液含氧多少。</div></section><section class="card qc" data-a="1"><div class="qcH"><span class="qcK">🤔 讀完想一想</span>肺動脈裡流的是哪一種血？</div><div class="qcO"><button type="button" class="qcB" data-i="0">充氧血</button><button type="button" class="qcB" data-i="1">缺氧血</button></div><div class="qcE" hidden>肺動脈把右心室的缺氧血送往肺臟。動脈、靜脈是依「離開或回到心臟」來命名的。</div></section><section class="card"><h2><span class="num">🫧</span>動手實驗：氣體交換<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">🫧 氣體交換實驗室</span>選一個地點，先<b>預測</b>氧氣往哪裡跑，再<b>播放</b>看看！</div>
 <div class="wbar"><button type="button" class="wbtn" id="gxT">① 全身組織的微血管</button><button type="button" class="wbtn" id="gxL">② 肺部的微血管</button></div>
 <div class="wgrid2"><svg id="gxSvg" viewBox="0 0 400 230" style="width:100%;background:#fff;border-radius:12px;border:1px solid #e2e8f0">
 <rect x="0" y="0" width="400" height="105" fill="#fef3c7" id="gxTop"/><text id="gxTopT" x="200" y="22" text-anchor="middle" font-weight="800" font-size="15">（請先選擇地點）</text>
@@ -152,23 +163,6 @@ body{padding-bottom:70px}
 <div class="lbadge" id="lbadge" aria-live="polite"><span class="pop"></span><div class="t">⭐ 學習分數</div><div class="v"></div></div>
 <script>
 
-(function(){const C=[["左心室", 380, 235], ["主動脈", 470, 300], ["小動脈", 430, 380], ["全身微血管", 290, 420], ["小靜脈", 150, 380], ["大靜脈", 110, 300], ["右心房", 200, 165], ["右心室", 200, 235], ["肺動脈", 170, 75], ["肺部微血管", 290, 30], ["肺靜脈", 410, 75], ["左心房", 380, 165]];let i=0,steps=0;const $=id=>document.getElementById(id);
-const NOTE={1:'左心室收縮，把充氧血擠入<b>主動脈</b>，開始<b>體循環</b>。',2:'主動脈愈分愈細，成為小動脈。',3:'在<b>全身微血管</b>，氧氣擴散到組織細胞，二氧化碳擴散進入微血管 → 血液變成暗紅色的<b>缺氧血</b>。',
- 4:'微血管的血液流入小靜脈。',5:'小靜脈慢慢匯集成<b>大靜脈</b>。',6:'大靜脈把缺氧血送回<b>右心房</b>，<b>體循環</b>結束。',7:'右心房的血液向下進入<b>右心室</b>，準備進行<b>肺循環</b>。',
- 8:'右心室收縮，把缺氧血送入<b>肺動脈</b>（注意：肺動脈裡是<b>缺氧血</b>）。',9:'在<b>肺部微血管</b>，二氧化碳擴散到肺泡，氧氣擴散進入微血管 → 變成鮮紅色的<b>充氧血</b>。',
- 10:'充氧血經由<b>肺靜脈</b>送回心臟（注意：肺靜脈裡是<b>充氧血</b>）。',11:'回到<b>左心房</b>，<b>肺循環</b>結束！血液接著向下進入左心室。',0:'回到<b>左心室</b>，完成一整圈血液循環！'};
-function oxy(k){return k<=2||k>=9||k===0;}
-function render(){const cur=C[i][0];$('ctState').innerHTML='📍 目前位置：<b>'+cur+'</b>（第 '+steps+' / 12 步）　'+(oxy(i)?'🔴 充氧血':'🔵 缺氧血');
- const nx=(i+1)%12;let opts=[nx];while(opts.length<3){const r=Math.floor(Math.random()*12);if(r!==i&&!opts.includes(r))opts.push(r);}opts.sort(()=>Math.random()-.5);
- $('ctOpts').innerHTML=steps>=12?'<span class="wdone">🏆 你已經跟著血液走完一圈了！</span> <button class="wbtn" type="button" id="ctAgain">再走一次</button>':'下一站是？ '+opts.map(o=>'<button class="wbtn" type="button" data-o="'+o+'">'+C[o][0]+'</button>').join('');
- if(steps>=12){$('ctAgain').onclick=()=>{steps=0;$('ctTrail').innerHTML='';render();};return;}
- $('ctOpts').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;if(o!==nx){b.disabled=true;b.style.opacity=.4;$('ctInfo').innerHTML='❌ 從「'+cur+'」不會直接到「'+C[o][0]+'」，再想想看！';return;}
-   const a=C[i],z=C[o];$('ctTrail').innerHTML+='<line x1="'+a[1]+'" y1="'+a[2]+'" x2="'+z[1]+'" y2="'+z[2]+'" stroke="'+(oxy(o)&&oxy(i)?'#ef4444':(!oxy(o)&&!oxy(i)?'#3b82f6':'#a855f7'))+'" stroke-width="6" stroke-linecap="round"/>';
-   i=o;steps++;const d=$('ctDot');d.setAttribute('cx',z[1]);d.setAttribute('cy',z[2]);d.setAttribute('fill',oxy(i)?'#dc2626':'#2563eb');
-   document.querySelectorAll('.ctN circle').forEach((c,k)=>{if(k===i)c.setAttribute('stroke',oxy(i)?'#dc2626':'#2563eb');});
-   $('ctInfo').innerHTML='✅ '+NOTE[i];render();});}
-render();})();
-
 (function(){const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';let mode=null,done=[0,0],anim=null;
 const S={T:{top:'組織細胞（需要氧氣，產生二氧化碳）',topc:'#fef3c7',tube0:'#dc2626',tube1:'#7f1d1d',
   q:'在全身組織的微血管，<b>氧氣</b>會往哪裡擴散？',o:['由微血管擴散進入組織細胞','由組織細胞擴散進入微血管'],a:0,
@@ -194,6 +188,36 @@ $('gxGo').onclick=()=>{const s=S[mode];$('gxGo').disabled=true;$('gxTube').setAt
    if(done[0]&&done[1])$('gxInfo').innerHTML+='<span class="wdone">完成</span>';else $('gxInfo').innerHTML+='<br>👉 再試試另一個地點。';}}
  anim=requestAnimationFrame(step);};
 $('gxT').onclick=()=>pick('T');$('gxL').onclick=()=>pick('L');
+})();
+
+(function(){const C=[["左心室", 380, 235], ["主動脈", 470, 300], ["小動脈", 430, 380], ["全身微血管", 290, 420], ["小靜脈", 150, 380], ["大靜脈", 110, 300], ["右心房", 200, 165], ["右心室", 200, 235], ["肺動脈", 170, 75], ["肺部微血管", 290, 30], ["肺靜脈", 410, 75], ["左心房", 380, 165]];let i=0,steps=0;const $=id=>document.getElementById(id);
+const NOTE={1:'左心室收縮，把充氧血擠入<b>主動脈</b>，開始<b>體循環</b>。',2:'主動脈愈分愈細，成為小動脈。',3:'在<b>全身微血管</b>，氧氣擴散到組織細胞，二氧化碳擴散進入微血管 → 血液變成暗紅色的<b>缺氧血</b>。',
+ 4:'微血管的血液流入小靜脈。',5:'小靜脈慢慢匯集成<b>大靜脈</b>。',6:'大靜脈把缺氧血送回<b>右心房</b>，<b>體循環</b>結束。',7:'右心房的血液向下進入<b>右心室</b>，準備進行<b>肺循環</b>。',
+ 8:'右心室收縮，把缺氧血送入<b>肺動脈</b>（注意：肺動脈裡是<b>缺氧血</b>）。',9:'在<b>肺部微血管</b>，二氧化碳擴散到肺泡，氧氣擴散進入微血管 → 變成鮮紅色的<b>充氧血</b>。',
+ 10:'充氧血經由<b>肺靜脈</b>送回心臟（注意：肺靜脈裡是<b>充氧血</b>）。',11:'回到<b>左心房</b>，<b>肺循環</b>結束！血液接著向下進入左心室。',0:'回到<b>左心室</b>，完成一整圈血液循環！'};
+function oxy(k){return k<=2||k>=9||k===0;}
+function render(){const cur=C[i][0];$('ctState').innerHTML='📍 目前位置：<b>'+cur+'</b>（第 '+steps+' / 12 步）　'+(oxy(i)?'🔴 充氧血':'🔵 缺氧血');
+ const nx=(i+1)%12;let opts=[nx];while(opts.length<3){const r=Math.floor(Math.random()*12);if(r!==i&&!opts.includes(r))opts.push(r);}opts.sort(()=>Math.random()-.5);
+ $('ctOpts').innerHTML=steps>=12?'<span class="wdone">🏆 你已經跟著血液走完一圈了！</span> <button class="wbtn" type="button" id="ctAgain">再走一次</button>':'下一站是？ '+opts.map(o=>'<button class="wbtn" type="button" data-o="'+o+'">'+C[o][0]+'</button>').join('');
+ if(steps>=12){$('ctAgain').onclick=()=>{steps=0;$('ctTrail').innerHTML='';render();};return;}
+ $('ctOpts').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=+b.dataset.o;if(o!==nx){b.disabled=true;b.style.opacity=.4;$('ctInfo').innerHTML='❌ 從「'+cur+'」不會直接到「'+C[o][0]+'」，再想想看！';return;}
+   const a=C[i],z=C[o];$('ctTrail').innerHTML+='<line x1="'+a[1]+'" y1="'+a[2]+'" x2="'+z[1]+'" y2="'+z[2]+'" stroke="'+(oxy(o)&&oxy(i)?'#ef4444':(!oxy(o)&&!oxy(i)?'#3b82f6':'#a855f7'))+'" stroke-width="6" stroke-linecap="round"/>';
+   i=o;steps++;const d=$('ctDot');d.setAttribute('cx',z[1]);d.setAttribute('cy',z[2]);d.setAttribute('fill',oxy(i)?'#dc2626':'#2563eb');
+   document.querySelectorAll('.ctN circle').forEach((c,k)=>{if(k===i)c.setAttribute('stroke',oxy(i)?'#dc2626':'#2563eb');});
+   $('ctInfo').innerHTML='✅ '+NOTE[i];render();});}
+render();})();
+
+(function(){const $=id=>document.getElementById(id);let done=0;
+document.querySelectorAll('.qc').forEach(c=>{const a=+c.dataset.a;let solved=false;
+ c.querySelectorAll('.qcB').forEach(b=>b.onclick=()=>{if(solved)return;const i=+b.dataset.i;
+  if(i===a){solved=true;b.classList.add('ok');c.querySelector('.qcE').hidden=false;c.querySelector('.qcE').textContent='✅ '+c.querySelector('.qcE').textContent;done++;$('qcDone').textContent=done;}
+  else{b.classList.add('no');b.disabled=true;}});});
+const kws=[...document.querySelectorAll('.card:not(#quizCard) .kw')];
+if(!kws.length){$('rmC').style.display='none';$('rmN').style.display='none';document.querySelector('.rbarRow b').style.display='none';}
+function cnt(){$('clzN').textContent=kws.filter(k=>k.classList.contains('rev')).length;$('clzT').textContent=kws.length;}
+kws.forEach(k=>k.addEventListener('click',()=>{if(document.body.classList.contains('cloze')){k.classList.add('rev');cnt();}}));
+$('rmC').onclick=()=>{document.body.classList.add('cloze');kws.forEach(k=>k.classList.remove('rev'));$('rmC').classList.add('on');$('rmN').classList.remove('on');$('clzS').hidden=false;cnt();};
+$('rmN').onclick=()=>{document.body.classList.remove('cloze');$('rmN').classList.add('on');$('rmC').classList.remove('on');$('clzS').hidden=true;};
 })();</script>
 <script>
 (function(){

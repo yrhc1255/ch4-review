@@ -118,13 +118,24 @@ body{padding-bottom:70px}
 .wgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
 @media (max-width:720px){.wgrid2{grid-template-columns:1fr}}
 
+.rbar{padding:12px 16px;position:sticky;top:6px;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(4px)}
+.rbarRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rbarS{margin-left:auto;font-weight:800;color:#475569}.rbarS+.rbarS{margin-left:8px}
+.qc{border:2px dashed #c4b5fd;background:#faf5ff;padding:14px 18px}
+.qcH{font-weight:800;font-size:17px;margin-bottom:8px}.qcK{display:inline-block;background:#7c3aed;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:8px}
+.qcO{display:flex;flex-wrap:wrap;gap:8px}.qcB{border:2px solid #ddd6fe;background:#fff;border-radius:12px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer}
+.qcB:hover{border-color:#7c3aed}.qcB.ok{background:#dcfce7;border-color:#16a34a}.qcB.no{background:#fee2e2;border-color:#ef4444;opacity:.7}
+.qcE{margin-top:10px;padding:10px 12px;border-radius:10px;background:#ecfdf5;font-weight:600}
+body.cloze .card:not(#quizCard) .kw:not(.rev){color:transparent!important;background:#e2e8f0!important;border-bottom:2px dashed #94a3b8;cursor:pointer;border-radius:6px}
+body.cloze .card:not(#quizCard) .kw:not(.rev)::after{content:'';}
+body.cloze .kw.rev{animation:kwpop .35s}@keyframes kwpop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+
 </style>
 </head>
 <body>
 <header class="hero"><div class="hero-inner"><div><span class="sec">人體的循環系統</span><h1>圖片標示：血液循環路徑<span class="srcnote" style="display:inline-block;font-size:.42em;font-weight:700;margin-left:.8em;padding:3px 12px;border-radius:999px;border:1px solid currentColor;opacity:.85;vertical-align:middle;white-space:nowrap">圖片出自翰林課本</span></h1><p>看著循環路徑圖上的編號 1～12，說出每個位置的名稱，並判斷血液的種類。</p></div>
 <div class="chip">⭐ 答對題目可以累積學習分數</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="num">🗺️</span>血液循環路徑圖<span class="tag">觀念統整</span></h2><p>圖中藍色編號 1～7 為<b>體循環</b>，綠色編號 8～12 為<b>肺循環</b>。</p><figure class="photo narrow"><img src="44_c.jpg" alt="人體血液循環路徑（編號 1～12）" loading="lazy"><figcaption>人體血液循環路徑（編號 1～12）</figcaption></figure></section><section class="card"><h2><span class="num">🎨</span>動手著色：哪裡是充氧血？<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">🎨 血液著色任務</span>選一種顏色，點地圖上的血管和腔室幫它著色，再按「檢查」。</div>
+<section class="card rbar"><div class="rbarRow"><b>📖 閱讀模式</b><button type="button" class="wbtn on" id="rmN">一般閱讀</button><button type="button" class="wbtn" id="rmC">🙈 挖空挑戰（重點詞先遮住，猜猜看再點開）</button><span class="rbarS">🤔 邊讀邊想：<b id="qcDone">0</b> / 1</span><span class="rbarS" id="clzS" hidden>已揭開 <b id="clzN">0</b> / <b id="clzT">0</b></span></div></section><section class="card"><h2><span class="num">🗺️</span>血液循環路徑圖<span class="tag">觀念統整</span></h2><p>圖中藍色編號 1～7 為<b>體循環</b>，綠色編號 8～12 為<b>肺循環</b>。</p><figure class="photo narrow"><img src="44_c.jpg" alt="人體血液循環路徑（編號 1～12）" loading="lazy"><figcaption>人體血液循環路徑（編號 1～12）</figcaption></figure></section><section class="card qc" data-a="0"><div class="qcH"><span class="qcK">🤔 先想再動手</span>左心房和左心室裡流的是哪一種血？</div><div class="qcO"><button type="button" class="qcB" data-i="0">充氧血</button><button type="button" class="qcB" data-i="1">缺氧血</button></div><div class="qcE" hidden>左心房接收由肺靜脈送回的充氧血，再進入左心室送往全身。</div></section><section class="card"><h2><span class="num">🎨</span>動手著色：哪裡是充氧血？<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">🎨 血液著色任務</span>選一種顏色，點地圖上的血管和腔室幫它著色，再按「檢查」。</div>
 <div class="wbar"><button type="button" class="wbtn on" id="bcR">🔴 充氧血（鮮紅）</button><button type="button" class="wbtn" id="bcB">🔵 缺氧血（暗紅，地圖用藍色表示）</button>
 <button type="button" class="btn" id="bcChk">檢查</button><button type="button" class="wbtn" id="bcClr">清除重來</button></div>
 <div class="wgrid2"><svg viewBox="0 0 420 400" style="width:100%;max-width:460px;background:#fff;border-radius:12px;border:1px solid #e2e8f0">
@@ -162,6 +173,19 @@ $('bcChk').onclick=()=>{const n=Object.keys(ANS).filter(k=>st[k]).length;if(n<8)
  const wrong=Object.keys(ANS).filter(k=>st[k]!==ANS[k][1]).map(k=>ANS[k][0]);
  if(!wrong.length)$('bcInfo').innerHTML='🏆 全部正確！心臟<b>左側</b>、主動脈、肺靜脈是充氧血；心臟<b>右側</b>、大靜脈、肺動脈是缺氧血。<br>⚠️ 最容易錯的是：<b>肺動脈流缺氧血、肺靜脈流充氧血</b>。<span class="wdone">完成</span>';
  else $('bcInfo').innerHTML='❌ 有 '+wrong.length+' 個地方要再想一想。<br>💡 想想血液是「剛從肺部回來」還是「剛從全身回來」。';};
+})();
+
+(function(){const $=id=>document.getElementById(id);let done=0;
+document.querySelectorAll('.qc').forEach(c=>{const a=+c.dataset.a;let solved=false;
+ c.querySelectorAll('.qcB').forEach(b=>b.onclick=()=>{if(solved)return;const i=+b.dataset.i;
+  if(i===a){solved=true;b.classList.add('ok');c.querySelector('.qcE').hidden=false;c.querySelector('.qcE').textContent='✅ '+c.querySelector('.qcE').textContent;done++;$('qcDone').textContent=done;}
+  else{b.classList.add('no');b.disabled=true;}});});
+const kws=[...document.querySelectorAll('.card:not(#quizCard) .kw')];
+if(!kws.length){$('rmC').style.display='none';$('rmN').style.display='none';document.querySelector('.rbarRow b').style.display='none';}
+function cnt(){$('clzN').textContent=kws.filter(k=>k.classList.contains('rev')).length;$('clzT').textContent=kws.length;}
+kws.forEach(k=>k.addEventListener('click',()=>{if(document.body.classList.contains('cloze')){k.classList.add('rev');cnt();}}));
+$('rmC').onclick=()=>{document.body.classList.add('cloze');kws.forEach(k=>k.classList.remove('rev'));$('rmC').classList.add('on');$('rmN').classList.remove('on');$('clzS').hidden=false;cnt();};
+$('rmN').onclick=()=>{document.body.classList.remove('cloze');$('rmN').classList.add('on');$('rmC').classList.remove('on');$('clzS').hidden=true;};
 })();</script>
 <script>
 (function(){
