@@ -281,7 +281,7 @@
     <header>
       <h1>心血管系統連連看（12 組配對）</h1>
       <div class="desc">
-        <div class="rules"><div><b>玩法：</b>每張卡片都有<b>唯一一個</b>「功能互相對應」的夥伴（例如：紅血球 ↔ 攜帶氧氣）。點兩張對應的卡片，若能用<b>一直線</b>、<b>一個直角</b>或<b>兩個直角</b>連起來，且<b>連線不能穿過還沒消失的卡片</b>，就消除並得分。</div><div><b>空格：</b>正中間是空格，連線可以從它經過。</div><div><b>卡住了？</b>按「🔀 重新洗牌」可以把剩下的卡片換個位置繼續玩（不扣分）。</div><div><b>過關：</b>12 組全部消除即可解鎖下一頁。</div></div>
+        <div class="rules"><div><b>玩法：</b>每張卡片都有<b>唯一一個</b>「功能互相對應」的夥伴（例如：紅血球 ↔ 攜帶氧氣）。點兩張對應的卡片，若能用<b>一直線</b>、<b>一個直角</b>或<b>兩個直角</b>連起來，且<b>連線不能穿過還沒消失的卡片</b>，就消除並得分。</div><div><b>空格：</b>正中間是空格，連線可以從它經過。</div><div><b>卡住了？</b>按「🔀 重新洗牌」可以把剩下的卡片換個位置繼續玩（不扣分）。</div><div><b>完成：</b>12 組全部消除就完成挑戰。</div></div>
         <div>計分：成功 +10；連續成功第 2 次起每次額外 +2（連越多加越多）；配錯 -5（配對正確但被擋住不扣分）。</div>
       </div>
     </header>
@@ -312,7 +312,7 @@
 <footer class="footerNav" aria-label="頁尾導覽">
   <a class="navBtn" href="3_529.html">← 上一頁</a>
   <button class="navBtn" id="replayBtn" type="button">重玩一次</button>
-  <a class="navBtn disabled" id="nextPage" href="./5_673.html" aria-disabled="true" tabindex="-1">下一頁 →</a>
+  <a class="navBtn" id="nextPage" href="./5_673.html">下一頁 →</a>
 </footer>
   </div>
 
@@ -398,7 +398,7 @@
     function say(t,color){ msgEl.innerHTML=t; msgEl.style.color=color||"var(--text)"; }
     function hud(){
       scoreEl.textContent=score; streakEl.textContent=streak; okEl.textContent=ok; badEl.textContent=bad;
-      const passed = ok===PAIRS.length;
+      const passed = true;
       nextPage.classList.toggle("disabled",!passed); nextPage.setAttribute("aria-disabled", passed?"false":"true");
       if(passed) nextPage.removeAttribute("tabindex"); else nextPage.setAttribute("tabindex","-1");
     }
@@ -436,7 +436,7 @@
       resultEl.innerHTML=`<div style="font-size:16px;font-weight:900;margin-bottom:6px;">全部完成！挑戰成功 🎉</div>
         <div>⭐ 最終得分：<strong>${score}</strong></div>
         <div>✅ 成功：<strong>${ok}</strong>　❌ 連錯：<strong>${bad}</strong>　🎯 正確率：<strong>${acc}%</strong></div>`;
-      resultEl.classList.remove("hidden"); say("已解鎖下一頁 →","#16a34a");
+      resultEl.classList.remove("hidden"); say("🎉 挑戰完成！","#16a34a");
     }
     function start(){
       running=true; score=0; streak=0; ok=0; bad=0; resultEl.classList.add("hidden");
