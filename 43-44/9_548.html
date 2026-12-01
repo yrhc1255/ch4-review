@@ -650,7 +650,7 @@
 
     // ===== 學習分數（由各學習頁記錄在本機瀏覽器）=====
     const STORE_KEY = 'ch4_43_44_v2';
-    const LEARN_PAGES = {"1_318": 5, "3_529": 5, "5_673": 6, "5b_731": 5, "7_156": 6, "8_924": 6, "8c_342": 3};
+    const LEARN_PAGES = {"1_318": 6, "2_745": 8, "3_529": 7, "5_673": 6, "5b_731": 5, "7_156": 6, "8_924": 6, "8c_342": 3};
     function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{}; }catch(e){ return {}; } }
     function computeLearning(){
       const st = loadStore(), pages = st.pages || {};

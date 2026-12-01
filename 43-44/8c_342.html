@@ -135,7 +135,7 @@ function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}
 function recOf(i){const q=store.pages[PAGE_ID].q;q[i]=q[i]||{tries:0,pts:null};return q[i];}
 function totalLearn(){let t=0;Object.values(store.pages||{}).forEach(p=>Object.values(p.q||{}).forEach(r=>{if(r&&r.pts)t+=r.pts;}));return t;}
 function showBadge(add){const b=document.getElementById('lbadge');if(!b)return;
-  b.querySelector('.v').innerHTML=`${totalLearn()} <small>/ 108</small>`;
+  b.querySelector('.v').innerHTML=`${totalLearn()} <small>/ 141</small>`;
   if(add){const p=b.querySelector('.pop');p.textContent='+'+add;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}}
 function showLearn(){showBadge(0);const el=document.getElementById('lscore');if(!el)return;let s=0;

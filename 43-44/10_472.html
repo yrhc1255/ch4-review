@@ -131,7 +131,7 @@ table.note td:first-child{text-align:left}
   <div class="sbox s2"><div class="lab">⭐ 學習分數（百分制）</div><div class="big" id="learnScore"></div><div class="sub2" id="learnSub"></div></div>
 </div>
 <p class="msg" id="msg"></p>
-<p class="sub" style="color:#64748b;font-size:13.5px">學習分數計算方式：學習頁每題第一次答對 3 分、第二次 2 分、第三次以後 1 分，共 36 題（滿分 108 分），再換算成百分制。這兩個分數已在提交時傳送給老師。</p>
+<p class="sub" style="color:#64748b;font-size:13.5px">學習分數計算方式：學習頁每題第一次答對 3 分、第二次 2 分、第三次以後 1 分，共 47 題（滿分 141 分），再換算成百分制。這兩個分數已在提交時傳送給老師。</p>
 </section>
 <section class="card"><h2><span class="num">📊</span>各頁學習分數</h2>
 <table class="note"><thead><tr><th>學習頁</th><th>得分</th><th style="width:30%">得分率</th></tr></thead><tbody id="rows"></tbody></table></section>
@@ -140,7 +140,7 @@ table.note td:first-child{text-align:left}
 <a class="navlink next" href="index.html">回到首頁</a></nav>
 </div></main>
 <script>
-const PAGES=[["1_318", "暖身①：心臟與血管", 5], ["3_529", "暖身②：血液", 5], ["5_673", "心血管系統的循環途徑", 6], ["5b_731", "血液循環路徑", 5], ["7_156", "淋巴系統", 6], ["8_924", "人體的防禦作用", 6], ["8c_342", "找錯題：小明的學習筆記", 3]];
+const PAGES=[["1_318", "心臟", 6], ["2_745", "血管、心音與脈搏", 8], ["3_529", "血液", 7], ["5_673", "心血管系統的循環途徑", 6], ["5b_731", "血液循環路徑", 5], ["7_156", "淋巴系統", 6], ["8_924", "人體的防禦作用", 6], ["8c_342", "找錯題：小明的學習筆記", 3]];
 let st={}; try{ st=JSON.parse(localStorage.getItem('ch4_43_44_v2')||'{}')||{}; }catch(e){}
 const F=st.final;
 if(!F){ document.getElementById('noData').style.display=''; document.getElementById('main').style.display='none'; }
