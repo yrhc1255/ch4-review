@@ -120,7 +120,7 @@ table.note td:first-child{text-align:left}
 @media print{.footer-nav,.noprint{display:none} body{background:#fff}}
 </style></head><body>
 <header class="hero"><div class="hero-inner"><div><span class="sec">人體的循環與防禦</span><h1>🎓 我的成績</h1>
-<p>恭喜完成這次的課後複習！以下是你的總評量分數與學習分數。</p></div></div></header>
+<p>恭喜完成這次的學習！以下是你的總評量分數與學習分數。</p></div></div></header>
 <main class="wrap">
 <section class="card" id="noData" style="display:none"><h2>還沒有成績</h2><p>請先完成「總結性評量」並按下「提交答案」，再回到這一頁。</p>
 <a class="navlink next" href="9_548.html">前往總結性評量 →</a></section>
@@ -131,7 +131,7 @@ table.note td:first-child{text-align:left}
   <div class="sbox s2"><div class="lab">⭐ 學習分數（百分制）</div><div class="big" id="learnScore"></div><div class="sub2" id="learnSub"></div></div>
 </div>
 <p class="msg" id="msg"></p>
-<p class="sub" style="color:#64748b;font-size:13.5px">學習分數計算方式：學習頁每題第一次答對 3 分、第二次 2 分、第三次以後 1 分，共 57 題（滿分 171 分），再換算成百分制。這兩個分數已在提交時傳送給老師。</p>
+<p class="sub" style="color:#64748b;font-size:13.5px">學習分數計算方式：學習頁每題第一次答對 3 分、第二次 2 分、第三次以後 1 分，共 51 題（滿分 153 分），再換算成百分制。這兩個分數已在提交時傳送給老師。</p>
 </section>
 <section class="card"><h2><span class="num">📊</span>各頁學習分數</h2>
 <table class="note"><thead><tr><th>學習頁</th><th>得分</th><th style="width:30%">得分率</th></tr></thead><tbody id="rows"></tbody></table></section>
@@ -140,7 +140,7 @@ table.note td:first-child{text-align:left}
 <a class="navlink next" href="index.html">回到首頁</a></nav>
 </div></main>
 <script>
-const PAGES=[["1_318", "心臟", 6], ["1b_207", "圖片標示：心臟的構造", 6], ["2_745", "血管與脈搏", 6], ["2b_816", "數據判讀：運動前後的心搏與脈搏", 7], ["3_529", "血液", 6], ["5_673", "心血管系統的循環途徑", 6], ["5b_731", "圖片標示：血液循環路徑", 5], ["7_156", "淋巴系統", 6], ["8_924", "人體的防禦作用", 6], ["8c_342", "找錯題：小明的複習筆記", 3]];
+const PAGES=[["1_318", "心臟", 6], ["2_745", "血管", 6], ["2b_816", "脈搏偵探", 6], ["3_529", "血液", 7], ["5_673", "心血管系統的循環途徑", 6], ["5b_731", "圖片標示：血液循環路徑", 5], ["7_156", "淋巴系統", 6], ["8_924", "人體的防禦作用", 6], ["8c_342", "找錯題：小明的學習筆記", 3]];
 let st={}; try{ st=JSON.parse(localStorage.getItem('ch4_43_44_v1')||'{}')||{}; }catch(e){}
 const F=st.final;
 if(!F){ document.getElementById('noData').style.display=''; document.getElementById('main').style.display='none'; }
@@ -158,7 +158,7 @@ else {
   const avg=(F.score+F.learningScore)/2;
   document.getElementById('msg').textContent = avg>=90?'🌟 太厲害了！觀念非常扎實，繼續保持！'
     : avg>=75?'👍 表現很好！再把錯過的題目看一次，就更完美了。'
-    : avg>=60?'💪 已經掌握大部分觀念，建議回頭複習得分率較低的頁面。'
-    : '📖 別灰心！請先複習下方得分率較低的頁面，再挑戰一次。';
+    : avg>=60?'💪 已經掌握大部分觀念，建議回頭再看看得分率較低的頁面。'
+    : '📖 別灰心！請先回到下方得分率較低的頁面再學一次，再挑戰一次。';
 }
 </script></body></html>

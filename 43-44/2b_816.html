@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>數據判讀：運動前後的心搏與脈搏｜互動學習</title>
+<title>脈搏偵探：用身體做實驗｜互動學習</title>
 <style>
 :root{
   --bg:#f6f8ff; --card:#fff; --text:#0f172a; --muted:#475569; --line:#e2e8f0;
@@ -107,13 +107,42 @@ body{padding-bottom:70px}
 
 :root{--hero1:#dc2626;--hero2:#9333ea;}
 
+.wbox{border:2px solid #e0e7ff;border-radius:16px;padding:14px;background:linear-gradient(180deg,#fafbff,#fff);margin-top:10px}
+.wbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.wbtn{border:1px solid #c7d2fe;background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:15px}
+.wbtn.on,.wbtn:hover{background:var(--hero1);color:#fff;border-color:var(--hero1)}
+.winfo{min-height:3.2em;padding:10px 12px;border-radius:12px;background:#f1f5f9;font-size:15.5px;margin-top:8px}
+.winfo b{color:var(--hero1)}
+.wdone{display:inline-block;font-size:13px;font-weight:800;color:#166534;background:#dcfce7;border-radius:999px;padding:2px 10px;margin-left:6px}
+.wtag{font-size:13px;font-weight:800;color:#7c3aed;background:#ede9fe;border-radius:999px;padding:2px 10px}
+.wgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+@media (max-width:720px){.wgrid2{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
-<header class="hero"><div class="hero-inner"><div><span class="sec">實驗延伸</span><h1>數據判讀：運動前後的心搏與脈搏</h1><p>某班六位同學做完「探測心音與脈搏」實驗，把數據整理成表格和長條圖。請當個小科學家，判讀這些數據！</p></div>
+<header class="hero"><div class="hero-inner"><div><span class="sec">實驗：探測心音與脈搏</span><h1>脈搏偵探：用身體做實驗<span class="srcnote" style="display:inline-block;font-size:.42em;font-weight:700;margin-left:.8em;padding:3px 12px;border-radius:999px;border:1px solid currentColor;opacity:.85;vertical-align:middle;white-space:nowrap">圖片出自翰林課本</span></h1><p>心音和脈搏都跟著心搏出現。先用虛擬聽診器聽心音，再用自己的手腕當實驗材料，看看運動和休息會讓脈搏怎麼變化！</p></div>
 <div class="chip">⭐ 答對題目可以累積學習分數</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="num">📊</span>全班的實驗數據<span class="tag">資料</span></h2><p>每位同學都在<b>運動前</b>和<b>原地跳躍一分鐘後</b>，分別測量一分鐘的心搏與脈搏。</p><table class="note"><tr><th rowspan="2">同學</th><th colspan="2">運動前（次／分）</th><th colspan="2">運動後（次／分）</th></tr><tr><th>心搏</th><th>脈搏</th><th>心搏</th><th>脈搏</th></tr><tr><td>小安</td><td>72</td><td>72</td><td>118</td><td>117</td></tr><tr><td>小佑</td><td>80</td><td>80</td><td>130</td><td>130</td></tr><tr><td>小晴</td><td>68</td><td>68</td><td>110</td><td>110</td></tr><tr><td>小哲</td><td>76</td><td>76</td><td>122</td><td>96</td></tr><tr><td>小芸</td><td>84</td><td>83</td><td>128</td><td>128</td></tr><tr><td>小凱</td><td>70</td><td>70</td><td>116</td><td>116</td></tr></table><svg viewBox="0 0 640 340" style="width:100%;max-width:680px;display:block;margin:10px auto" role="img" aria-label="運動前後心搏長條圖"><line x1="50" x2="630" y1="300.0" y2="300.0" stroke="#e2e8f0"/><text x="44" y="304.0" font-size="12" text-anchor="end" fill="#64748b">0</text><line x1="50" x2="630" y1="260.0" y2="260.0" stroke="#e2e8f0"/><text x="44" y="264.0" font-size="12" text-anchor="end" fill="#64748b">20</text><line x1="50" x2="630" y1="220.0" y2="220.0" stroke="#e2e8f0"/><text x="44" y="224.0" font-size="12" text-anchor="end" fill="#64748b">40</text><line x1="50" x2="630" y1="180.0" y2="180.0" stroke="#e2e8f0"/><text x="44" y="184.0" font-size="12" text-anchor="end" fill="#64748b">60</text><line x1="50" x2="630" y1="140.0" y2="140.0" stroke="#e2e8f0"/><text x="44" y="144.0" font-size="12" text-anchor="end" fill="#64748b">80</text><line x1="50" x2="630" y1="100.0" y2="100.0" stroke="#e2e8f0"/><text x="44" y="104.0" font-size="12" text-anchor="end" fill="#64748b">100</text><line x1="50" x2="630" y1="60.0" y2="60.0" stroke="#e2e8f0"/><text x="44" y="64.0" font-size="12" text-anchor="end" fill="#64748b">120</text><line x1="50" x2="630" y1="20.0" y2="20.0" stroke="#e2e8f0"/><text x="44" y="24.0" font-size="12" text-anchor="end" fill="#64748b">140</text><rect x="70" y="156.0" width="26" height="144.0" rx="4" fill="#93c5fd"/><text x="83.0" y="152.0" font-size="11" text-anchor="middle">72</text><rect x="100" y="64.0" width="26" height="236.0" rx="4" fill="#dc2626"/><text x="113.0" y="60.0" font-size="11" text-anchor="middle">118</text><text x="98" y="318" font-size="13" text-anchor="middle">小安</text><rect x="165" y="140.0" width="26" height="160.0" rx="4" fill="#93c5fd"/><text x="178.0" y="136.0" font-size="11" text-anchor="middle">80</text><rect x="195" y="40.0" width="26" height="260.0" rx="4" fill="#dc2626"/><text x="208.0" y="36.0" font-size="11" text-anchor="middle">130</text><text x="193" y="318" font-size="13" text-anchor="middle">小佑</text><rect x="260" y="164.0" width="26" height="136.0" rx="4" fill="#93c5fd"/><text x="273.0" y="160.0" font-size="11" text-anchor="middle">68</text><rect x="290" y="80.0" width="26" height="220.0" rx="4" fill="#dc2626"/><text x="303.0" y="76.0" font-size="11" text-anchor="middle">110</text><text x="288" y="318" font-size="13" text-anchor="middle">小晴</text><rect x="355" y="148.0" width="26" height="152.0" rx="4" fill="#93c5fd"/><text x="368.0" y="144.0" font-size="11" text-anchor="middle">76</text><rect x="385" y="56.0" width="26" height="244.0" rx="4" fill="#dc2626"/><text x="398.0" y="52.0" font-size="11" text-anchor="middle">122</text><text x="383" y="318" font-size="13" text-anchor="middle">小哲</text><rect x="450" y="132.0" width="26" height="168.0" rx="4" fill="#93c5fd"/><text x="463.0" y="128.0" font-size="11" text-anchor="middle">84</text><rect x="480" y="44.0" width="26" height="256.0" rx="4" fill="#dc2626"/><text x="493.0" y="40.0" font-size="11" text-anchor="middle">128</text><text x="478" y="318" font-size="13" text-anchor="middle">小芸</text><rect x="545" y="160.0" width="26" height="140.0" rx="4" fill="#93c5fd"/><text x="558.0" y="156.0" font-size="11" text-anchor="middle">70</text><rect x="575" y="67.99999999999997" width="26" height="232.00000000000003" rx="4" fill="#dc2626"/><text x="588.0" y="63.99999999999997" font-size="11" text-anchor="middle">116</text><text x="573" y="318" font-size="13" text-anchor="middle">小凱</text><rect x="410" y="4" width="14" height="14" fill="#93c5fd"/><text x="430" y="16" font-size="13">運動前心搏</text><rect x="520" y="4" width="14" height="14" fill="#dc2626"/><text x="540" y="16" font-size="13">運動後心搏</text></svg></section>
+<section class="card"><h2><span class="num">1</span>心音與脈搏是怎麼來的？<span class="tag">原理</span></h2><p><span class="kw kw5">心音</span>是心搏時，<span class="kw kw5">瓣膜關閉</span>後，血液衝擊瓣膜與心壁肌肉所產生的聲音。用聽診器能聽到每次心搏有兩個心音：第一個低且長，像「撲」；第二個高且短，像「通」。</p><p>心臟收縮時，血液被擠入動脈，具有彈性的動脈管壁會擴張，再彈回原狀，稱為<span class="kw kw4">脈搏</span>。人體中，<span class="kw kw2">靠近體表的較大動脈</span>，都可以探測到脈搏。</p><div class="cols"><figure class="photo "><img src="43_e1.jpg" alt="將聽診器置於左胸前，探測心音" loading="lazy"><figcaption>將聽診器置於左胸前，探測心音</figcaption></figure><figure class="photo "><img src="43_e2.jpg" alt="用食指與中指輕按手腕靠近大拇指的一側，探測脈搏" loading="lazy"><figcaption>用食指與中指輕按手腕靠近大拇指的一側，探測脈搏</figcaption></figure></div><div class="callout">⚠️ 聽診器會放大音量，使用時不可敲打玩鬧，以免損傷聽力。</div></section><section class="card"><h2><span class="num">🎧</span>虛擬聽診器：數一數心搏<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">🩺 虛擬聽診器</span>開啟聲音，聽 15 秒的心音。每聽到一次「撲通」就按一下「咚！」</div>
+<div class="wbar"><button type="button" class="wbtn" id="hsRest">① 運動前</button><button type="button" class="wbtn" id="hsEx">② 原地跳躍一分鐘後</button></div>
+<div class="wgrid2"><div style="text-align:center"><div id="hsHeart" style="font-size:90px;line-height:1.1;transition:transform .12s">❤️</div>
+<div style="font-size:30px;font-weight:900"><span id="hsTime">15.0</span> 秒</div>
+<button type="button" class="btn" id="hsTap" style="font-size:22px;padding:14px 40px;margin-top:6px" disabled>咚！</button>
+<div style="margin-top:6px">已數到 <b id="hsCnt">0</b> 下</div></div>
+<div><div class="winfo" id="hsInfo">選擇「① 運動前」開始。<br>💡 15 秒數到的次數 × 4 ＝ 每分鐘心搏次數。</div>
+<div class="srow" id="hsAsk" style="display:none"><div class="lab">換算成每分鐘心搏：</div><input class="fill" id="hsIn" type="number" placeholder="次／分" style="min-width:110px"><button class="btn" type="button" id="hsChk">確認</button></div>
+<table class="note"><tr><th></th><th>你數到（15 秒）</th><th>每分鐘</th><th>實際</th></tr><tr><td>運動前</td><td id="r0a">－</td><td id="r0b">－</td><td id="r0c">－</td></tr><tr><td>運動後</td><td id="r1a">－</td><td id="r1b">－</td><td id="r1c">－</td></tr></table>
+<p id="hsConc" class="winfo" style="display:none"></p></div></div></div></section><section class="card"><h2><span class="num">⏱</span>真實測量：我的脈搏變化<span class="tag">用自己的身體</span></h2><div class="wbox"><div class="wbar"><span class="wtag">⏱ 脈搏偵探</span>用自己的手腕當實驗材料！每個狀態都量 <b>15 秒</b>。</div>
+<div class="winfo">👉 <b>找脈搏</b>：掌心朝上，用<b>食指與中指</b>輕按手腕<b>靠近大拇指的一側</b>（不要用大拇指按，因為大拇指本身也摸得到跳動，容易數錯）。找到一下一下的跳動後，再按「開始計時」。</div>
+<table class="note" style="margin-top:10px"><tr><th>狀態</th><th>計時</th><th>15 秒數到</th><th>每分鐘（×4）</th></tr>
+<tr><td>A 安靜坐著</td><td><button type="button" class="wbtn" data-r="0">開始計時</button></td><td><input class="fill" type="number" id="pd0" min="0" style="width:80px"></td><td id="pm0">－</td></tr>
+<tr><td>B 原地跳躍 30 下後<br><span style="font-size:13px;color:#64748b">（跳完立刻量）</span></td><td><button type="button" class="wbtn" data-r="1">開始計時</button></td><td><input class="fill" type="number" id="pd1" min="0" style="width:80px"></td><td id="pm1">－</td></tr>
+<tr><td>C 坐下休息 2 分鐘後</td><td><button type="button" class="wbtn" data-r="2">開始計時</button></td><td><input class="fill" type="number" id="pd2" min="0" style="width:80px"></td><td id="pm2">－</td></tr></table>
+<div class="wbar"><span id="pdClock" style="font-size:26px;font-weight:900;min-width:110px"></span><button type="button" class="wbtn" id="pdRest">⏳ 休息 2 分鐘計時</button>
+<button type="button" class="wbtn" id="pdDemo">沒辦法量？使用示範數據</button></div>
+<svg id="pdBar" viewBox="0 0 420 220" style="width:100%;max-width:480px;display:block;margin:6px auto"></svg>
+<div class="winfo" id="pdInfo">量完三個狀態後，這裡會畫出你的長條圖。</div></div></section>
 <section class="card" id="quizCard"><h2><span class="num">✎</span>互動練習<span class="tag">答錯可按「重做本題」</span></h2>
 <div class="progress">已通過 <span id="passed">0</span> / <span id="total"></span> 題　｜　<span id="lscore" style="color:#7c3aed"></span></div>
 <p class="sub" style="color:#64748b;font-size:13.5px;margin:4px 0 0">學習分數：每題第一次就答對得 3 分，第二次答對得 2 分，第三次以後答對得 1 分。</p>
@@ -122,10 +151,55 @@ body{padding-bottom:70px}
 <a class="navlink next" id="nextBtn" href="./3_529.html">下一頁 →</a></nav>
 </main>
 <div class="lbadge" id="lbadge" aria-live="polite"><span class="pop"></span><div class="t">⭐ 學習分數</div><div class="v"></div></div>
-<script></script>
+<script>
+
+(function(){const $=id=>document.getElementById(id);let ctx=null,run=null,bpm=0,cnt=0,row=0;
+function beep(t,f,d){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.9,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+0.02);}
+function start(r){if(run)return;row=r;bpm=r===0?(66+Math.floor(Math.random()*14)):(112+Math.floor(Math.random()*18));cnt=0;$('hsCnt').textContent=0;$('hsAsk').style.display='none';
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();}catch(e){ctx=null;}
+ const iv=60/bpm,t0=performance.now();let next=0;$('hsTap').disabled=false;$('hsInfo').innerHTML='🎧 仔細聽……每次「撲通」按一下「咚！」（沒有聲音的話，就看愛心跳動）';
+ const beatTimes=[];for(let t=0.3;t<15;t+=iv)beatTimes.push(t);
+ if(ctx){const base=ctx.currentTime;beatTimes.forEach(t=>{beep(base+t,55,0.13);beep(base+t+0.28,80,0.09);});}
+ run=setInterval(()=>{const el=(performance.now()-t0)/1000;$('hsTime').textContent=Math.max(0,15-el).toFixed(1);
+   while(next<beatTimes.length&&beatTimes[next]<=el){next++;const h=$('hsHeart');h.style.transform='scale(1.25)';setTimeout(()=>h.style.transform='scale(1)',140);}
+   if(el>=15){clearInterval(run);run=null;$('hsTap').disabled=true;$('r'+row+'a').textContent=cnt+' 下';$('hsAsk').style.display='flex';$('hsIn').value='';
+     $('hsInfo').innerHTML='⏱ 時間到！你數到 <b>'+cnt+'</b> 下。請換算成每分鐘的心搏次數。';}},50);}
+$('hsTap').onclick=()=>{cnt++;$('hsCnt').textContent=cnt;};
+$('hsRest').onclick=()=>start(0);$('hsEx').onclick=()=>start(1);
+$('hsChk').onclick=()=>{const v=+$('hsIn').value;if(!v)return;
+ if(v!==cnt*4){$('hsInfo').innerHTML='🤔 15 秒數到 '+cnt+' 下，乘以 4 是多少呢？';return;}
+ $('r'+row+'b').textContent=v+' 次';$('r'+row+'c').textContent=bpm+' 次';$('hsAsk').style.display='none';
+ $('hsInfo').innerHTML='✅ 換算正確！實際心搏是 <b>'+bpm+'</b> 次／分'+(Math.abs(v-bpm)<=8?'，你數得很準！':(Math.abs(v-bpm)<=16?'，有一點誤差，這就是「實驗誤差」。':'，差得有點多，可能漏數或多數了，可以再聽一次試試看。'))+(row===0?'<br>接著按「② 原地跳躍一分鐘後」。':'');
+ if($('r0c').textContent!=='－'&&$('r1c').textContent!=='－'){$('hsConc').style.display='block';$('hsConc').innerHTML='📌 <b>結論</b>：運動後心搏<b>明顯增加</b>，因為身體需要更快把<b>氧氣和養分</b>送到全身，並排出二氧化碳與廢物。而脈搏跟著心搏振動，所以同一時間<b>脈搏次數＝心搏次數</b>。';}};
+})();
+
+(function(){const $=id=>document.getElementById(id);let run=null,ctx=null;
+function beep(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.35);}catch(e){}}
+function count(sec,label,done){if(run)clearInterval(run);const t0=Date.now();$('pdClock').textContent=sec+' 秒';beep();
+ run=setInterval(()=>{const left=sec-(Date.now()-t0)/1000;$('pdClock').textContent=(left>0?(sec>60?Math.floor(left/60)+':'+String(Math.ceil(left%60)).padStart(2,'0'):left.toFixed(1)+' 秒'):'⏰ 時間到！');
+  if(left<=0){clearInterval(run);run=null;beep();done&&done();}},100);}
+document.querySelectorAll('.wbtn[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;
+ $('pdInfo').innerHTML='⏱ 正在量「'+['A 安靜坐著','B 跳躍後','C 休息後'][r]+'」……默數跳動次數，時間到時把次數填進表格。';
+ count(15,'',()=>{$('pdInfo').innerHTML='⏰ 時間到！把你數到的次數填進「'+['A','B','C'][r]+'」那一列。';$('pd'+r).focus();});});
+$('pdRest').onclick=()=>{$('pdInfo').innerHTML='⏳ 安靜坐著休息 2 分鐘，時間到再量「C」。';count(120,'',()=>{$('pdInfo').innerHTML='⏰ 休息時間到！現在量「C 坐下休息 2 分鐘後」。';});};
+$('pdDemo').onclick=()=>{[18,30,21].forEach((v,i)=>$('pd'+i).value=v);upd();$('pdInfo').innerHTML+='<br><span style="color:#64748b">（目前顯示的是示範數據）</span>';};
+function upd(){const v=[0,1,2].map(i=>parseInt($('pd'+i).value));
+ v.forEach((x,i)=>$('pm'+i).textContent=x>0?(x*4)+' 次／分':'－');
+ const svg=$('pdBar');let h='<line x1="40" y1="190" x2="410" y2="190" stroke="#94a3b8"/>';const top=200;
+ for(let y=0;y<=top;y+=50){const yy=190-y/top*170;h+='<text x="34" y="'+(yy+4)+'" font-size="11" text-anchor="end" fill="#64748b">'+y+'</text><line x1="40" x2="410" y1="'+yy+'" y2="'+yy+'" stroke="#f1f5f9"/>';}
+ ['A 安靜','B 跳躍後','C 休息後'].forEach((n,i)=>{const x=80+i*115;if(v[i]>0){const m=Math.min(v[i]*4,top),hh=m/top*170;
+   h+='<rect x="'+x+'" y="'+(190-hh)+'" width="60" height="'+hh+'" rx="6" fill="'+['#60a5fa','#dc2626','#f59e0b'][i]+'"/><text x="'+(x+30)+'" y="'+(186-hh)+'" font-size="13" text-anchor="middle" font-weight="800">'+(v[i]*4)+'</text>';}
+   h+='<text x="'+(x+30)+'" y="208" font-size="13" text-anchor="middle">'+n+'</text>';});
+ svg.innerHTML=h;
+ if(v.every(x=>x>0)){const a=v[0]*4,b=v[1]*4,c=v[2]*4;
+  $('pdInfo').innerHTML='📊 <b>你的數據</b>：安靜 '+a+'、跳躍後 '+b+'、休息後 '+c+'（次／分）<br>'+
+   (b>a?'✅ 跳躍後增加了 <b>'+(b-a)+'</b> 次／分：運動時肌肉需要更多<b>氧氣與養分</b>，也要排出更多二氧化碳，所以心搏加快、脈搏也跟著加快。':'🤔 跳躍後沒有增加？可能是跳得不夠用力或數錯了，可以再試一次。')+
+   (c<b?'<br>✅ 休息後又<b>慢慢降下來</b>，逐漸恢復到接近安靜時的次數。':'')+'<span class="wdone">完成</span>';}}
+[0,1,2].forEach(i=>$('pd'+i).oninput=upd);upd();
+})();</script>
 <script>
 (function(){
-const QS = [{"type": "single", "title": "由長條圖可以看出，運動前、後的心搏有什麼變化？", "options": ["運動後心搏減少", "運動後心搏增加", "運動前後差不多", "只有一位同學增加"], "answer": 1, "explain": "六位同學運動後的心搏都明顯增加。"}, {"type": "fill", "title": "小安運動後的心搏比運動前增加了多少次／分？", "prompt": "答案（數字）：", "answer": ["46"], "explain": "118 − 72 ＝ 46（次／分）。"}, {"type": "fill", "title": "六位同學「運動前心搏」的平均值是多少次／分？", "prompt": "答案（數字）：", "answer": ["75"], "explain": "(72＋80＋68＋76＋84＋70) ÷ 6 ＝ 450 ÷ 6 ＝ 75。", "hint": "先把六個數字加起來，再除以 6。"}, {"type": "single", "title": "哪一位同學的數據最可能出現明顯的測量錯誤？", "options": ["小安", "小佑", "小哲", "小凱"], "answer": 2, "explain": "脈搏是跟著心搏而振動，兩者次數應相同；小哲運動後心搏 122、脈搏 96，相差太多，可能是沒按準動脈位置或數錯。"}, {"type": "single", "title": "小芸運動前心搏 84、脈搏 83，只差 1 次。最合理的解釋是什麼？", "options": ["她的心臟有問題", "計數時產生的實驗誤差", "脈搏本來就比心搏少", "聽診器壞掉了"], "answer": 1, "explain": "同一時間心搏與脈搏應相同，差 1 次屬於計數造成的實驗誤差。"}, {"type": "single", "title": "運動後心搏增加，主要原因是什麼？", "options": ["為了更快把氧氣和養分送到全身，並排出二氧化碳與廢物", "因為血液變少了", "因為血管變細了", "因為心臟變大了"], "answer": 0, "explain": "運動時肌肉需要更多氧氣與養分，心搏加快有利於血液運送物質。"}, {"type": "single", "title": "若想讓這個實驗的結果更可靠，下列做法何者最恰當？", "options": ["每人只測一次就好", "重複測量幾次再取平均值", "只記錄最大的一次", "測 10 秒鐘就直接當作一分鐘的次數"], "answer": 1, "explain": "重複測量取平均可以減少誤差。"}];
+const QS = [{"type": "single", "title": "用手指量脈搏時，手指應該放在哪裡？", "options": ["掌心朝上，手腕靠近大拇指的一側", "掌心朝下，手背中央", "手肘內側的皮膚表面", "指甲上方"], "answer": 0, "explain": "用食指與中指輕按手腕靠近大拇指的一側，那裡有靠近體表的動脈。"}, {"type": "single", "title": "量脈搏時，為什麼最好不要用「大拇指」去按？", "options": ["大拇指本身也摸得到跳動，容易和要量的脈搏混在一起", "大拇指太短按不到", "大拇指沒有感覺", "用大拇指會讓脈搏停止"], "answer": 0, "explain": "大拇指本身也有動脈的跳動，用它來按容易數錯，所以使用食指與中指。"}, {"type": "tf", "title": "同一時間裡，一個人的脈搏次數大約只有心搏次數的一半。", "answer": false, "explain": "脈搏是動脈管壁隨心搏擴張與復原，每跳一次心就有一次脈搏，兩者次數相同。"}, {"type": "fill", "title": "小翰安靜時脈搏 76 次／分，原地跳躍後變成 120 次／分。增加了多少次／分？", "prompt": "答案（數字）：", "answer": ["44"], "explain": "120 − 76 ＝ 44（次／分）。"}, {"type": "single", "title": "運動後坐下休息 2 分鐘，脈搏最可能出現什麼變化？", "options": ["逐漸變慢，慢慢恢復到接近安靜時", "繼續愈來愈快", "立刻變成 0", "和剛運動完時完全一樣"], "answer": 0, "explain": "休息時身體需要的氧氣與養分減少，心搏逐漸變慢，脈搏也跟著慢慢恢復。"}, {"type": "single", "title": "除了手腕，頸部側邊也能摸到脈搏。這是因為頸部有什麼？", "options": ["靠近體表的較大動脈", "很多微血管", "靠近體表的靜脈瓣膜", "心音的回聲"], "answer": 0, "explain": "人體中，靠近體表的較大動脈都可以探測到脈搏。"}];
 const PAGE_ID = '2b_816', STORE_KEY = 'ch4_43_44_v1';
 const quiz = document.getElementById('quiz');
 function loadStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{};}catch(e){return {};}}
@@ -135,7 +209,7 @@ function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}
 function recOf(i){const q=store.pages[PAGE_ID].q;q[i]=q[i]||{tries:0,pts:null};return q[i];}
 function totalLearn(){let t=0;Object.values(store.pages||{}).forEach(p=>Object.values(p.q||{}).forEach(r=>{if(r&&r.pts)t+=r.pts;}));return t;}
 function showBadge(add){const b=document.getElementById('lbadge');if(!b)return;
-  b.querySelector('.v').innerHTML=`${totalLearn()} <small>/ 171</small>`;
+  b.querySelector('.v').innerHTML=`${totalLearn()} <small>/ 153</small>`;
   if(add){const p=b.querySelector('.pop');p.textContent='+'+add;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}}
 function showLearn(){showBadge(0);const el=document.getElementById('lscore');if(!el)return;let s=0;
