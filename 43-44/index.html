@@ -149,7 +149,7 @@
 
   <script>
     const btn = document.getElementById('startBtn');
-    const STORE_KEY='ch4_43_44_v1';
+    const STORE_KEY='ch4_43_44_v2';
     function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{}; }catch(e){ return {}; } }
     (function prefill(){ const st=loadStore().student||{};
       if(st.className) document.getElementById('cls').value=st.className;

@@ -107,13 +107,40 @@ body{padding-bottom:70px}
 
 :root{--hero1:#0284c7;--hero2:#7c3aed;}
 
+.wbox{border:2px solid #e0e7ff;border-radius:16px;padding:14px;background:linear-gradient(180deg,#fafbff,#fff);margin-top:10px}
+.wbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.wbtn{border:1px solid #c7d2fe;background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:15px}
+.wbtn.on,.wbtn:hover{background:var(--hero1);color:#fff;border-color:var(--hero1)}
+.winfo{min-height:3.2em;padding:10px 12px;border-radius:12px;background:#f1f5f9;font-size:15.5px;margin-top:8px}
+.winfo b{color:var(--hero1)}
+.wdone{display:inline-block;font-size:13px;font-weight:800;color:#166534;background:#dcfce7;border-radius:999px;padding:2px 10px;margin-left:6px}
+.wtag{font-size:13px;font-weight:800;color:#7c3aed;background:#ede9fe;border-radius:999px;padding:2px 10px}
+.wgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+@media (max-width:720px){.wgrid2{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header class="hero"><div class="hero-inner"><div><span class="sec">人體的循環系統</span><h1>圖片標示：血液循環路徑<span class="srcnote" style="display:inline-block;font-size:.42em;font-weight:700;margin-left:.8em;padding:3px 12px;border-radius:999px;border:1px solid currentColor;opacity:.85;vertical-align:middle;white-space:nowrap">圖片出自翰林課本</span></h1><p>看著循環路徑圖上的編號 1～12，說出每個位置的名稱，並判斷血液的種類。</p></div>
 <div class="chip">⭐ 答對題目可以累積學習分數</div></div></header>
 <main class="wrap">
-<section class="card"><h2><span class="num">🗺️</span>血液循環路徑圖<span class="tag">觀念統整</span></h2><p>圖中藍色編號 1～7 為<b>體循環</b>，綠色編號 8～12 為<b>肺循環</b>。</p><figure class="photo narrow"><img src="44_c.jpg" alt="人體血液循環路徑（編號 1～12）" loading="lazy"><figcaption>人體血液循環路徑（編號 1～12）</figcaption></figure></section>
+<section class="card"><h2><span class="num">🗺️</span>血液循環路徑圖<span class="tag">觀念統整</span></h2><p>圖中藍色編號 1～7 為<b>體循環</b>，綠色編號 8～12 為<b>肺循環</b>。</p><figure class="photo narrow"><img src="44_c.jpg" alt="人體血液循環路徑（編號 1～12）" loading="lazy"><figcaption>人體血液循環路徑（編號 1～12）</figcaption></figure></section><section class="card"><h2><span class="num">🎨</span>動手著色：哪裡是充氧血？<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">🎨 血液著色任務</span>選一種顏色，點地圖上的血管和腔室幫它著色，再按「檢查」。</div>
+<div class="wbar"><button type="button" class="wbtn on" id="bcR">🔴 充氧血（鮮紅）</button><button type="button" class="wbtn" id="bcB">🔵 缺氧血（暗紅，地圖用藍色表示）</button>
+<button type="button" class="btn" id="bcChk">檢查</button><button type="button" class="wbtn" id="bcClr">清除重來</button></div>
+<div class="wgrid2"><svg viewBox="0 0 420 400" style="width:100%;max-width:460px;background:#fff;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="120" y="10" width="180" height="50" rx="20" fill="#e0f2fe" stroke="#0284c7"/><text x="210" y="40" text-anchor="middle" font-weight="800">肺部微血管</text>
+<rect x="100" y="335" width="220" height="50" rx="20" fill="#fef3c7" stroke="#d97706"/><text x="210" y="365" text-anchor="middle" font-weight="800">全身組織的微血管</text>
+<text x="105" y="140" font-size="12" fill="#64748b" text-anchor="middle">（右側）</text><text x="315" y="140" font-size="12" fill="#64748b" text-anchor="middle">（左側）</text>
+<g class="bcS" data-k="PA"><path d="M190 225 L210 205 L210 125 C210 95 185 72 165 60" fill="none" stroke="#cbd5e1" stroke-width="10"/><text x="108" y="110" font-size="13" font-weight="800">肺動脈 →</text></g>
+<g class="bcS" data-k="PV"><path d="M280 60 C360 90 360 160 280 175" fill="none" stroke="#cbd5e1" stroke-width="16"/><text x="345" y="110" font-size="13" font-weight="800">肺靜脈</text></g>
+<g class="bcS" data-k="AO"><path d="M270 270 C380 280 380 320 300 340" fill="none" stroke="#cbd5e1" stroke-width="16"/><text x="360" y="275" font-size="13" font-weight="800">主動脈</text></g>
+<g class="bcS" data-k="VC"><path d="M110 345 C20 330 20 180 140 178" fill="none" stroke="#cbd5e1" stroke-width="16"/><text x="10" y="290" font-size="13" font-weight="800">大靜脈</text></g>
+<g class="bcS" data-k="RA"><rect x="140" y="150" width="65" height="55" rx="12" fill="#cbd5e1"/><text x="172" y="182" text-anchor="middle" font-size="13" font-weight="800">右心房</text></g>
+<g class="bcS" data-k="LA"><rect x="215" y="150" width="65" height="55" rx="12" fill="#cbd5e1"/><text x="247" y="182" text-anchor="middle" font-size="13" font-weight="800">左心房</text></g>
+<g class="bcS" data-k="RV"><rect x="140" y="212" width="65" height="70" rx="14" fill="#cbd5e1"/><text x="172" y="252" text-anchor="middle" font-size="13" font-weight="800">右心室</text></g>
+<g class="bcS" data-k="LV"><rect x="215" y="212" width="65" height="70" rx="14" fill="#cbd5e1"/><text x="247" y="252" text-anchor="middle" font-size="13" font-weight="800">左心室</text></g>
+</svg><div><div class="winfo" id="bcInfo">提示：血液在<b>肺部</b>取得氧氣、在<b>全身組織</b>把氧氣交出去。一共有 8 個地方要著色。</div>
+<p style="font-size:13px;color:#64748b">課本與許多圖片習慣用<b>藍色</b>代表缺氧血，但真正的缺氧血是<b>暗紅色</b>，不是藍色喔！</p></div></div></div></section>
 <section class="card" id="quizCard"><h2><span class="num">✎</span>互動練習<span class="tag">答錯可按「重做本題」</span></h2>
 <div class="progress">已通過 <span id="passed">0</span> / <span id="total"></span> 題　｜　<span id="lscore" style="color:#7c3aed"></span></div>
 <p class="sub" style="color:#64748b;font-size:13.5px;margin:4px 0 0">學習分數：每題第一次就答對得 3 分，第二次答對得 2 分，第三次以後答對得 1 分。</p>
@@ -122,11 +149,24 @@ body{padding-bottom:70px}
 <a class="navlink next" id="nextBtn" href="./6_833.html">下一頁 →</a></nav>
 </main>
 <div class="lbadge" id="lbadge" aria-live="polite"><span class="pop"></span><div class="t">⭐ 學習分數</div><div class="v"></div></div>
-<script></script>
+<script>
+
+(function(){const $=id=>document.getElementById(id);const ANS={"PA":["肺動脈","B"],"PV":["肺靜脈","R"],"AO":["主動脈","R"],"VC":["大靜脈","B"],"RA":["右心房","B"],"RV":["右心室","B"],"LA":["左心房","R"],"LV":["左心室","R"]};let brush='R';const col={R:'#dc2626',B:'#2563eb'};const st={};
+function paint(g,c){const k=g.dataset.k;st[k]=c;g.querySelectorAll('path').forEach(p=>p.setAttribute('stroke',c?col[c]:'#cbd5e1'));g.querySelectorAll('rect').forEach(r=>r.setAttribute('fill',c?col[c]:'#cbd5e1'));
+ g.querySelectorAll('text').forEach(t=>{if(g.querySelector('rect'))t.setAttribute('fill',c?'#fff':'#0f172a');});}
+document.querySelectorAll('.bcS').forEach(g=>{g.style.cursor='pointer';g.onclick=()=>{paint(g,brush);$('bcInfo').innerHTML='已著色 '+Object.keys(st).filter(k=>st[k]).length+' / 8';};});
+$('bcR').onclick=()=>{brush='R';$('bcR').classList.add('on');$('bcB').classList.remove('on');};
+$('bcB').onclick=()=>{brush='B';$('bcB').classList.add('on');$('bcR').classList.remove('on');};
+$('bcClr').onclick=()=>document.querySelectorAll('.bcS').forEach(g=>{paint(g,null);delete st[g.dataset.k];});
+$('bcChk').onclick=()=>{const n=Object.keys(ANS).filter(k=>st[k]).length;if(n<8){$('bcInfo').innerHTML='還有 '+(8-n)+' 個地方沒有著色喔！';return;}
+ const wrong=Object.keys(ANS).filter(k=>st[k]!==ANS[k][1]).map(k=>ANS[k][0]);
+ if(!wrong.length)$('bcInfo').innerHTML='🏆 全部正確！心臟<b>左側</b>、主動脈、肺靜脈是充氧血；心臟<b>右側</b>、大靜脈、肺動脈是缺氧血。<br>⚠️ 最容易錯的是：<b>肺動脈流缺氧血、肺靜脈流充氧血</b>。<span class="wdone">完成</span>';
+ else $('bcInfo').innerHTML='❌ 有 '+wrong.length+' 個地方要再想一想。<br>💡 想想血液是「剛從肺部回來」還是「剛從全身回來」。';};
+})();</script>
 <script>
 (function(){
 const QS = [{"type": "select", "title": "體循環：寫出編號的名稱", "img": "44_c.jpg", "rows": [{"label": "編號 1", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "左心室"}, {"label": "編號 2", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "主動脈"}, {"label": "編號 6", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "大靜脈"}, {"label": "編號 7", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "右心房"}], "explain": "1 左心室、2 主動脈、6 大靜脈、7 右心房。"}, {"type": "select", "title": "肺循環：寫出編號的名稱", "rows": [{"label": "編號 8", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "右心室"}, {"label": "編號 9", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "肺動脈"}, {"label": "編號 10", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "肺部微血管"}, {"label": "編號 11", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "肺靜脈"}, {"label": "編號 12", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "左心房"}], "explain": "8 右心室、9 肺動脈、10 肺部微血管、11 肺靜脈、12 左心房。"}, {"type": "classify", "title": "這些編號內流的是充氧血還是缺氧血？", "bins": ["充氧血", "缺氧血"], "cards": [["1 左心室", "充氧血"], ["2 主動脈", "充氧血"], ["11 肺靜脈", "充氧血"], ["12 左心房", "充氧血"], ["6 大靜脈", "缺氧血"], ["7 右心房", "缺氧血"], ["8 右心室", "缺氧血"], ["9 肺動脈", "缺氧血"]], "explain": "體循環從左心室送出充氧血，回到右心房時已成缺氧血；肺循環在肺部取得氧氣，回到左心房時是充氧血。"}, {"type": "single", "title": "在編號 10（肺部微血管）處，氣體如何交換？", "options": ["氧氣由微血管擴散進入肺泡", "二氧化碳由肺泡擴散進入微血管", "二氧化碳由微血管擴散進入肺泡，氧氣由肺泡擴散進入微血管", "不會進行氣體交換"], "answer": 2, "explain": "肺部微血管中的二氧化碳擴散進入肺泡，肺泡中的氧氣擴散進入微血管。"}, {"type": "single", "title": "在編號 4（全身組織的微血管）處，血液的變化為何？", "options": ["由充氧血變成缺氧血", "由缺氧血變成充氧血", "完全沒有變化", "變成淋巴"], "answer": 0, "explain": "氧氣擴散到組織細胞、二氧化碳擴散進入微血管，血液逐漸成為暗紅色的缺氧血。"}];
-const PAGE_ID = '5b_731', STORE_KEY = 'ch4_43_44_v1';
+const PAGE_ID = '5b_731', STORE_KEY = 'ch4_43_44_v2';
 const quiz = document.getElementById('quiz');
 function loadStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{};}catch(e){return {};}}
 let store=loadStore(); store.pages=store.pages||{}; store.pages[PAGE_ID]=store.pages[PAGE_ID]||{n:QS.length,q:{}};
@@ -135,7 +175,7 @@ function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}
 function recOf(i){const q=store.pages[PAGE_ID].q;q[i]=q[i]||{tries:0,pts:null};return q[i];}
 function totalLearn(){let t=0;Object.values(store.pages||{}).forEach(p=>Object.values(p.q||{}).forEach(r=>{if(r&&r.pts)t+=r.pts;}));return t;}
 function showBadge(add){const b=document.getElementById('lbadge');if(!b)return;
-  b.querySelector('.v').innerHTML=`${totalLearn()} <small>/ 153</small>`;
+  b.querySelector('.v').innerHTML=`${totalLearn()} <small>/ 108</small>`;
   if(add){const p=b.querySelector('.pop');p.textContent='+'+add;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
     b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}}
 function showLearn(){showBadge(0);const el=document.getElementById('lscore');if(!el)return;let s=0;
