@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>循環與防禦連連看（12組配對）</title>
+  <style>
+    :root{
+      --bg:#eef2f7;
+      --panel:#ffffff;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --ok:#16a34a;
+      --bad:#e11d48;
+      --line:#2563eb;
+      --shadow: 0 14px 34px rgba(15,23,42,.12);
+      --radius: 14px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(1200px 800px at 20% 0%, #ffffff 0%, var(--bg) 55%, #e6edf6 100%);
+      color: var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding: 22px 14px 34px;
+    }
+    .app{
+      width:min(980px, 100%);
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    header{
+      padding: 16px 18px 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.82));
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+    h1{
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      letter-spacing: .3px;
+    }
+    .desc{
+      display:grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .desc b{ color: var(--text); }
+    .rules{
+      display:grid;
+      gap: 6px;
+      padding: 10px 12px;
+      background: rgba(241,245,249,.8);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: 12px;
+    }
+
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px 12px;
+      align-items:center;
+      justify-content:space-between;
+      padding: 12px 18px 14px;
+      background: rgba(255,255,255,.6);
+    }
+    .hud{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px 12px;
+      align-items:center;
+    }
+    .pill{
+      background: var(--panel);
+      border: 1px solid rgba(15,23,42,.10);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 13px;
+      display:flex;
+      gap: 6px;
+      align-items:center;
+      box-shadow: 0 8px 18px rgba(15,23,42,.08);
+    }
+    .pill .k{ color: var(--muted); }
+    .pill .v{ font-weight: 800; }
+    .actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      align-items:center;
+    }
+    button{
+      border: 1px solid rgba(15,23,42,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(241,245,249,.9));
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 10px 22px rgba(15,23,42,.10);
+    }
+    button:hover{ filter: brightness(1.02); }
+    button:active{ transform: translateY(1px); }
+    button.secondary{
+      background: rgba(255,255,255,.7);
+      box-shadow: none;
+    }
+
+    main{
+      padding: 14px 18px 22px;
+    }
+    .boardWrap{
+      position: relative;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(15,23,42,.10);
+      border-radius: 18px;
+      padding: 16px;
+      overflow: hidden;
+    }
+    svg#lineLayer{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+    }
+    .board{
+      position: relative;
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      z-index: 1;
+    }
+    .tile{
+      min-height: 82px;
+      padding: 10px 10px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,251,214,.98), rgba(255,243,174,.92));
+      border: 2px solid rgba(15,23,42,.10);
+      box-shadow: 0 10px 18px rgba(15,23,42,.10);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      white-space: pre-line;
+      line-height: 1.25;
+      font-size: 18px;
+      font-weight: 800;
+      user-select:none;
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease, opacity .22s ease;
+    }
+    .tile:hover{ transform: translateY(-1px); }
+    .tile.selected{
+      border-color: rgba(37,99,235,.9);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.18), 0 12px 26px rgba(15,23,42,.12);
+      transform: translateY(-1px) scale(1.01);
+    }
+    .tile.wrong{
+      border-color: rgba(225,29,72,.9);
+      box-shadow: 0 0 0 4px rgba(225,29,72,.16);
+      animation: shake .24s linear;
+    }
+    @keyframes shake{
+      0%{ transform: translateX(0); }
+      25%{ transform: translateX(-3px); }
+      50%{ transform: translateX(3px); }
+      75%{ transform: translateX(-2px); }
+      100%{ transform: translateX(0); }
+    }
+    .tile.matched{
+      opacity: 0;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      cursor: default;
+      color: transparent;
+      pointer-events: none;
+      transform: scale(.98);
+    }
+    .tile.center{ visibility:hidden; 
+      background: linear-gradient(180deg, rgba(148,163,184,.35), rgba(148,163,184,.22));
+      border-color: rgba(100,116,139,.35);
+      box-shadow: none;
+      cursor: default;
+      color: rgba(15,23,42,.72);
+      font-size: 20px;
+      letter-spacing: 2px;
+      pointer-events:none;
+    }
+
+    .result{
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.8);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .hidden{ display:none; }
+
+    .match-line{
+      stroke: var(--line);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      opacity: .92;
+      filter: drop-shadow(0 6px 10px rgba(37,99,235,.22));
+      animation: pop .55s ease-out forwards;
+    }
+    @keyframes pop{
+      0%{ opacity: 0; stroke-dasharray: 4 16; }
+      25%{ opacity: .95; }
+      100%{ opacity: 0; stroke-dasharray: 1 0; }
+    }
+
+    .smallNote{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px){
+      .tile{ font-size: 15px; min-height: 74px; }
+      .boardWrap{ padding: 12px; }
+      main{ padding: 12px; }
+    }
+  
+/* footer navigation */
+.footerNav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  padding: 14px 18px 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.92));
+  border-top: 1px solid rgba(15,23,42,.08);
+}
+.navBtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration:none;
+  border: 1px solid rgba(15,23,42,.14);
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(241,245,249,.9));
+  box-shadow: 0 10px 22px rgba(15,23,42,.10);
+  user-select:none;
+}
+.navBtn:hover{ filter: brightness(1.02); }
+.navBtn:active{ transform: translateY(1px); }
+.navBtn.disabled{
+  opacity:.45;
+  pointer-events:none;
+  box-shadow:none;
+}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>循環與防禦連連看（12 組配對）</h1>
+      <div class="desc">
+        <div class="rules"><div><b>玩法：</b>每張卡片都有<b>唯一一個</b>「功能互相對應」的夥伴（例如：疫苗 ↔ 使淋巴球產生記憶性）。點兩張對應的卡片，若能用<b>一直線</b>、<b>一個直角</b>或<b>兩個直角</b>連起來，且<b>連線不能穿過還沒消失的卡片</b>，就消除並得分。</div><div><b>空格：</b>正中間是空格，連線可以從它經過。</div><div><b>卡住了？</b>按「🔀 重新洗牌」可以把剩下的卡片換個位置繼續玩（不扣分）。</div><div><b>過關：</b>12 組全部消除即可解鎖下一頁。</div></div>
+        <div>計分：成功 +10；連續成功第 2 次起每次額外 +2（連越多加越多）；配錯 -5（配對正確但被擋住不扣分）。</div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="hud" aria-live="polite">
+        <div class="pill"><span class="k">⭐ 分數</span><span class="v" id="score">0</span></div>
+        <div class="pill"><span class="k">🔥 連續</span><span class="v" id="streak">0</span></div>
+        <div class="pill"><span class="k">✅ 成功</span><span class="v" id="ok">0</span></div>
+        <div class="pill"><span class="k">❌ 連錯</span><span class="v" id="bad">0</span></div>
+      </div>
+      <div class="actions">
+        <button id="startBtn">開始 / 重新開始</button> <button id="shuffleBtn" type="button">🔀 重新洗牌</button>
+      </div>
+    </div>
+
+    <main>
+      <div class="boardWrap" id="boardWrap">
+        <svg id="lineLayer"></svg>
+        <div class="board" id="board" role="grid" aria-label="循環與防禦連連看 5×5"></div>
+      </div>
+
+      <div class="result hidden" id="result"></div>
+      <div class="smallNote" id="gameMsg" style="font-weight:800;font-size:15px;min-height:1.6em;"></div>
+    </main>
+
+
+<footer class="footerNav" aria-label="頁尾導覽">
+  <a class="navBtn" href="8_924.html">← 上一頁</a>
+  <button class="navBtn" id="replayBtn" type="button">重玩一次</button>
+  <a class="navBtn disabled" id="nextPage" href="./8c_342.html" aria-disabled="true" tabindex="-1">下一頁 →</a>
+</footer>
+  </div>
+
+  <script>
+  (() => {
+    const GRID = 5, CENTER_IDX = 12, N = GRID*GRID;
+    const PAIRS = [["體循環", "心臟與全身\n之間的循環"], ["肺循環", "心臟與肺臟\n之間的循環"], ["主動脈", "把充氧血\n送往全身"], ["肺動脈", "流著缺氧血\n的動脈"], ["肺靜脈", "流著充氧血\n的靜脈"], ["組織液", "由微血管\n滲出的血漿"], ["淋巴結", "過濾淋巴中\n的病原體"], ["淋巴管", "淋巴流動的\n管道"], ["皮膚與黏膜", "第一道\n防線"], ["發炎反應", "紅、熱、\n腫、痛"], ["抗體", "淋巴球製造的\n專一性物質"], ["疫苗", "使淋巴球\n產生記憶性"]];
+    const ITEMS = [];
+    PAIRS.forEach((p,i)=>{ ITEMS.push({t:p[0], c:"p"+i}); ITEMS.push({t:p[1], c:"p"+i}); });
+
+    const board = document.getElementById("board"), wrap = document.getElementById("boardWrap"), svg = document.getElementById("lineLayer");
+    const scoreEl = document.getElementById("score"), streakEl = document.getElementById("streak"), okEl = document.getElementById("ok"), badEl = document.getElementById("bad");
+    const resultEl = document.getElementById("result"), msgEl = document.getElementById("gameMsg");
+    const startBtn = document.getElementById("startBtn"), replayBtn = document.getElementById("replayBtn"), shuffleBtn = document.getElementById("shuffleBtn");
+    const nextPage = document.getElementById("nextPage");
+    let running=false, score=0, streak=0, ok=0, bad=0, selected=null;
+    let cells = new Array(N).fill(null);   // item or null (null = 空格)
+    const tilesByIdx = new Map();
+
+    const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+    const rc = i => ({r:Math.floor(i/GRID), c:i%GRID}), idx = (r,c)=>r*GRID+c;
+
+    // ---- 連線判斷（以格子模型計算；null 代表空格，中間格永遠是空格） ----
+    function findPath(g, a, b){
+      const A=rc(a), B=rc(b), empty = i => g[i]===null;
+      const rowClear=(r,c1,c2)=>{for(let c=Math.min(c1,c2)+1;c<Math.max(c1,c2);c++) if(!empty(idx(r,c))) return false; return true;};
+      const colClear=(c,r1,r2)=>{for(let r=Math.min(r1,r2)+1;r<Math.max(r1,r2);r++) if(!empty(idx(r,c))) return false; return true;};
+      if(A.r===B.r && rowClear(A.r,A.c,B.c)) return [a,b];
+      if(A.c===B.c && colClear(A.c,A.r,B.r)) return [a,b];
+      let k=idx(A.r,B.c); if(empty(k) && rowClear(A.r,A.c,B.c) && colClear(B.c,A.r,B.r)) return [a,k,b];
+      k=idx(B.r,A.c); if(empty(k) && colClear(A.c,A.r,B.r) && rowClear(B.r,B.c,A.c)) return [a,k,b];
+      for(let c=0;c<GRID;c++){ if(c===A.c) continue; const m=idx(A.r,c), n=idx(B.r,c);
+        if(empty(m)&&empty(n)&&rowClear(A.r,A.c,c)&&colClear(c,A.r,B.r)&&rowClear(B.r,c,B.c)&&(m!==n)) return [a,m,n,b]; }
+      for(let r=0;r<GRID;r++){ if(r===A.r) continue; const m=idx(r,A.c), n=idx(r,B.c);
+        if(empty(m)&&empty(n)&&colClear(A.c,A.r,r)&&rowClear(r,A.c,B.c)&&colClear(B.c,r,B.r)&&(m!==n)) return [a,m,n,b]; }
+      return null;
+    }
+    function moves(g){
+      const out=[];
+      for(let a=0;a<N;a++){ if(!g[a]) continue;
+        for(let b=a+1;b<N;b++){ if(!g[b]||g[b].c!==g[a].c) continue; if(findPath(g,a,b)) out.push([a,b]); } }
+      return out;
+    }
+    function solvable(g){
+      for(let run=0; run<30; run++){
+        const h=g.slice(); let left=h.filter(Boolean).length;
+        while(left>0){ const m=moves(h); if(!m.length) break; const [a,b]=m[Math.floor(Math.random()*m.length)]; h[a]=h[b]=null; left-=2; }
+        if(left===0) return true;
+      }
+      return false;
+    }
+    // 把 items 放到指定位置，直到「能全部消完」且「開局至少有 minMoves 組可選」
+    function deal(items, positions, minMoves){
+      let best=null;
+      for(let t=0;t<400;t++){
+        const g=cells.map((x,i)=>positions.includes(i)?null:x);
+        const sh=shuffle(items); positions.forEach((p,k)=>g[p]=sh[k]);
+        const mv=moves(g).length;
+        if(mv>=minMoves && solvable(g)) return g;
+        if(!best && solvable(g)) best=g;
+      }
+      return best;
+    }
+
+    function render(){
+      board.innerHTML=""; svg.innerHTML=""; tilesByIdx.clear(); selected=null;
+      for(let i=0;i<N;i++){
+        const d=document.createElement("div"); d.className="tile"; d.dataset.idx=i;
+        const it=cells[i];
+        if(i===CENTER_IDX && !it){ d.classList.add("center","matched"); d.setAttribute("aria-label","空格"); }
+        else if(!it){ d.classList.add("matched"); }
+        else { d.classList.add("playable"); d.dataset.cat=it.c; d.textContent=it.t; d.tabIndex=0; d.setAttribute("role","gridcell");
+          d.addEventListener("click",()=>pick(d)); d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(d);}}); }
+        board.appendChild(d); tilesByIdx.set(i,d);
+      }
+    }
+    function center(el){ const w=wrap.getBoundingClientRect(), r=el.getBoundingClientRect(); return {x:(r.left+r.right)/2-w.left, y:(r.top+r.bottom)/2-w.top}; }
+    function drawPath(list){
+      const pl=document.createElementNS("http://www.w3.org/2000/svg","polyline");
+      pl.setAttribute("points", list.map(i=>center(tilesByIdx.get(i))).map(p=>p.x+","+p.y).join(" "));
+      pl.setAttribute("class","match-line"); svg.appendChild(pl); setTimeout(()=>pl.remove(),650);
+    }
+    function say(t,color){ msgEl.innerHTML=t; msgEl.style.color=color||"var(--text)"; }
+    function hud(){
+      scoreEl.textContent=score; streakEl.textContent=streak; okEl.textContent=ok; badEl.textContent=bad;
+      const passed = ok===PAIRS.length;
+      nextPage.classList.toggle("disabled",!passed); nextPage.setAttribute("aria-disabled", passed?"false":"true");
+      if(passed) nextPage.removeAttribute("tabindex"); else nextPage.setAttribute("tabindex","-1");
+    }
+    function checkStuck(){
+      if(!running) return;
+      if(cells.filter(Boolean).length && !moves(cells).length)
+        say("😵 目前沒有可以連的組合了，請按「🔀 重新洗牌」換個擺法繼續！","#b45309");
+    }
+
+    function pick(tile){
+      if(!running || tile.classList.contains("matched")) return;
+      if(!selected){ selected=tile; tile.classList.add("selected"); return; }
+      if(tile===selected){ tile.classList.remove("selected"); selected=null; return; }
+      const a=selected, b=tile, ai=+a.dataset.idx, bi=+b.dataset.idx;
+      a.classList.remove("selected"); selected=null;
+      if(a.dataset.cat!==b.dataset.cat){
+        bad++; streak=0; score=Math.max(0,score-5);
+        [a,b].forEach(x=>{x.classList.add("wrong"); setTimeout(()=>x.classList.remove("wrong"),260);});
+        say(`❌「${a.textContent}」和「${b.textContent}」不是一組，想想看它們的功能是否對應？`,"#dc2626");
+      } else {
+        const path=findPath(cells,ai,bi);
+        if(!path){ say(`🤔 配對正確！但目前連線被擋住了（最多只能轉兩個彎），先消掉其他卡片再回來。`,"#b45309"); }
+        else {
+          ok++; streak++; score += 10 + (streak>=2 ? (streak-1)*2 : 0);
+          cells[ai]=cells[bi]=null; a.classList.add("matched"); b.classList.add("matched"); drawPath(path);
+          say(`✅ 答對：「${a.textContent.replace(/\n/g,"")}」—「${b.textContent.replace(/\n/g,"")}」`,"#16a34a");
+        }
+      }
+      hud();
+      if(ok===PAIRS.length) end(); else checkStuck();
+    }
+    function end(){
+      running=false;
+      const tot=ok+bad, acc=tot?Math.round(ok/tot*100):0;
+      resultEl.innerHTML=`<div style="font-size:16px;font-weight:900;margin-bottom:6px;">全部完成！挑戰成功 🎉</div>
+        <div>⭐ 最終得分：<strong>${score}</strong></div>
+        <div>✅ 成功：<strong>${ok}</strong>　❌ 連錯：<strong>${bad}</strong>　🎯 正確率：<strong>${acc}%</strong></div>`;
+      resultEl.classList.remove("hidden"); say("已解鎖下一頁 →","#16a34a");
+    }
+    function start(){
+      running=true; score=0; streak=0; ok=0; bad=0; resultEl.classList.add("hidden");
+      cells=new Array(N).fill(null);
+      const pos=[...Array(N).keys()].filter(i=>i!==CENTER_IDX);
+      cells=deal(ITEMS,pos,3); render(); hud();
+      say("請點兩張「功能互相對應」的卡片，用最多兩個轉彎的線連起來。");
+    }
+    function reshuffle(){
+      if(!running) return;
+      const pos=[], items=[];
+      cells.forEach((x,i)=>{ if(x){ pos.push(i); items.push(x);} });
+      if(!items.length) return;
+      cells=deal(items,pos,1)||cells; render(); say("🔀 已重新洗牌，繼續加油！");
+    }
+    window.addEventListener("resize",()=>{svg.innerHTML="";});
+    startBtn.addEventListener("click",start); replayBtn.addEventListener("click",start); shuffleBtn.addEventListener("click",reshuffle);
+    start(); running=false; say("按「開始 / 重新開始」開始遊戲。");
+  })();
+</script>
+</body>
+</html>

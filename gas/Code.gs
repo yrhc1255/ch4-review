@@ -1,5 +1,6 @@
 /**
- * 4-1～4-3 複習站：成績收集
+ * 第4章複習站（4-1～4-3、4-3～4-4）：成績收集
+ * 依照網頁送來的 unit，寫入不同分頁
  * 每位學生提交「總結性評量」時，新增一列：
  *   提交時間｜班級｜座號｜姓名｜總評量分數｜學習分數
  *
@@ -14,7 +15,7 @@
  *    貼到 10_589.html 裡的 WEB_APP_URL。
  */
 const SPREADSHEET_ID = '1WRM9eODqB-LZAhqpJYy493tHsuRY6yBywAWTsECLJN4'; // 翰林自然 4-1～4-3 複習站成績
-const SHEET_NAME = '4-1～4-3成績';
+const SHEETS = { '4-1～4-3': '4-1～4-3成績', '4-3～4-4': '4-3～4-4成績' };
 const HEADER = ['提交時間', '班級', '座號', '姓名', '總評量分數', '學習分數'];
 
 function doPost(e) {
@@ -22,7 +23,7 @@ function doPost(e) {
   lock.waitLock(10000);               // 全班同時提交時，避免資料互相覆蓋
   try {
     const d = JSON.parse(e.postData.contents);
-    const sh = getSheet_();
+    const sh = getSheet_(SHEETS[d.unit] || SHEETS['4-1～4-3']);
     sh.appendRow([
       new Date(),
       d.className || '',
@@ -37,11 +38,11 @@ function doPost(e) {
   }
 }
 
-function getSheet_() {
+function getSheet_(name) {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  let sh = ss.getSheetByName(SHEET_NAME);
+  let sh = ss.getSheetByName(name);
   if (!sh) {
-    sh = ss.insertSheet(SHEET_NAME);
+    sh = ss.insertSheet(name);
     sh.appendRow(HEADER);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEADER.length).setFontWeight('bold');

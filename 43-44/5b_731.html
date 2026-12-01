@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圖片標示：血液循環路徑｜互動學習</title>
+<style>
+:root{
+  --bg:#f6f8ff; --card:#fff; --text:#0f172a; --muted:#475569; --line:#e2e8f0;
+  --shadow:0 10px 25px rgba(2,6,23,.08); --radius:18px;
+  --good:#16a34a; --good-bg:#dcfce7; --bad:#dc2626; --bad-bg:#fee2e2;
+  --btn:#2563eb; --disabled:#94a3b8; --disabledBg:#e2e8f0;
+  --kw1:#2563eb; --kw2:#db2777; --kw3:#16a34a; --kw4:#ea580c; --kw5:#7c3aed; --kw6:#0f766e;
+  --hero1:#2563eb; --hero2:#7c3aed;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 20% -10%,#e0e7ff 0%,rgba(224,231,255,0) 60%),radial-gradient(900px 650px at 90% 10%,#cffafe 0%,rgba(207,250,254,0) 55%),var(--bg);
+  color:var(--text);line-height:1.8;font-size:16.5px}
+.hero{width:100%;padding:34px 18px 26px;color:#fff;background:linear-gradient(120deg,var(--hero1),var(--hero2))}
+.hero-inner{max-width:1000px;margin:0 auto;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hero .sec{display:inline-block;font-weight:900;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:6px}
+.hero h1{margin:0;font-size:clamp(24px,3.4vw,36px);letter-spacing:.5px}
+.hero p{margin:8px 0 0;color:rgba(255,255,255,.92);max-width:72ch;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);font-size:14px;white-space:nowrap}
+.wrap{max-width:1000px;margin:18px auto 44px;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:16px}
+.card h2{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--hero1);color:#fff;font-size:15px}
+.card h2 .tag{font-size:13px;font-weight:700;color:var(--muted);background:#f1f5f9;border-radius:999px;padding:2px 10px}
+.card p{margin:0 0 10px}
+.kw{font-weight:800;padding:0 .2em;border-radius:.4em;white-space:nowrap}
+.kw1{color:var(--kw1);background:#dbeafe}.kw2{color:var(--kw2);background:#fce7f3}.kw3{color:var(--kw3);background:#dcfce7}
+.kw4{color:var(--kw4);background:#ffedd5}.kw5{color:var(--kw5);background:#ede9fe}.kw6{color:var(--kw6);background:#ccfbf1}
+figure.photo{margin:14px 0 6px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+figure.photo img{width:100%;height:auto;display:block}
+figure.photo figcaption{font-size:13.5px;color:var(--muted);padding:6px 12px;background:#f8fafc;border-top:1px solid var(--line)}
+figure.photo.narrow{max-width:560px;margin-left:auto;margin-right:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+.tabs{margin-top:12px}
+.tabbar{display:flex;gap:8px;flex-wrap:wrap}
+.tabbar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:15px}
+.tabbar button.on{background:var(--hero1);color:#fff;border-color:var(--hero1)}
+.tabpanel{display:none;margin-top:10px}.tabpanel.on{display:block}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+.flip{perspective:900px;height:150px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;text-align:center;padding:12px;backface-visibility:hidden;border:1px solid var(--line)}
+.flip .f{background:linear-gradient(135deg,#eff6ff,#f5f3ff);font-weight:900;font-size:19px}
+.flip .f small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.flip .b{background:#fff7ed;transform:rotateY(180deg);font-size:15px}
+details.think{margin:12px 0;border:1px dashed #a5b4fc;border-radius:14px;background:#f5f7ff;padding:10px 14px}
+details.think summary{cursor:pointer;font-weight:800;color:#4338ca}
+details.think div{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff}
+table.note{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;background:#fff}
+table.note th,table.note td{border:1px solid #cbd5e1;padding:6px 10px;text-align:center}
+table.note th{background:#eef2ff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.callout{border-left:5px solid var(--kw4);background:#fff7ed;border-radius:10px;padding:10px 14px;margin:12px 0}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,#fff,#f8fafc);margin-top:14px}
+.q.correct{border-color:var(--good);background:linear-gradient(180deg,var(--good-bg),#fff)}
+.q.incorrect{border-color:var(--bad);background:linear-gradient(180deg,var(--bad-bg),#fff)}
+.q h3{margin:0 0 6px;font-size:17px;line-height:1.6}
+.q .type{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--hero2);border-radius:999px;padding:1px 10px;margin-right:6px;vertical-align:2px}
+.q .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.q img.qimg{max-width:100%;max-height:320px;border-radius:10px;border:1px solid var(--line);display:block;margin:6px 0}
+.options{display:grid;gap:8px;margin:10px 0}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+label.opt:hover{border-color:#94a3b8}
+.srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:6px 0}
+.srow .lab{flex:1 1 240px;font-weight:700}
+select,input.fill{padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:15px;min-width:170px}
+.olist{display:grid;gap:8px;margin:10px 0}
+.orow{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.orow .idx{font-weight:900;color:var(--hero1);min-width:1.6em}
+.orow .txt{flex:1}
+.orow button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;width:36px;height:32px;cursor:pointer;font-size:16px}
+.pool,.bin{min-height:56px;border:2px dashed #cbd5e1;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#fff}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.binwrap h4{margin:0 0 4px;font-size:15px}
+.bin{cursor:pointer}
+.ccard{padding:6px 12px;border-radius:10px;border:1px solid #c7d2fe;background:#eef2ff;cursor:pointer;font-size:15px}
+.ccard.sel{outline:3px solid var(--hero2)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 16px;font-weight:900;cursor:pointer;background:var(--btn);color:#fff;font-size:15px}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{cursor:not-allowed;background:var(--disabledBg);color:var(--disabled)}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;display:none}
+.feedback.show{display:block}
+.progress{font-weight:900}
+.lbadge{position:fixed;right:18px;bottom:18px;z-index:50;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 10px 25px rgba(2,6,23,.25);font-weight:900;text-align:center;min-width:120px}
+.lbadge .t{font-size:12.5px;opacity:.9;font-weight:700}
+.lbadge .v{font-size:26px;line-height:1.2}
+.lbadge .v small{font-size:13px;opacity:.85}
+.lbadge .pop{position:absolute;right:12px;top:-6px;color:#fde047;font-size:20px;font-weight:900;opacity:0;pointer-events:none}
+.lbadge .pop.go{animation:lpop 1.1s ease-out}
+@keyframes lpop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-34px)}}
+.lbadge.bump{animation:lbump .35s}
+@keyframes lbump{50%{transform:scale(1.12)}}
+@media (max-width:640px){.lbadge{right:10px;bottom:10px;padding:8px 12px;min-width:96px}.lbadge .v{font-size:21px}}
+body{padding-bottom:70px}
+.footer-nav{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.navlink{display:inline-flex;align-items:center;text-decoration:none;padding:12px 16px;border-radius:14px;font-weight:900;border:1px solid var(--line);background:#fff;color:var(--text)}
+.navlink.next{background:var(--btn);color:#fff;border-color:var(--btn)}
+.navlink.disabled{pointer-events:none;background:var(--disabledBg);color:var(--disabled);border-color:#cbd5e1}
+
+:root{--hero1:#0284c7;--hero2:#7c3aed;}
+
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner"><div><span class="sec">4-4 人體的循環系統</span><h1>圖片標示：血液循環路徑</h1><p>看著循環路徑圖上的編號 1～12，說出每個位置的名稱，並判斷血液的種類。</p></div>
+<div class="chip">✅ 全部答對才能解鎖「下一頁 →」</div></div></header>
+<main class="wrap">
+<section class="card"><h2><span class="num">🗺️</span>血液循環路徑圖<span class="tag">觀念統整</span></h2><p>圖中藍色編號 1～7 為<b>體循環</b>，綠色編號 8～12 為<b>肺循環</b>。</p><figure class="photo narrow"><img src="44_c.jpg" alt="人體血液循環路徑（編號 1～12）" loading="lazy"><figcaption>人體血液循環路徑（編號 1～12）</figcaption></figure></section>
+<section class="card" id="quizCard"><h2><span class="num">✎</span>互動練習<span class="tag">答錯可按「重做本題」</span></h2>
+<div class="progress">已通過 <span id="passed">0</span> / <span id="total"></span> 題　｜　<span id="lscore" style="color:#7c3aed"></span></div>
+<p class="sub" style="color:#64748b;font-size:13.5px;margin:4px 0 0">學習分數：每題第一次就答對得 3 分，第二次答對得 2 分，第三次以後答對得 1 分。</p>
+<div id="quiz"></div></section>
+<nav class="footer-nav"><a class="navlink" href="5_673.html">← 上一頁</a><span id="unlockHint" class="progress" style="color:#64748b">完成所有題目後解鎖</span>
+<a class="navlink next disabled" id="nextBtn" href="./6_833.html" aria-disabled="true">下一頁 →</a></nav>
+</main>
+<div class="lbadge" id="lbadge" aria-live="polite"><span class="pop"></span><div class="t">⭐ 學習分數</div><div class="v"></div></div>
+<script></script>
+<script>
+(function(){
+const QS = [{"type": "select", "title": "體循環：寫出編號的名稱", "img": "44_c.jpg", "rows": [{"label": "編號 1", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "左心室"}, {"label": "編號 2", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "主動脈"}, {"label": "編號 6", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "大靜脈"}, {"label": "編號 7", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "右心房"}], "explain": "1 左心室、2 主動脈、6 大靜脈、7 右心房。"}, {"type": "select", "title": "肺循環：寫出編號的名稱", "rows": [{"label": "編號 8", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "右心室"}, {"label": "編號 9", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "肺動脈"}, {"label": "編號 10", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "肺部微血管"}, {"label": "編號 11", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "肺靜脈"}, {"label": "編號 12", "options": ["左心室", "右心室", "左心房", "右心房", "主動脈", "肺動脈", "肺靜脈", "大靜脈", "小動脈", "小靜脈", "微血管", "肺部微血管"], "answer": "左心房"}], "explain": "8 右心室、9 肺動脈、10 肺部微血管、11 肺靜脈、12 左心房。"}, {"type": "classify", "title": "這些編號內流的是充氧血還是缺氧血？", "bins": ["充氧血", "缺氧血"], "cards": [["1 左心室", "充氧血"], ["2 主動脈", "充氧血"], ["11 肺靜脈", "充氧血"], ["12 左心房", "充氧血"], ["6 大靜脈", "缺氧血"], ["7 右心房", "缺氧血"], ["8 右心室", "缺氧血"], ["9 肺動脈", "缺氧血"]], "explain": "體循環從左心室送出充氧血，回到右心房時已成缺氧血；肺循環在肺部取得氧氣，回到左心房時是充氧血。"}, {"type": "single", "title": "在編號 10（肺部微血管）處，氣體如何交換？", "options": ["氧氣由微血管擴散進入肺泡", "二氧化碳由肺泡擴散進入微血管", "二氧化碳由微血管擴散進入肺泡，氧氣由肺泡擴散進入微血管", "不會進行氣體交換"], "answer": 2, "explain": "肺部微血管中的二氧化碳擴散進入肺泡，肺泡中的氧氣擴散進入微血管。"}, {"type": "single", "title": "在編號 4（全身組織的微血管）處，血液的變化為何？", "options": ["由充氧血變成缺氧血", "由缺氧血變成充氧血", "完全沒有變化", "變成淋巴"], "answer": 0, "explain": "氧氣擴散到組織細胞、二氧化碳擴散進入微血管，血液逐漸成為暗紅色的缺氧血。"}];
+const PAGE_ID = '5b_731', STORE_KEY = 'ch4_43_44_v1';
+const quiz = document.getElementById('quiz');
+function loadStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{};}catch(e){return {};}}
+let store=loadStore(); store.pages=store.pages||{}; store.pages[PAGE_ID]=store.pages[PAGE_ID]||{n:QS.length,q:{}};
+store.pages[PAGE_ID].n=QS.length;
+function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}}
+function recOf(i){const q=store.pages[PAGE_ID].q;q[i]=q[i]||{tries:0,pts:null};return q[i];}
+function totalLearn(){let t=0;Object.values(store.pages||{}).forEach(p=>Object.values(p.q||{}).forEach(r=>{if(r&&r.pts)t+=r.pts;}));return t;}
+function showBadge(add){const b=document.getElementById('lbadge');if(!b)return;
+  b.querySelector('.v').innerHTML=`${totalLearn()} <small>/ 171</small>`;
+  if(add){const p=b.querySelector('.pop');p.textContent='+'+add;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
+    b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}}
+function showLearn(){showBadge(0);const el=document.getElementById('lscore');if(!el)return;let s=0;
+  Object.values(store.pages[PAGE_ID].q).forEach(r=>{if(r.pts)s+=r.pts;});
+  el.textContent=`本頁學習分數：${s} / ${QS.length*3}`;}
+saveStore();
+const state = QS.map(()=>false);
+const TYPE = {single:'單選題',multi:'多選題',tf:'是非題',select:'下拉選單題',order:'排序題',fill:'填空題',classify:'分類題'};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function update(){
+  const n=state.filter(Boolean).length;
+  document.getElementById('passed').textContent=n;
+  const nx=document.getElementById('nextBtn');
+  const extraOk = window.EXTRA_OK!==false;
+  if(QS.length){document.getElementById('unlockHint').textContent = extraOk? '完成所有題目後解鎖' : '完成上方任務與所有題目後解鎖';}
+  if(n===QS.length && extraOk){nx.classList.remove('disabled');nx.removeAttribute('aria-disabled');document.getElementById('unlockHint').textContent='🎉 全部答對，已解鎖下一頁！';}
+}
+QS.forEach((q,i)=>{
+  const card=el('div','q');
+  card.appendChild(el('h3','',`<span class="type">${TYPE[q.type]}</span>第 ${i+1} 題｜${q.title}`));
+  if(q.sub) card.appendChild(el('p','sub',q.sub));
+  if(q.img) card.appendChild(Object.assign(el('img','qimg'),{src:q.img,alt:'題目圖片'}));
+  const body=el('div'); card.appendChild(body);
+  let getAns, reset;
+  if(q.type==='single'||q.type==='multi'||q.type==='tf'){
+    const opts = q.type==='tf'?['正確（○）','錯誤（✕）']:q.options;
+    const box=el('div','options');
+    const ordr=(q.type==='tf'||q.fixed)?opts.map((_,k)=>k):shuffle(opts.map((_,k)=>k));
+    ordr.forEach(k=>{const o=opts[k];const l=el('label','opt');const inp=el('input');inp.type=q.type==='multi'?'checkbox':'radio';inp.name='q'+i;inp.value=k;l.appendChild(inp);l.appendChild(el('span','',o));box.appendChild(l);});
+    body.appendChild(box);
+    getAns=()=>{const v=[...box.querySelectorAll('input:checked')].map(x=>+x.value);if(!v.length)return null;
+      if(q.type==='multi'){const a=q.answer.slice().sort().join();return v.sort().join()===a;}
+      if(q.type==='tf') return v[0]===(q.answer?0:1);
+      return v[0]===q.answer;};
+    reset=()=>box.querySelectorAll('input').forEach(x=>{x.checked=false;});
+  } else if(q.type==='select'){
+    const sels=[];
+    q.rows.forEach(r=>{const row=el('div','srow');row.appendChild(el('div','lab',r.label));const s=el('select');s.appendChild(el('option','', '請選擇…'));s.options[0].value='';
+      (r.fixed?r.options:shuffle(r.options)).forEach(o=>{const op=el('option','',o);op.value=o;s.appendChild(op);});row.appendChild(s);body.appendChild(row);sels.push([s,r.answer]);});
+    getAns=()=>{if(sels.some(([s])=>!s.value))return null;return sels.every(([s,a])=>s.value===a);};
+    reset=()=>sels.forEach(([s])=>s.value='');
+  } else if(q.type==='fill'){
+    const row=el('div','srow');row.appendChild(el('div','lab',q.prompt||'答案：'));const inp=el('input','fill');inp.placeholder='請輸入答案';row.appendChild(inp);body.appendChild(row);
+    getAns=()=>{const v=inp.value.replace(/\s/g,'').replace(/[次／\/分]/g,'');if(!v)return null;return q.answer.includes(v);};
+    reset=()=>inp.value='';
+  } else if(q.type==='order'){
+    const list=el('div','olist');body.appendChild(list);let cur;
+    function draw(){list.innerHTML='';cur.forEach((t,k)=>{const r=el('div','orow');r.appendChild(el('span','idx',(k+1)+'.'));r.appendChild(el('span','txt',t));
+      const up=el('button','','↑');const dn=el('button','','↓');up.type=dn.type='button';
+      up.onclick=()=>{if(k>0){[cur[k-1],cur[k]]=[cur[k],cur[k-1]];draw();}};dn.onclick=()=>{if(k<cur.length-1){[cur[k+1],cur[k]]=[cur[k],cur[k+1]];draw();}};
+      r.appendChild(up);r.appendChild(dn);list.appendChild(r);});}
+    reset=()=>{do{cur=shuffle(q.items);}while(cur.join()===q.items.join());draw();};reset();
+    getAns=()=>cur.join('|')===q.items.join('|');
+  } else if(q.type==='classify'){
+    let sel=null;const pool=el('div','pool');body.appendChild(el('div','sub','操作：先點選卡片（出現紫框），再點選要放入的類別；點類別中的卡片可退回。'));body.appendChild(pool);
+    const bins=el('div','bins');body.appendChild(bins);const binEls=[];
+    q.bins.forEach(b=>{const w=el('div','binwrap');w.appendChild(el('h4','',b));const bx=el('div','bin');bx.dataset.bin=b;w.appendChild(bx);bins.appendChild(w);binEls.push(bx);
+      bx.addEventListener('click',e=>{if(e.target.classList.contains('ccard'))return;if(sel&&!card.dataset.locked){bx.appendChild(sel);sel.classList.remove('sel');sel=null;}});});
+    const cards=[];
+    function mk(){pool.innerHTML='';binEls.forEach(b=>b.innerHTML='');cards.length=0;shuffle(q.cards).forEach(c=>{const d=el('span','ccard',c[0]);d.dataset.ans=c[1];
+      d.onclick=(e)=>{e.stopPropagation();if(card.dataset.locked)return;if(d.parentElement!==pool){pool.appendChild(d);return;}if(sel)sel.classList.remove('sel');sel=(sel===d)?null:d;if(sel)d.classList.add('sel');};
+      pool.appendChild(d);cards.push(d);});}
+    mk();reset=mk;
+    getAns=()=>{if(pool.children.length)return null;return cards.every(d=>d.parentElement.dataset.bin===d.dataset.ans);};
+  }
+  const act=el('div','actions');const chk=el('button','btn','檢查答案');const rd=el('button','btn ghost','重做本題');rd.style.display='none';
+  act.appendChild(chk);act.appendChild(rd);card.appendChild(act);
+  const fb=el('div','feedback');card.appendChild(fb);
+  function lock(on){card.dataset.locked=on?'1':'';card.querySelectorAll('input,select,.orow button').forEach(x=>x.disabled=on);}
+  chk.onclick=()=>{const r=getAns();
+    if(r===null){fb.className='feedback show';fb.innerHTML='⚠️ 請先完成作答，再按「檢查答案」。';return;}
+    const rec=recOf(i);
+    if(rec.pts==null){rec.tries++; if(r) rec.pts = rec.tries===1?3:(rec.tries===2?2:1); saveStore(); showLearn(); if(r) showBadge(rec.pts);}
+    card.classList.remove('correct','incorrect');card.classList.add(r?'correct':'incorrect');fb.className='feedback show';
+    if(r){fb.innerHTML='<b>✅ 答對了！</b> '+(rec.pts?`<span style="color:#7c3aed;font-weight:900">（+${rec.pts} 分）</span> `:'')+(q.explain||'');state[i]=true;lock(true);chk.disabled=true;rd.style.display='none';update();}
+    else{fb.innerHTML='<b>❌ 再想想！</b> '+(q.hint||'回到上方課文找找關鍵字。');lock(true);chk.disabled=true;rd.style.display='';}
+  };
+  rd.onclick=()=>{lock(false);reset();card.classList.remove('incorrect');fb.className='feedback';chk.disabled=false;rd.style.display='none';};
+  quiz.appendChild(card);
+  const prev=store.pages[PAGE_ID].q[i];
+  if(prev && prev.pts){const tag=el('div','sub',`📌 這題之前已計分 +${prev.pts}（重做不會再加分，但仍需答對才能前往下一頁）`);tag.style.color='#7c3aed';card.insertBefore(tag,body);}
+});
+document.getElementById('total').textContent=QS.length;
+window.__update=update; showLearn(); if(!QS.length){document.getElementById('quizCard').style.display='none';} update();
+document.querySelectorAll('.tabs').forEach(t=>{const bs=t.querySelectorAll('.tabbar button'),ps=t.querySelectorAll('.tabpanel');
+  bs.forEach((b,k)=>b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));ps.forEach(x=>x.classList.remove('on'));b.classList.add('on');ps[k].classList.add('on');});});
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+})();
+</script>
+</body></html>

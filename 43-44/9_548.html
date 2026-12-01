@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>生物體的運輸作用（4-3～4-4）｜總結性評量（素養導向選擇題）</title>
+  <style>
+    :root{
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --card2:#f8fafc;
+      --text:#0f172a;
+      --muted:#475569;
+      --line:#e2e8f0;
+
+      --ok:#16a34a;
+      --bad:#dc2626;
+      --accent:#2563eb;
+      --warn:#b45309;
+
+      --shadow: 0 10px 26px rgba(15,23,42,.10);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(37,99,235,.10), transparent 60%),
+        radial-gradient(1000px 600px at 90% 20%, rgba(22,163,74,.08), transparent 55%),
+        radial-gradient(900px 600px at 40% 95%, rgba(245,158,11,.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a{color:inherit}
+    .wrap{
+      max-width: 1020px;
+      margin: 28px auto 60px;
+      padding: 0 16px;
+    }
+    header{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom: 14px;
+    }
+    .titleBox{
+      background: linear-gradient(180deg, rgba(255,255,255,1), rgba(248,250,252,1));
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: var(--radius);
+      padding: 18px 18px 14px;
+      box-shadow: var(--shadow);
+      flex: 1;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size: 1.35rem;
+      letter-spacing:.5px;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+    .badge{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      color: var(--muted);
+      font-size:.9rem;
+    }
+    .pill{
+      border:1px solid rgba(15,23,42,.10);
+      background: rgba(248,250,252,1);
+      padding:6px 10px;
+      border-radius: 999px;
+    }
+
+    .card{
+      background: rgba(255,255,255,.95);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-top: 14px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    label{
+      display:block;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="number"]{
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(248,250,252,1);
+      color: var(--text);
+      outline: none;
+    }
+    input[type="text"]:focus, input[type="number"]:focus{
+      border-color: rgba(37,99,235,.55);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.14);
+    }
+    .hint{
+      margin-top:10px;
+      color: var(--muted);
+      font-size:.9rem;
+    }
+
+    .q{
+      background: rgba(248,250,252,1);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .qHead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .qNum{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 800;
+    }
+    .numTag{
+      width:34px; height:34px;
+      border-radius: 10px;
+      display:grid; place-items:center;
+      background: rgba(37,99,235,.10);
+      border: 1px solid rgba(37,99,235,.18);
+      color: rgba(30,64,175,1);
+      font-weight: 900;
+    }
+    .qText{
+      flex:1;
+      font-size: 1rem;
+    }
+    .options{
+      display:grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .opt{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,1);
+      cursor:pointer;
+      transition: transform .06s ease, border-color .12s ease, background .12s ease;
+    }
+    .opt:hover{
+      transform: translateY(-1px);
+      border-color: rgba(37,99,235,.28);
+      background: rgba(37,99,235,.04);
+    }
+    .opt input{ margin-top:3px; }
+    .opt span{ display:block; }
+    .opt .letter{
+      width: 26px; height: 26px;
+      border-radius: 9px;
+      display:grid; place-items:center;
+      background: rgba(15,23,42,.04);
+      border:1px solid rgba(15,23,42,.08);
+      color: var(--text);
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button{
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: .5px;
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(37,99,235,1), rgba(29,78,216,1));
+      box-shadow: 0 12px 26px rgba(37,99,235,.22);
+    }
+    button.secondary{
+      background: rgba(248,250,252,1);
+      color: var(--text);
+      border: 1px solid rgba(15,23,42,.12);
+      box-shadow: none;
+      font-weight: 800;
+    }
+    button:active{ transform: translateY(1px); }
+    button:disabled{
+      opacity: .55;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .msg{
+      margin-top: 12px;
+      color: #7c2d12;
+      background: rgba(245,158,11,.18);
+      border: 1px solid rgba(245,158,11,.28);
+      padding: 10px 12px;
+      border-radius: 14px;
+      display:none;
+    }
+
+    .result{
+      margin-top: 16px;
+      display:none;
+    }
+    .scoreBox{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(22,163,74,.10);
+      border: 1px solid rgba(22,163,74,.22);
+    }
+    .scoreLeft h2{
+      margin:0 0 6px;
+      font-size: 1.2rem;
+    }
+    .scoreMeta{
+      margin:0;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+    .scoreRight{
+      text-align:right;
+      min-width: 180px;
+    }
+    .scoreBig{
+      font-size: 2.1rem;
+      font-weight: 900;
+      margin:0;
+      letter-spacing: .5px;
+    }
+    .scoreSmall{
+      margin:0;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+
+    .detail{ margin-top: 14px; }
+    .detailItem{
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      border: 1px solid rgba(15,23,42,.08);
+      background: rgba(248,250,252,1);
+    }
+    .tagRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+    .statusTag{
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: .9rem;
+      border: 1px solid rgba(15,23,42,.10);
+    }
+    .ok{ background: rgba(22,163,74,.12); border-color: rgba(22,163,74,.25); color:#065f46; }
+    .bad{ background: rgba(220,38,38,.12); border-color: rgba(220,38,38,.25); color:#7f1d1d; }
+
+    .ansLine{ margin: 8px 0 0; }
+    .ansLine b{ color:#1e40af; }
+
+    .explain{
+      margin: 10px 0 0;
+      color: #0f172a;
+      border-left: 3px solid rgba(37,99,235,.45);
+      padding-left: 10px;
+      background: rgba(37,99,235,.03);
+      border-radius: 10px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      padding-right: 10px;
+    }
+    .footerNote{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 720px){
+      header{ flex-direction:column; }
+      .row{ grid-template-columns: 1fr; }
+      .scoreRight{ text-align:left; }
+    }
+  
+    /* Footer navigation */
+    .footerNav{
+      margin-top: 18px;
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      align-items:center;
+    }
+    .navBtn{
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(248,250,252,1);
+      color: var(--text);
+      box-shadow: none;
+      min-width: 140px;
+    }
+    .navBtn.primary{
+      border: 0;
+      color:#fff;
+      background: linear-gradient(180deg, rgba(37,99,235,1), rgba(29,78,216,1));
+      box-shadow: 0 12px 26px rgba(37,99,235,.22);
+    }
+    .navBtn.disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      pointer-events:none; /* disabled cannot be clicked */
+      box-shadow:none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="titleBox">
+        <h1>生物體的運輸作用（4-3～4-4）｜總結性評量（素養導向選擇題 20 題）</h1>
+        <p class="subtitle">請先輸入班級、座號、姓名，再完成作答。提交後會顯示分數與各題詳解。</p>
+        <div class="badge">
+          <span class="pill">題型：四選一</span>
+          <span class="pill">配分：每題 5 分（共 100 分）</span>
+          <span class="pill">提交後可檢視詳解</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card" aria-label="基本資料">
+      <div class="row">
+        <div>
+          <label for="className">班級</label>
+          <input id="className" type="text" placeholder="例：701、八年三班" autocomplete="off" />
+        </div>
+        <div>
+          <label for="seatNo">座號</label>
+          <input id="seatNo" type="number" inputmode="numeric" min="1" step="1" placeholder="例：12" />
+        </div>
+        <div>
+          <label for="studentName">姓名</label>
+          <input id="studentName" type="text" placeholder="請輸入姓名" autocomplete="off" />
+        </div>
+      </div>
+      <div class="hint">作答提醒：請仔細閱讀情境，找出關鍵資訊再判斷。</div>
+      <div id="msg" class="msg" role="alert"></div>
+    </section>
+
+    <section id="quiz" class="card" aria-label="題目區">
+      <!-- questions render here -->
+      <div class="actions">
+        <button id="submitBtn" type="button">提交答案</button>
+        <button id="resetBtn" type="button" class="secondary">清除重作</button>
+      </div>
+    </section>
+
+    <section id="result" class="card result" aria-label="作答結果">
+      <div class="scoreBox">
+        <div class="scoreLeft">
+          <h2>作答結果</h2>
+          <p id="studentMeta" class="scoreMeta"></p>
+        </div>
+        <div class="scoreRight">
+          <p id="scoreBig" class="scoreBig"></p>
+          <p id="scoreSmall" class="scoreSmall"></p>
+        </div>
+      </div>
+
+      <div id="detail" class="detail"></div>
+
+      <div class="actions">
+        <button id="backToTopBtn" type="button" class="secondary">回到最上方</button>
+      </div>
+
+      <div class="footerNote">※ 按下「提交答案」後，會將班級、座號、姓名、總評量分數與學習分數傳送給老師。</div>
+    </section>
+  </div>
+
+    <!-- Footer Navigation -->
+    <footer class="footerNav" aria-label="頁尾導覽">
+      <a class="navBtn" id="prevLink" href="8c_342.html">← 上一頁</a>
+      <a class="navBtn primary disabled" id="nextLink" href="./10_472.html" aria-disabled="true" tabindex="-1">下一頁 →</a>
+    </footer>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "stem": "小華用手按住胸口，感覺到規律的跳動。這種心臟規律收縮與舒張的現象稱為什麼？它的作用為何？",
+    "options": [
+      "脈搏；使動脈管壁擴張",
+      "心搏；是血液在血管中流動的動力來源",
+      "心音；使瓣膜打開",
+      "血壓；使血液凝固"
+    ],
+    "answer": 1,
+    "explanation": "心臟不斷進行規律的收縮與舒張稱為心搏，是血液在血管中流動的動力來源。"
+  },
+  {
+    "stem": "醫師說某病人「心房與心室之間的瓣膜無法完全關閉」。心室收縮時，最可能發生下列哪一種情形？",
+    "options": [
+      "血液無法進入心房",
+      "動脈中的血液逆流回心室",
+      "血液直接由心房流入動脈",
+      "部分血液由心室逆流回心房"
+    ],
+    "answer": 3,
+    "explanation": "瓣膜能防止血液逆流；心房與心室間瓣膜關不緊，心室收縮時血液會逆流回心房。"
+  },
+  {
+    "stem": "心臟舒張時，血液的流動方向為何？",
+    "options": [
+      "靜脈→心房→心室",
+      "心室→動脈",
+      "心房→靜脈",
+      "動脈→心室→心房"
+    ],
+    "answer": 0,
+    "explanation": "心臟舒張時，血液由靜脈流回心房，而後進入心室。"
+  },
+  {
+    "stem": "護理師要從手臂抽血檢驗，通常會選擇哪一種血管？抽完血後應該怎麼做？",
+    "options": [
+      "動脈；用力揉傷口",
+      "微血管；立刻熱敷",
+      "靜脈；壓住傷口一段時間",
+      "動脈；壓住傷口一段時間"
+    ],
+    "answer": 2,
+    "explanation": "抽血通常抽取靜脈；壓住傷口可幫助止血，揉傷口可能造成瘀青。"
+  },
+  {
+    "stem": "用顯微鏡觀察小魚尾鰭時，發現某種血管非常細，紅血球只能排成一列通過，且血液流得最慢。這種血管最可能是什麼？它的主要功能為何？",
+    "options": [
+      "動脈；將血液帶離心臟",
+      "靜脈；防止血液逆流",
+      "微血管；血液與組織細胞進行物質交換",
+      "淋巴管；收集組織液"
+    ],
+    "answer": 2,
+    "explanation": "微血管是最細的血管，管壁只有一層細胞，流速最慢，是物質交換的主要場所。"
+  },
+  {
+    "stem": "下列關於動脈與靜脈的比較，何者正確？",
+    "options": [
+      "有些靜脈管內有瓣膜，可防止血液逆流",
+      "動脈管壁較薄，彈性較差",
+      "靜脈所承受的血壓最大",
+      "動脈是將血液帶回心臟的血管"
+    ],
+    "answer": 0,
+    "explanation": "動脈管壁最厚、彈性最佳、血壓最大，將血液帶離心臟；靜脈血壓最小，有些具有瓣膜。"
+  },
+  {
+    "stem": "阿明測量自己運動前的脈搏是每分鐘75次。在原地跳躍一分鐘後立刻測量，下列哪一組數據最合理？（次／分）",
+    "options": [
+      "心搏75、脈搏120",
+      "心搏120、脈搏75",
+      "心搏60、脈搏60",
+      "心搏120、脈搏120"
+    ],
+    "answer": 3,
+    "explanation": "運動後需要更快運送氧氣與養分，心搏增加；脈搏跟著心搏而振動，兩者次數相同。"
+  },
+  {
+    "stem": "將一管血液靜置一段時間後分層，上層為淡黃色液體。關於這層液體的敘述何者正確？",
+    "options": [
+      "是紅血球，能攜帶氧氣",
+      "是血漿，主要成分是水，含養分、廢物、抗體與激素",
+      "是血小板，能幫助血液凝固",
+      "是白血球，數量最多"
+    ],
+    "answer": 1,
+    "explanation": "血液由血漿與血球組成，血漿主要成分是水，還含養分、廢物、二氧化碳、抗體和激素。"
+  },
+  {
+    "stem": "住在高山上的人，血液中某種血球的數量通常較多，以便在空氣稀薄處取得足夠的氧氣。這種血球最可能具有下列哪一個特徵？",
+    "options": [
+      "呈雙凹圓盤狀，含有血紅素",
+      "具有細胞核，體積最大",
+      "呈不規則狀，體積最小",
+      "可變形穿過微血管壁"
+    ],
+    "answer": 0,
+    "explanation": "攜帶氧氣的是紅血球：雙凹圓盤狀、成熟時無細胞核、含血紅素。"
+  },
+  {
+    "stem": "血液檢查報告顯示某人「血小板數量過低」。此人最需要注意下列哪一種狀況？",
+    "options": [
+      "容易缺氧頭暈",
+      "無法運送養分",
+      "受傷時血液不易凝固，容易失血過多",
+      "血壓會變得很高"
+    ],
+    "answer": 2,
+    "explanation": "血小板能在受傷出血時幫助血液凝固，數量過低時受傷不易止血。"
+  },
+  {
+    "stem": "關於體循環與肺循環，下列敘述何者正確？",
+    "options": [
+      "體循環由右心室出發",
+      "肺循環是心臟與全身間的循環",
+      "肺循環的終點是右心房",
+      "兩種循環會同時進行"
+    ],
+    "answer": 3,
+    "explanation": "體循環：左心室→…→右心房；肺循環：右心室→…→左心房，兩者同時進行。"
+  },
+  {
+    "stem": "下列哪一條血管內流的是「充氧血」？",
+    "options": [
+      "肺動脈",
+      "肺靜脈",
+      "上大靜脈",
+      "下大靜脈"
+    ],
+    "answer": 1,
+    "explanation": "肺靜脈把在肺部取得氧氣的充氧血送回左心房；肺動脈內則是缺氧血。"
+  },
+  {
+    "stem": "某種藥物由手臂的靜脈注射進入人體，藥物最先抵達心臟的哪一個腔室？",
+    "options": [
+      "左心房",
+      "左心室",
+      "右心房",
+      "右心室"
+    ],
+    "answer": 2,
+    "explanation": "手臂靜脈→大靜脈→右心房，是體循環的終點。"
+  },
+  {
+    "stem": "承上題，藥物進入心臟後，接著必須先經過哪一個器官，才會回到心臟並被送往全身？",
+    "options": [
+      "肺臟",
+      "肝臟",
+      "腎臟",
+      "腦"
+    ],
+    "answer": 0,
+    "explanation": "右心房→右心室→肺動脈→肺部微血管→肺靜脈→左心房→左心室→主動脈→全身。"
+  },
+  {
+    "stem": "在全身組織的微血管處，氣體交換的方向為何？",
+    "options": [
+      "氧氣由組織細胞擴散進入微血管",
+      "氧氣由微血管擴散進入組織細胞，二氧化碳由組織細胞擴散進入微血管",
+      "二氧化碳由微血管擴散進入組織細胞",
+      "氧氣與二氧化碳都由微血管進入組織細胞"
+    ],
+    "answer": 1,
+    "explanation": "體循環時，血液中的氧氣擴散到組織細胞，組織細胞產生的二氧化碳擴散進入微血管，血液逐漸成為缺氧血。"
+  },
+  {
+    "stem": "部分血漿由微血管滲出至組織細胞間後，接著會發生什麼事？",
+    "options": [
+      "成為淋巴，直接流回動脈",
+      "成為血小板，幫助凝血",
+      "全部變成汗水排出體外",
+      "成為組織液，部分滲入淋巴管成為淋巴，最後回到靜脈"
+    ],
+    "answer": 3,
+    "explanation": "血漿滲出→組織液→滲入淋巴管成為淋巴→淋巴管→進入靜脈。"
+  },
+  {
+    "stem": "小美感冒時，摸到脖子兩側有腫起來的顆粒。這些顆粒最可能是什麼？",
+    "options": [
+      "淋巴結，其中的白血球正在清除病原體",
+      "微血管破裂造成的瘀血",
+      "心臟的瓣膜",
+      "紅血球聚集形成的血塊"
+    ],
+    "answer": 0,
+    "explanation": "淋巴結會過濾病原體，並由聚集的白血球清除，感冒時常會腫脹。"
+  },
+  {
+    "stem": "小翰削水果時割傷手指，隔天傷口出現紅、熱、腫、痛的現象。這屬於人體的第幾道防線？",
+    "options": [
+      "第一道防線：皮膚與黏膜",
+      "第三道防線：專一性防禦",
+      "不屬於防禦作用",
+      "第二道防線：發炎反應"
+    ],
+    "answer": 3,
+    "explanation": "皮膚有了傷口後，第二道防線啟動，白血球吞噬病原體，未能及時清除則出現發炎反應。"
+  },
+  {
+    "stem": "施打疫苗可以預防疾病，主要原因是什麼？",
+    "options": [
+      "疫苗能直接殺死體內所有細菌",
+      "疫苗能增加紅血球數量",
+      "疫苗具有與病原體相似的結構，可引發淋巴球產生記憶性",
+      "疫苗能讓皮膚變厚，阻擋病原體"
+    ],
+    "answer": 2,
+    "explanation": "疫苗可引發淋巴球產生記憶性，當病原體入侵時，可以更快速、更強烈的消滅病原體。"
+  },
+  {
+    "stem": "每到春天，小芳一接觸花粉就打噴嚏、流鼻水。下列敘述何者正確？",
+    "options": [
+      "花粉是病原體，會使人生病",
+      "這是過敏反應，防禦作用誤將無害的花粉當成威脅",
+      "這是第一道防線失效造成的",
+      "應該多接觸花粉來增加抵抗力"
+    ],
+    "answer": 1,
+    "explanation": "過敏反應是防禦作用出錯，誤將無害物質當成威脅；引起過敏的物質稱為過敏原，最好避免接觸。"
+  }
+];
+
+
+    // ===== 學習分數（由各學習頁記錄在本機瀏覽器）=====
+    const STORE_KEY = 'ch4_43_44_v1';
+    const LEARN_PAGES = {"1_318": 6, "1b_207": 6, "2_745": 6, "2b_816": 7, "3_529": 6, "5_673": 6, "5b_731": 5, "7_156": 6, "8_924": 6, "8c_342": 3};
+    function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{}; }catch(e){ return {}; } }
+    function computeLearning(){
+      const st = loadStore(), pages = st.pages || {};
+      let raw = 0, max = 0;
+      Object.entries(LEARN_PAGES).forEach(([p,n]) => {
+        max += n*3;
+        const q = (pages[p] && pages[p].q) || {};
+        Object.values(q).forEach(r => { if(r && r.pts) raw += r.pts; });
+      });
+      return { raw, max, score: Math.round(raw / max * 100) };
+    }
+
+    // ★ 你的 Google Apps Script Web App（已部署）網址（換成新的成績試算表網址時，只要改這一行）
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyBSlKbD1Eu-eF6RGhU81wQN2f8pg4c2wuaPvtgw-fCkHEUnskNWZ9yb81ldKq_TNXd/exec";
+
+    // 將分數上傳到試算表（使用 text/plain + no-cors，避免多數瀏覽器 CORS/preflight 問題）
+    function uploadScoreToSheet(payload){
+      return fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    const quizEl = document.getElementById("quiz");
+    const msgEl = document.getElementById("msg");
+    const resultEl = document.getElementById("result");
+    const detailEl = document.getElementById("detail");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const backToTopBtn = document.getElementById("backToTopBtn");
+
+    
+
+      // ★ 只有全部題目皆正確時，才解鎖「下一頁 →」
+      const nextLink = document.getElementById("nextLink");
+      function unlockNextIfPerfect(correctCount){
+        if(!nextLink) return;
+        const total = QUESTIONS.length;
+        if(correctCount === total){
+          nextLink.classList.remove("disabled");
+          nextLink.setAttribute("aria-disabled", "false");
+          nextLink.removeAttribute("tabindex");
+        }else{
+          nextLink.classList.add("disabled");
+          nextLink.setAttribute("aria-disabled", "true");
+          nextLink.setAttribute("tabindex", "-1");
+        }
+      }
+
+function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[m]));
+    }
+
+    function renderQuiz(){
+      const actions = quizEl.querySelector(".actions");
+      quizEl.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const qBox = document.createElement("div");
+        qBox.className = "q";
+        qBox.setAttribute("data-q", idx);
+
+        const head = document.createElement("div");
+        head.className = "qHead";
+
+        const left = document.createElement("div");
+        left.className = "qNum";
+        left.innerHTML = `<div class="numTag" aria-label="題號">${idx+1}</div>`;
+
+        const text = document.createElement("div");
+        text.className = "qText";
+        text.textContent = q.stem;
+
+        head.appendChild(left);
+        head.appendChild(text);
+
+        const opts = document.createElement("div");
+        opts.className = "options";
+
+        const letters = ["A","B","C","D"];
+        q.options.forEach((opt, oIdx) => {
+          const id = `q${idx}_o${oIdx}`;
+          const label = document.createElement("label");
+          label.className = "opt";
+          label.setAttribute("for", id);
+
+          label.innerHTML = `
+            <span class="letter">${letters[oIdx]}</span>
+            <input id="${id}" type="radio" name="q${idx}" value="${oIdx}" />
+            <span>${escapeHtml(opt)}</span>
+          `;
+          opts.appendChild(label);
+        });
+
+        qBox.appendChild(head);
+        qBox.appendChild(opts);
+        quizEl.appendChild(qBox);
+      });
+
+      quizEl.appendChild(actions);
+    }
+
+    function showMsg(text){
+      msgEl.textContent = text;
+      msgEl.style.display = "block";
+      msgEl.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    function clearMsg(){
+      msgEl.textContent = "";
+      msgEl.style.display = "none";
+    }
+
+    function getStudentInfo(){
+      const className = document.getElementById("className").value.trim();
+      const seatNo = document.getElementById("seatNo").value.trim();
+      const studentName = document.getElementById("studentName").value.trim();
+      return { className, seatNo, studentName };
+    }
+
+    function validateAllAnswered(){
+      const unanswered = [];
+      QUESTIONS.forEach((_, idx) => {
+        const picked = document.querySelector(`input[name="q${idx}"]:checked`);
+        if(!picked) unanswered.push(idx+1);
+      });
+      return unanswered;
+    }
+
+    function grade(){
+      const picks = [];
+      let correctCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const pickedEl = document.querySelector(`input[name="q${idx}"]:checked`);
+        const picked = pickedEl ? Number(pickedEl.value) : null;
+        picks.push(picked);
+        if(picked === q.answer) correctCount++;
+      });
+
+      return { picks, correctCount };
+    }
+
+    function renderResult({picks, correctCount}){
+      const { className, seatNo, studentName } = getStudentInfo();
+      const total = QUESTIONS.length;
+      const score = correctCount * 5;
+
+      document.getElementById("studentMeta").textContent =
+        `班級：${className}　座號：${seatNo}　姓名：${studentName}`;
+      document.getElementById("scoreBig").textContent = `${score} 分`;
+      const L = computeLearning();
+      document.getElementById("scoreSmall").innerHTML =
+        `答對 ${correctCount} / ${total} 題（每題 5 分）<br><b style="color:#7c3aed">學習分數：${L.score} 分</b>（學習頁得分 ${L.raw} / ${L.max}）`;
+
+      detailEl.innerHTML = "";
+      const letters = ["A","B","C","D"];
+
+      QUESTIONS.forEach((q, idx) => {
+        const picked = picks[idx];
+        const isOK = picked === q.answer;
+
+        const studentAns = (picked === null) ? "（未作答）" : `${letters[picked]}：${q.options[picked]}`;
+        const correctAns = `${letters[q.answer]}：${q.options[q.answer]}`;
+
+        const item = document.createElement("div");
+        item.className = "detailItem";
+        item.innerHTML = `
+          <div class="tagRow">
+            <div class="numTag" aria-label="題號">${idx+1}</div>
+            <div class="statusTag ${isOK ? "ok" : "bad"}">${isOK ? "答對" : "答錯"}</div>
+          </div>
+          <div style="margin:6px 0 0;">${escapeHtml(q.stem)}</div>
+          <p class="ansLine"><b>你的答案：</b>${escapeHtml(studentAns)}</p>
+          <p class="ansLine"><b>正確答案：</b>${escapeHtml(correctAns)}</p>
+          <div class="explain"><b>詳解：</b>${escapeHtml(q.explanation)}</div>
+        `;
+        detailEl.appendChild(item);
+      });
+
+      resultEl.style.display = "block";
+      resultEl.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function resetAll(){
+      clearMsg();
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      resultEl.style.display = "none";
+      detailEl.innerHTML = "";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "提交答案";
+      
+      unlockNextIfPerfect(0);
+window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    submitBtn.addEventListener("click", () => {
+      clearMsg();
+
+      const { className, seatNo, studentName } = getStudentInfo();
+      if(!className || !seatNo || !studentName){
+        showMsg("請先完整填寫：班級、座號、姓名。");
+        return;
+      }
+
+      const unanswered = validateAllAnswered();
+      if(unanswered.length){
+        const preview = unanswered.slice(0, 8).join("、");
+        const more = unanswered.length > 8 ? `…（共 ${unanswered.length} 題未作答）` : "";
+        showMsg(`尚有題目未作答：第 ${preview} 題${more}`);
+        const first = unanswered[0]-1;
+        const target = document.querySelector(`[data-q="${first}"]`);
+        if(target) target.scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+
+      const { picks, correctCount } = grade();
+      const total = QUESTIONS.length;
+      const score = correctCount * 5;
+
+      const letters = ["A","B","C","D"];
+      const answers = picks.map(p => letters[p]).join(",");
+
+      // 上傳到雲端試算表（總結評量工作表）
+      const learning = computeLearning();
+      uploadScoreToSheet({
+        unit: '4-3～4-4',
+        className,
+        seatNo,
+        studentName,
+        score,
+        learningScore: learning.score,
+        learningRaw: learning.raw,
+        learningMax: learning.max,
+        correctCount,
+        total,
+        answers,
+        quizTitle: document.title,
+        userAgent: navigator.userAgent,
+        submittedAt: new Date().toISOString()
+      }).catch(()=>{ /* 送出失敗也不影響顯示分數 */ });
+
+      renderResult({ picks, correctCount });
+
+      
+
+      try{
+        const st = loadStore(); const L2 = computeLearning();
+        st.final = { score, correctCount, total, learningScore: L2.score, learningRaw: L2.raw, learningMax: L2.max,
+                     className, seatNo, studentName, at: new Date().toISOString() };
+        localStorage.setItem(STORE_KEY, JSON.stringify(st));
+      }catch(e){}
+      unlockNextIfPerfect(total);
+// 避免重複送出：提交後先鎖定（按「清除重作」會解鎖）
+      submitBtn.disabled = true;
+      submitBtn.textContent = "已提交";
+    });
+
+    resetBtn.addEventListener("click", resetAll);
+    backToTopBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+
+    renderQuiz();
+    (function prefill(){
+      const st = loadStore().student || {};
+      [['className',st.className],['seatNo',st.seatNo],['studentName',st.studentName]].forEach(([id,v])=>{
+        const el=document.getElementById(id); if(el && v && !el.value) el.value=v; });
+    })();
+  </script>
+</body>
+</html>

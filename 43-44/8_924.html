@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人體的防禦作用｜互動學習</title>
+<style>
+:root{
+  --bg:#f6f8ff; --card:#fff; --text:#0f172a; --muted:#475569; --line:#e2e8f0;
+  --shadow:0 10px 25px rgba(2,6,23,.08); --radius:18px;
+  --good:#16a34a; --good-bg:#dcfce7; --bad:#dc2626; --bad-bg:#fee2e2;
+  --btn:#2563eb; --disabled:#94a3b8; --disabledBg:#e2e8f0;
+  --kw1:#2563eb; --kw2:#db2777; --kw3:#16a34a; --kw4:#ea580c; --kw5:#7c3aed; --kw6:#0f766e;
+  --hero1:#2563eb; --hero2:#7c3aed;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 20% -10%,#e0e7ff 0%,rgba(224,231,255,0) 60%),radial-gradient(900px 650px at 90% 10%,#cffafe 0%,rgba(207,250,254,0) 55%),var(--bg);
+  color:var(--text);line-height:1.8;font-size:16.5px}
+.hero{width:100%;padding:34px 18px 26px;color:#fff;background:linear-gradient(120deg,var(--hero1),var(--hero2))}
+.hero-inner{max-width:1000px;margin:0 auto;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hero .sec{display:inline-block;font-weight:900;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:6px}
+.hero h1{margin:0;font-size:clamp(24px,3.4vw,36px);letter-spacing:.5px}
+.hero p{margin:8px 0 0;color:rgba(255,255,255,.92);max-width:72ch;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);font-size:14px;white-space:nowrap}
+.wrap{max-width:1000px;margin:18px auto 44px;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:16px}
+.card h2{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--hero1);color:#fff;font-size:15px}
+.card h2 .tag{font-size:13px;font-weight:700;color:var(--muted);background:#f1f5f9;border-radius:999px;padding:2px 10px}
+.card p{margin:0 0 10px}
+.kw{font-weight:800;padding:0 .2em;border-radius:.4em;white-space:nowrap}
+.kw1{color:var(--kw1);background:#dbeafe}.kw2{color:var(--kw2);background:#fce7f3}.kw3{color:var(--kw3);background:#dcfce7}
+.kw4{color:var(--kw4);background:#ffedd5}.kw5{color:var(--kw5);background:#ede9fe}.kw6{color:var(--kw6);background:#ccfbf1}
+figure.photo{margin:14px 0 6px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+figure.photo img{width:100%;height:auto;display:block}
+figure.photo figcaption{font-size:13.5px;color:var(--muted);padding:6px 12px;background:#f8fafc;border-top:1px solid var(--line)}
+figure.photo.narrow{max-width:560px;margin-left:auto;margin-right:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+.tabs{margin-top:12px}
+.tabbar{display:flex;gap:8px;flex-wrap:wrap}
+.tabbar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:15px}
+.tabbar button.on{background:var(--hero1);color:#fff;border-color:var(--hero1)}
+.tabpanel{display:none;margin-top:10px}.tabpanel.on{display:block}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+.flip{perspective:900px;height:150px;cursor:pointer}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;text-align:center;padding:12px;backface-visibility:hidden;border:1px solid var(--line)}
+.flip .f{background:linear-gradient(135deg,#eff6ff,#f5f3ff);font-weight:900;font-size:19px}
+.flip .f small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.flip .b{background:#fff7ed;transform:rotateY(180deg);font-size:15px}
+details.think{margin:12px 0;border:1px dashed #a5b4fc;border-radius:14px;background:#f5f7ff;padding:10px 14px}
+details.think summary{cursor:pointer;font-weight:800;color:#4338ca}
+details.think div{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff}
+table.note{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;background:#fff}
+table.note th,table.note td{border:1px solid #cbd5e1;padding:6px 10px;text-align:center}
+table.note th{background:#eef2ff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.callout{border-left:5px solid var(--kw4);background:#fff7ed;border-radius:10px;padding:10px 14px;margin:12px 0}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,#fff,#f8fafc);margin-top:14px}
+.q.correct{border-color:var(--good);background:linear-gradient(180deg,var(--good-bg),#fff)}
+.q.incorrect{border-color:var(--bad);background:linear-gradient(180deg,var(--bad-bg),#fff)}
+.q h3{margin:0 0 6px;font-size:17px;line-height:1.6}
+.q .type{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--hero2);border-radius:999px;padding:1px 10px;margin-right:6px;vertical-align:2px}
+.q .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.q img.qimg{max-width:100%;max-height:320px;border-radius:10px;border:1px solid var(--line);display:block;margin:6px 0}
+.options{display:grid;gap:8px;margin:10px 0}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+label.opt:hover{border-color:#94a3b8}
+.srow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:6px 0}
+.srow .lab{flex:1 1 240px;font-weight:700}
+select,input.fill{padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:15px;min-width:170px}
+.olist{display:grid;gap:8px;margin:10px 0}
+.orow{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.orow .idx{font-weight:900;color:var(--hero1);min-width:1.6em}
+.orow .txt{flex:1}
+.orow button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;width:36px;height:32px;cursor:pointer;font-size:16px}
+.pool,.bin{min-height:56px;border:2px dashed #cbd5e1;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#fff}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.binwrap h4{margin:0 0 4px;font-size:15px}
+.bin{cursor:pointer}
+.ccard{padding:6px 12px;border-radius:10px;border:1px solid #c7d2fe;background:#eef2ff;cursor:pointer;font-size:15px}
+.ccard.sel{outline:3px solid var(--hero2)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 16px;font-weight:900;cursor:pointer;background:var(--btn);color:#fff;font-size:15px}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{cursor:not-allowed;background:var(--disabledBg);color:var(--disabled)}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;display:none}
+.feedback.show{display:block}
+.progress{font-weight:900}
+.lbadge{position:fixed;right:18px;bottom:18px;z-index:50;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 10px 25px rgba(2,6,23,.25);font-weight:900;text-align:center;min-width:120px}
+.lbadge .t{font-size:12.5px;opacity:.9;font-weight:700}
+.lbadge .v{font-size:26px;line-height:1.2}
+.lbadge .v small{font-size:13px;opacity:.85}
+.lbadge .pop{position:absolute;right:12px;top:-6px;color:#fde047;font-size:20px;font-weight:900;opacity:0;pointer-events:none}
+.lbadge .pop.go{animation:lpop 1.1s ease-out}
+@keyframes lpop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-34px)}}
+.lbadge.bump{animation:lbump .35s}
+@keyframes lbump{50%{transform:scale(1.12)}}
+@media (max-width:640px){.lbadge{right:10px;bottom:10px;padding:8px 12px;min-width:96px}.lbadge .v{font-size:21px}}
+body{padding-bottom:70px}
+.footer-nav{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.navlink{display:inline-flex;align-items:center;text-decoration:none;padding:12px 16px;border-radius:14px;font-weight:900;border:1px solid var(--line);background:#fff;color:var(--text)}
+.navlink.next{background:var(--btn);color:#fff;border-color:var(--btn)}
+.navlink.disabled{pointer-events:none;background:var(--disabledBg);color:var(--disabled);border-color:#cbd5e1}
+
+:root{--hero1:#059669;--hero2:#0284c7;}
+
+.wbox{border:2px solid #e0e7ff;border-radius:16px;padding:14px;background:linear-gradient(180deg,#fafbff,#fff);margin-top:10px}
+.wbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.wbtn{border:1px solid #c7d2fe;background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:15px}
+.wbtn.on,.wbtn:hover{background:var(--hero1);color:#fff;border-color:var(--hero1)}
+.winfo{min-height:3.2em;padding:10px 12px;border-radius:12px;background:#f1f5f9;font-size:15.5px;margin-top:8px}
+.winfo b{color:var(--hero1)}
+.wdone{display:inline-block;font-size:13px;font-weight:800;color:#166534;background:#dcfce7;border-radius:999px;padding:2px 10px;margin-left:6px}
+.wtag{font-size:13px;font-weight:800;color:#7c3aed;background:#ede9fe;border-radius:999px;padding:2px 10px}
+.wgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+@media (max-width:720px){.wgrid2{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner"><div><span class="sec">4-4 人體的循環系統</span><h1>人體的防禦作用</h1><p>人體共有三道防線抵抗外來病原體。再看看疫苗為什麼能預防疾病。</p></div>
+<div class="chip">✅ 全部答對才能解鎖「下一頁 →」</div></div></header>
+<main class="wrap">
+<section class="card"><h2><span class="num">0</span>三道防線總覽<span class="tag">圖4-26</span></h2><p>人體共有<span class="kw kw4">三道防線</span>，以進行人體的防禦作用，透過層層的保護機制，才得以抵抗外來的病原體。</p><div class="tabs"><div class="tabbar"><button type="button" class="on">第1道防線</button><button type="button" class="">第2道防線</button><button type="button" class="">第3道防線</button></div><div class="tabpanel on"><p>人體的<span class="kw kw3">第一道防線</span>是<span class="kw kw3">皮膚與黏膜</span>，可<span class="kw kw3">阻擋病原體入侵</span>（圖4-26a）。</p><figure class="photo "><img src="44_26a.jpg" alt="圖4-26a 第1道防線：皮膚與黏膜" loading="lazy"><figcaption>圖4-26a 第1道防線：皮膚與黏膜</figcaption></figure></div><div class="tabpanel "><p>若皮膚有了傷口，<span class="kw kw2">第二道防線</span>隨即啟動，傷口附近的<span class="kw kw5">白血球</span>會<span class="kw kw2">吞噬</span>入侵的病原體。</p><p>若未能及時清除完畢，傷口會出現<span class="kw kw2">紅、熱、腫、痛</span>等現象，稱為<span class="kw kw2">發炎反應</span>（圖4-26b）。</p><p>發炎反應會讓更多血液流至受傷部位，使微血管擴張，帶來更多的白血球，一起清除病原體與進行後續的防禦作用。</p><figure class="photo "><img src="44_26b.jpg" alt="圖4-26b 第2道防線：發炎反應" loading="lazy"><figcaption>圖4-26b 第2道防線：發炎反應</figcaption></figure></div><div class="tabpanel "><p>人體的<span class="kw kw1">第三道防線</span>是<span class="kw kw1">專一性防禦作用</span>，由一種稱為<span class="kw kw5">淋巴球</span>的特殊白血球負責。</p><p>有些淋巴球可<span class="kw kw1">破壞受感染的細胞</span>或直接清除病原體，防止病原體擴散；有些淋巴球則可製造具有專一性防禦的<span class="kw kw5">抗體</span>。</p><p>這些具專一性的淋巴球在接觸病原體後，部分會具有<span class="kw kw4">記憶性</span>，當再次接觸到相同病原體時，可以更快速的反應（圖4-26c）。</p><figure class="photo "><img src="44_26c.jpg" alt="圖4-26c 第3道防線：專一性防禦" loading="lazy"><figcaption>圖4-26c 第3道防線：專一性防禦</figcaption></figure></div></div></section><section class="card"><h2><span class="num">🛡</span>互動遊戲：病原體攻防戰<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">🛡 攻防戰</span>病原體入侵了！判斷每一個情況是由<b>哪一道防線</b>出動。　得分：<b id="dfScore">0</b> / 6</div>
+<div id="dfCard" style="font-size:18px;font-weight:800;padding:14px;border-radius:14px;background:#fff7ed;border:2px dashed #fdba74;min-height:3em"></div>
+<div class="wbar" id="dfBtns"><button class="wbtn" type="button" data-l="1">🧱 第一道：皮膚與黏膜</button><button class="wbtn" type="button" data-l="2">⚔️ 第二道：白血球吞噬／發炎</button><button class="wbtn" type="button" data-l="3">🎯 第三道：淋巴球專一性防禦</button></div>
+<div class="winfo" id="dfInfo"></div></div></section><section class="card"><h2><span class="num">1</span>疫苗與預防注射<span class="tag">疫苗</span></h2><div class="cols"><div><p>利用能<span class="kw kw4">記住入侵者</span>的特性，人們可以透過<span class="kw kw1">施打疫苗</span>預做準備。</p><p><span class="kw kw1">疫苗</span>具有與病原體相似的結構，可以引發淋巴球產生<span class="kw kw4">記憶性</span>，當病原體入侵時，可以快速的消滅病原體，避免疾病的發生。</p><p>施打疫苗時，身體免疫系統的防禦作用反應較慢、強度較弱；待病原體入侵時，產生的防禦作用會<span class="kw kw2">更快、強度更強</span>。</p></div><figure class="photo narrow"><img src="44_vac.jpg" alt="疫苗與防禦作用：第一次接種疫苗反應較小，病原體入侵時反應更快更強" loading="lazy"><figcaption>疫苗與防禦作用：第一次接種疫苗反應較小，病原體入侵時反應更快更強</figcaption></figure></div><div class="callout">📖 延伸補充｜過敏反應：人體的防禦作用偶爾也會出錯，誤將無害的物質當成威脅而造成發炎反應。引起過敏反應的物質稱為<b>過敏原</b>，例如花粉、塵蟎會造成打噴嚏、流鼻水甚至氣喘。最好的處理方式就是避免接觸過敏原。</div><figure class="photo narrow"><img src="44_all.jpg" alt="常見的過敏原：花粉、塵蟎" loading="lazy"><figcaption>常見的過敏原：花粉、塵蟎</figcaption></figure></section><section class="card"><h2><span class="num">📈</span>互動圖表：疫苗與抗體<span class="tag">動手試試看</span></h2><div class="wbox"><div class="wbar"><span class="wtag">📈 互動圖表</span>依序按按鈕，看看身體裡「抗體」的量如何變化。</div>
+<div class="wbar"><button class="wbtn" type="button" id="vcA">① 施打疫苗（第一次接觸）</button><button class="wbtn" type="button" id="vcB">② 病原體入侵（第二次接觸）</button><button class="wbtn" type="button" id="vcC">③ 比較：沒打疫苗的人</button></div>
+<div class="wgrid2"><svg viewBox="0 0 420 260" style="width:100%;background:#fff;border-radius:12px;border:1px solid #e2e8f0">
+<line x1="50" y1="220" x2="400" y2="220" stroke="#334155" stroke-width="2"/><line x1="50" y1="220" x2="50" y2="20" stroke="#334155" stroke-width="2"/>
+<text x="225" y="250" text-anchor="middle" font-size="13">時間 →</text><text x="22" y="120" font-size="13" writing-mode="tb" text-anchor="middle">抗體的量</text>
+<line x1="70" y1="215" x2="70" y2="225" stroke="#334155"/><text x="70" y="238" font-size="11" text-anchor="middle">疫苗</text>
+<line x1="240" y1="215" x2="240" y2="225" stroke="#334155"/><text x="240" y="238" font-size="11" text-anchor="middle">病原體</text>
+<path id="vcP1" d="M70 220 C110 220 120 180 150 178 C180 176 200 205 240 208" fill="none" stroke="#2563eb" stroke-width="4"/>
+<path id="vcP2" d="M240 208 C252 205 256 40 280 38 C320 36 350 70 400 90" fill="none" stroke="#dc2626" stroke-width="4"/>
+<path id="vcP3" d="M240 220 C280 220 290 175 320 172 C350 170 370 200 400 205" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6 5"/></svg>
+<div class="winfo" id="vcInfo">按「① 施打疫苗」開始。</div></div></div></section>
+<section class="card" id="quizCard"><h2><span class="num">✎</span>互動練習<span class="tag">答錯可按「重做本題」</span></h2>
+<div class="progress">已通過 <span id="passed">0</span> / <span id="total"></span> 題　｜　<span id="lscore" style="color:#7c3aed"></span></div>
+<p class="sub" style="color:#64748b;font-size:13.5px;margin:4px 0 0">學習分數：每題第一次就答對得 3 分，第二次答對得 2 分，第三次以後答對得 1 分。</p>
+<div id="quiz"></div></section>
+<nav class="footer-nav"><a class="navlink" href="7_156.html">← 上一頁</a><span id="unlockHint" class="progress" style="color:#64748b">完成所有題目後解鎖</span>
+<a class="navlink next disabled" id="nextBtn" href="./8b_455.html" aria-disabled="true">下一頁 →</a></nav>
+</main>
+<div class="lbadge" id="lbadge" aria-live="polite"><span class="pop"></span><div class="t">⭐ 學習分數</div><div class="v"></div></div>
+<script>
+
+(function(){const $=id=>document.getElementById(id);
+['vcP1','vcP2','vcP3'].forEach(id=>{const p=$(id),L=p.getTotalLength?p.getTotalLength():600;p.style.strokeDasharray=(id==='vcP3'?'6 5':L+' '+L);if(id!=='vcP3'){p.style.strokeDashoffset=L;}else{p.style.opacity=0;}p.style.transition='stroke-dashoffset 1.6s ease, opacity 1s';});
+function draw(id){const p=$(id);if(id==='vcP3'){p.style.opacity=1;}else{p.style.strokeDashoffset=0;}}
+$('vcA').onclick=()=>{draw('vcP1');$('vcInfo').innerHTML='<b>① 施打疫苗</b>：疫苗的結構與病原體相似，引發淋巴球產生抗體，但反應<b>較慢、較弱</b>。重要的是：部分淋巴球產生了<b>記憶性</b>！';};
+$('vcB').onclick=()=>{draw('vcP1');setTimeout(()=>draw('vcP2'),300);$('vcInfo').innerHTML='<b>② 真正的病原體入侵</b>：有記憶性的淋巴球認出它，抗體<b>更快、更多</b>地產生，在生病之前就把病原體消滅。';};
+$('vcC').onclick=()=>{draw('vcP3');$('vcInfo').innerHTML='<b>③ 灰色虛線</b>：沒打過疫苗的人第一次遇到病原體，抗體產生得<b>慢又少</b>，病原體有時間大量繁殖，就容易生病。<br>➡ 這就是<b>預防注射</b>的原理！<span class="wdone">完成</span>';};
+})();
+
+(function(){const Q=[['🦠 細菌落在完好的手臂皮膚上，進不去身體。',1,'完好的<b>皮膚</b>能阻擋病原體入侵。'],
+['🤧 灰塵和細菌被鼻腔、呼吸道的黏膜擋住。',1,'<b>黏膜</b>也是第一道防線。'],
+['🩹 手指被割傷，傷口附近的白血球趕來吞噬細菌。',2,'皮膚有了傷口，<b>第二道防線</b>啟動，白血球<b>吞噬</b>病原體。'],
+['🔥 傷口隔天變得紅、熱、腫、痛。',2,'這是<b>發炎反應</b>，會帶來更多白血球，屬於第二道防線。'],
+['🎯 淋巴球製造出專門對付某種病毒的抗體。',3,'具<b>專一性</b>的淋巴球與抗體，屬於第三道防線。'],
+['🧠 同一種病毒第二次入侵，身體很快就把它消滅了。',3,'淋巴球具有<b>記憶性</b>，再次遇到相同病原體時反應更快。']];
+let i=0,sc=0,tried=false;const $=id=>document.getElementById(id);
+function show(){if(i>=Q.length){$('dfCard').innerHTML='🏆 防禦成功！你已經能分辨人體的三道防線。';$('dfBtns').style.display='none';return;}$('dfCard').textContent='情況 '+(i+1)+'：'+Q[i][0];tried=false;}
+document.querySelectorAll('#dfBtns [data-l]').forEach(b=>b.onclick=()=>{if(i>=Q.length)return;const ok=+b.dataset.l===Q[i][1];
+ if(ok){if(!tried)sc++;$('dfScore').textContent=sc;$('dfInfo').innerHTML='✅ '+Q[i][2];b.animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:300});i++;setTimeout(show,700);}
+ else{tried=true;$('dfInfo').innerHTML='❌ 不是這一道防線喔，再想想看！';b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:250});}});
+show();})();</script>
+<script>
+(function(){
+const QS = [{"type": "classify", "title": "把例子放到正確的防線", "bins": ["第1道防線", "第2道防線", "第3道防線"], "cards": [["皮膚阻擋細菌進入", "第1道防線"], ["呼吸道黏膜阻擋病原體", "第1道防線"], ["傷口附近白血球吞噬病原體", "第2道防線"], ["傷口出現紅、熱、腫、痛", "第2道防線"], ["淋巴球製造抗體", "第3道防線"], ["淋巴球破壞受感染的細胞", "第3道防線"], ["再次遇到相同病原體時快速反應", "第3道防線"]], "explain": "第1道：皮膚與黏膜；第2道：白血球吞噬、發炎反應；第3道：淋巴球的專一性防禦。"}, {"type": "single", "title": "人體有層層的保護機制以抵抗外來的病原體，下列關於人體防禦作用的敘述何者正確？", "options": ["傷口若出現發炎反應，會有更多的白血球一起清除病原體", "人體的防禦作用不具專一性", "施打疫苗的作用就是直接消滅人體內的病原體", "皮膚和黏膜無法阻擋病原體入侵"], "answer": 0, "explain": "第三道防線具專一性；疫苗是讓淋巴球產生記憶性；皮膚與黏膜是第一道防線。"}, {"type": "single", "title": "下列哪種做法能使免疫作用產生記憶性，讓免疫系統未來碰到相同病原體時可以更迅速、強烈的將其消滅？", "options": ["施打疫苗", "吃中藥補身體", "正常作息", "多吃蔬果"], "answer": 0, "explain": "疫苗具有與病原體相似的結構，可引發淋巴球產生記憶性。"}, {"type": "fill", "title": "傷口出現紅、熱、腫、痛等現象，稱為什麼？", "prompt": "答案：", "answer": ["發炎反應", "發炎"], "explain": "發炎反應屬於第二道防線。"}, {"type": "select", "title": "第三道防線", "rows": [{"label": "負責專一性防禦作用的特殊白血球稱為", "options": ["淋巴球", "紅血球", "血小板"], "answer": "淋巴球"}, {"label": "有些淋巴球可製造具專一性防禦的", "options": ["抗體", "激素", "血紅素"], "answer": "抗體"}, {"label": "再次接觸相同病原體時能更快反應，是因為淋巴球具有", "options": ["記憶性", "變形能力", "凝血能力"], "answer": "記憶性"}], "explain": "淋巴球、抗體、記憶性是第三道防線的三個關鍵字。"}, {"type": "tf", "title": "過敏反應是人體的防禦作用出錯，把無害的物質（如花粉、塵蟎）當成威脅而造成的發炎反應。", "answer": true, "explain": "引起過敏反應的物質稱為過敏原，最好的處理方式是避免接觸。"}];
+const PAGE_ID = '8_924', STORE_KEY = 'ch4_43_44_v1';
+const quiz = document.getElementById('quiz');
+function loadStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')||{};}catch(e){return {};}}
+let store=loadStore(); store.pages=store.pages||{}; store.pages[PAGE_ID]=store.pages[PAGE_ID]||{n:QS.length,q:{}};
+store.pages[PAGE_ID].n=QS.length;
+function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}}
+function recOf(i){const q=store.pages[PAGE_ID].q;q[i]=q[i]||{tries:0,pts:null};return q[i];}
+function totalLearn(){let t=0;Object.values(store.pages||{}).forEach(p=>Object.values(p.q||{}).forEach(r=>{if(r&&r.pts)t+=r.pts;}));return t;}
+function showBadge(add){const b=document.getElementById('lbadge');if(!b)return;
+  b.querySelector('.v').innerHTML=`${totalLearn()} <small>/ 171</small>`;
+  if(add){const p=b.querySelector('.pop');p.textContent='+'+add;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');
+    b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}}
+function showLearn(){showBadge(0);const el=document.getElementById('lscore');if(!el)return;let s=0;
+  Object.values(store.pages[PAGE_ID].q).forEach(r=>{if(r.pts)s+=r.pts;});
+  el.textContent=`本頁學習分數：${s} / ${QS.length*3}`;}
+saveStore();
+const state = QS.map(()=>false);
+const TYPE = {single:'單選題',multi:'多選題',tf:'是非題',select:'下拉選單題',order:'排序題',fill:'填空題',classify:'分類題'};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function update(){
+  const n=state.filter(Boolean).length;
+  document.getElementById('passed').textContent=n;
+  const nx=document.getElementById('nextBtn');
+  const extraOk = window.EXTRA_OK!==false;
+  if(QS.length){document.getElementById('unlockHint').textContent = extraOk? '完成所有題目後解鎖' : '完成上方任務與所有題目後解鎖';}
+  if(n===QS.length && extraOk){nx.classList.remove('disabled');nx.removeAttribute('aria-disabled');document.getElementById('unlockHint').textContent='🎉 全部答對，已解鎖下一頁！';}
+}
+QS.forEach((q,i)=>{
+  const card=el('div','q');
+  card.appendChild(el('h3','',`<span class="type">${TYPE[q.type]}</span>第 ${i+1} 題｜${q.title}`));
+  if(q.sub) card.appendChild(el('p','sub',q.sub));
+  if(q.img) card.appendChild(Object.assign(el('img','qimg'),{src:q.img,alt:'題目圖片'}));
+  const body=el('div'); card.appendChild(body);
+  let getAns, reset;
+  if(q.type==='single'||q.type==='multi'||q.type==='tf'){
+    const opts = q.type==='tf'?['正確（○）','錯誤（✕）']:q.options;
+    const box=el('div','options');
+    const ordr=(q.type==='tf'||q.fixed)?opts.map((_,k)=>k):shuffle(opts.map((_,k)=>k));
+    ordr.forEach(k=>{const o=opts[k];const l=el('label','opt');const inp=el('input');inp.type=q.type==='multi'?'checkbox':'radio';inp.name='q'+i;inp.value=k;l.appendChild(inp);l.appendChild(el('span','',o));box.appendChild(l);});
+    body.appendChild(box);
+    getAns=()=>{const v=[...box.querySelectorAll('input:checked')].map(x=>+x.value);if(!v.length)return null;
+      if(q.type==='multi'){const a=q.answer.slice().sort().join();return v.sort().join()===a;}
+      if(q.type==='tf') return v[0]===(q.answer?0:1);
+      return v[0]===q.answer;};
+    reset=()=>box.querySelectorAll('input').forEach(x=>{x.checked=false;});
+  } else if(q.type==='select'){
+    const sels=[];
+    q.rows.forEach(r=>{const row=el('div','srow');row.appendChild(el('div','lab',r.label));const s=el('select');s.appendChild(el('option','', '請選擇…'));s.options[0].value='';
+      (r.fixed?r.options:shuffle(r.options)).forEach(o=>{const op=el('option','',o);op.value=o;s.appendChild(op);});row.appendChild(s);body.appendChild(row);sels.push([s,r.answer]);});
+    getAns=()=>{if(sels.some(([s])=>!s.value))return null;return sels.every(([s,a])=>s.value===a);};
+    reset=()=>sels.forEach(([s])=>s.value='');
+  } else if(q.type==='fill'){
+    const row=el('div','srow');row.appendChild(el('div','lab',q.prompt||'答案：'));const inp=el('input','fill');inp.placeholder='請輸入答案';row.appendChild(inp);body.appendChild(row);
+    getAns=()=>{const v=inp.value.replace(/\s/g,'').replace(/[次／\/分]/g,'');if(!v)return null;return q.answer.includes(v);};
+    reset=()=>inp.value='';
+  } else if(q.type==='order'){
+    const list=el('div','olist');body.appendChild(list);let cur;
+    function draw(){list.innerHTML='';cur.forEach((t,k)=>{const r=el('div','orow');r.appendChild(el('span','idx',(k+1)+'.'));r.appendChild(el('span','txt',t));
+      const up=el('button','','↑');const dn=el('button','','↓');up.type=dn.type='button';
+      up.onclick=()=>{if(k>0){[cur[k-1],cur[k]]=[cur[k],cur[k-1]];draw();}};dn.onclick=()=>{if(k<cur.length-1){[cur[k+1],cur[k]]=[cur[k],cur[k+1]];draw();}};
+      r.appendChild(up);r.appendChild(dn);list.appendChild(r);});}
+    reset=()=>{do{cur=shuffle(q.items);}while(cur.join()===q.items.join());draw();};reset();
+    getAns=()=>cur.join('|')===q.items.join('|');
+  } else if(q.type==='classify'){
+    let sel=null;const pool=el('div','pool');body.appendChild(el('div','sub','操作：先點選卡片（出現紫框），再點選要放入的類別；點類別中的卡片可退回。'));body.appendChild(pool);
+    const bins=el('div','bins');body.appendChild(bins);const binEls=[];
+    q.bins.forEach(b=>{const w=el('div','binwrap');w.appendChild(el('h4','',b));const bx=el('div','bin');bx.dataset.bin=b;w.appendChild(bx);bins.appendChild(w);binEls.push(bx);
+      bx.addEventListener('click',e=>{if(e.target.classList.contains('ccard'))return;if(sel&&!card.dataset.locked){bx.appendChild(sel);sel.classList.remove('sel');sel=null;}});});
+    const cards=[];
+    function mk(){pool.innerHTML='';binEls.forEach(b=>b.innerHTML='');cards.length=0;shuffle(q.cards).forEach(c=>{const d=el('span','ccard',c[0]);d.dataset.ans=c[1];
+      d.onclick=(e)=>{e.stopPropagation();if(card.dataset.locked)return;if(d.parentElement!==pool){pool.appendChild(d);return;}if(sel)sel.classList.remove('sel');sel=(sel===d)?null:d;if(sel)d.classList.add('sel');};
+      pool.appendChild(d);cards.push(d);});}
+    mk();reset=mk;
+    getAns=()=>{if(pool.children.length)return null;return cards.every(d=>d.parentElement.dataset.bin===d.dataset.ans);};
+  }
+  const act=el('div','actions');const chk=el('button','btn','檢查答案');const rd=el('button','btn ghost','重做本題');rd.style.display='none';
+  act.appendChild(chk);act.appendChild(rd);card.appendChild(act);
+  const fb=el('div','feedback');card.appendChild(fb);
+  function lock(on){card.dataset.locked=on?'1':'';card.querySelectorAll('input,select,.orow button').forEach(x=>x.disabled=on);}
+  chk.onclick=()=>{const r=getAns();
+    if(r===null){fb.className='feedback show';fb.innerHTML='⚠️ 請先完成作答，再按「檢查答案」。';return;}
+    const rec=recOf(i);
+    if(rec.pts==null){rec.tries++; if(r) rec.pts = rec.tries===1?3:(rec.tries===2?2:1); saveStore(); showLearn(); if(r) showBadge(rec.pts);}
+    card.classList.remove('correct','incorrect');card.classList.add(r?'correct':'incorrect');fb.className='feedback show';
+    if(r){fb.innerHTML='<b>✅ 答對了！</b> '+(rec.pts?`<span style="color:#7c3aed;font-weight:900">（+${rec.pts} 分）</span> `:'')+(q.explain||'');state[i]=true;lock(true);chk.disabled=true;rd.style.display='none';update();}
+    else{fb.innerHTML='<b>❌ 再想想！</b> '+(q.hint||'回到上方課文找找關鍵字。');lock(true);chk.disabled=true;rd.style.display='';}
+  };
+  rd.onclick=()=>{lock(false);reset();card.classList.remove('incorrect');fb.className='feedback';chk.disabled=false;rd.style.display='none';};
+  quiz.appendChild(card);
+  const prev=store.pages[PAGE_ID].q[i];
+  if(prev && prev.pts){const tag=el('div','sub',`📌 這題之前已計分 +${prev.pts}（重做不會再加分，但仍需答對才能前往下一頁）`);tag.style.color='#7c3aed';card.insertBefore(tag,body);}
+});
+document.getElementById('total').textContent=QS.length;
+window.__update=update; showLearn(); if(!QS.length){document.getElementById('quizCard').style.display='none';} update();
+document.querySelectorAll('.tabs').forEach(t=>{const bs=t.querySelectorAll('.tabbar button'),ps=t.querySelectorAll('.tabpanel');
+  bs.forEach((b,k)=>b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));ps.forEach(x=>x.classList.remove('on'));b.classList.add('on');ps[k].classList.add('on');});});
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+})();
+</script>
+</body></html>
